@@ -1,0 +1,12 @@
+import en from "./en";
+import es from "./es";
+import de from "./de";
+import fr from "./fr";
+import ru from "./ru";
+import pt from "./pt";
+import ja from "./ja";
+import ko from "./ko";
+import tw from "./tw";
+import th from "./th";
+import zh from "./zh";
+export default { en, es, de, fr, ru, pt, ja, ko, tw, th, zh };

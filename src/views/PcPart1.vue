@@ -1,0 +1,263 @@
+<template>
+  <div class="page1" id="page1">
+    <div class="part1-cont">
+      <img
+        class="tit"
+        :src="titleUrl"
+        alt=""
+      />
+      <div class="btns">
+        <!--预加载高亮效果-->
+        <img style="display: none" src="~@/assets/pc/common/1/event-btn-hover.png">
+        <a href="#page2"><div class="event1-btn">{{ language.navSignIn }}</div></a>
+        <a href="#puzzle-page">
+          <div class="puzzle-btn" :class="'puzzle-event-btn-' + this.$store.state.lang">{{ language.puzzleEventBtnName }}</div>
+        </a>
+        <a href="#recharge-page">
+          <div class="recharge-event-btn" :class="'recharge-event-btn-' + this.$store.state.lang">{{ language.rechargeButtonName }}</div>
+        </a>
+<!--        <a href="#page3"><div class="event2-btn">{{ language.navLottery }}</div></a>-->
+<!--        <a href="#recharge-lottery-page"><div class="event2-btn">{{ language.rechargeGiftEventBtnName }}</div></a>-->
+<!--        <a href="#thank-you-page"><div class="event2-btn">{{ language.thankYouEventBtnName }}</div></a>-->
+      </div>
+    </div>
+  </div>
+</template>
+<script>
+import { mapGetters } from "vuex";
+
+export default {
+  name: "pcPart1",
+  data() {
+    return {
+    };
+  },
+  methods: {
+  },
+  computed: {
+    ...mapGetters(["language"]),
+    titleUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/pc/" + this.$store.state.lang + "/1/tit.png");
+      } catch (error) {
+        imagePath = require("@/assets/pc/en/1/tit.png");
+      }
+      return imagePath;
+    },
+  },
+
+};
+</script>
+<style scoped lang="scss">
+.page1 {
+  height: 1168px;
+  width: 1920px;
+  margin-top: -100px;
+  .part1-cont {
+    height: 350px;
+    width: 1430px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+  }
+  .tit {
+    margin-top: -25px;
+    width: auto;
+    height: 363px;
+  }
+  .btns{
+    color: #67513a;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    margin-top: 560px;
+    font-size: 39.29px;
+    font-weight: 600;
+    a{
+      color: #67513a;
+    }
+    a:hover{
+      color: #67513a;
+    }
+    a:visited{
+      color: #67513a;
+    }
+    a:link{
+      color: #67513a;
+    }
+    .recharge-event-btn{
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 515px;
+      height: 143px;
+      line-height: 30px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+      background: url("~@/assets/pc/common/1/event-btn.png") no-repeat center;
+      background-size: 100% 100%;
+      text-shadow: none;
+      padding-left: 50px;
+      padding-right: 50px;
+      box-sizing: border-box;
+    }
+    .recharge-event-btn:hover{
+      cursor: pointer;
+      width: 515px;
+      height: 143px;
+      line-height: 30px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+      background: url("~@/assets/pc/common/1/event-btn-hover.png") no-repeat center;
+      background-size: 100% 100%;
+      text-shadow: none;
+    }
+    .recharge-event-btn-zh{
+      font-size: 35px;
+      line-height: 28px;
+    }
+    .recharge-event-btn-en{
+      font-size: 35px;
+      line-height: 30px;
+    }
+    .recharge-event-btn-de{
+      font-size: 30px;
+      line-height: 30px;
+     }
+    .recharge-event-btn-fr{
+      font-size: 34px;
+      line-height: 30px;
+    }
+    .recharge-event-btn-ru{
+      font-size: 34px;
+      line-height: 30px;
+    }
+    .recharge-event-btn-pt{
+      font-size: 34px;
+      line-height: 30px;
+    }
+    .recharge-event-btn-es{
+      font-size: 36px;
+      line-height: 30px;
+    }
+    .event1-btn{
+      font-size: 35px;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 515px;
+      height: 143px;
+      line-height: 28px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+      background: url("~@/assets/pc/common/1/event-btn.png") no-repeat center;
+      background-size: 100% 100%;
+      text-shadow: none;
+    }
+    .event1-btn:hover{
+      cursor: pointer;
+      width: 515px;
+      height: 143px;
+      line-height: 28px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+      background: url("~@/assets/pc/common/1/event-btn-hover.png") no-repeat center;
+      background-size: 100% 100%;
+      text-shadow: none;
+    }
+    .puzzle-btn{
+      font-size: 35px;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 465px;
+      height: 143px;
+      line-height: 28px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+      background: url("~@/assets/pc/common/1/event-btn.png") no-repeat center;
+      background-size: 100% 100%;
+      text-shadow: none;
+      padding: 0 30px;
+    }
+    .puzzle-btn:hover{
+      cursor: pointer;
+      width: 465px;
+      height: 143px;
+      line-height: 28px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+      background: url("~@/assets/pc/common/1/event-btn-hover.png") no-repeat center;
+      background-size: 100% 100%;
+      text-shadow: none;
+      padding: 0 30px;
+    }
+    .puzzle-event-btn-es{
+      font-size: 38px!important;
+      line-height: 34px;
+    }
+    .event2-btn{
+      font-size: 35px;
+      word-spacing: -2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 515px;
+      height: 143px;
+      line-height: 32px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+      background: url("~@/assets/pc/common/1/event-btn.png") no-repeat center;
+      background-size: 100% 100%;
+      text-shadow: none;
+      //padding: 0 30px;
+    }
+    .event2-btn:hover{
+      cursor: pointer;
+      width: 515px;
+      height: 143px;
+      line-height: 32px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+      background: url("~@/assets/pc/common/1/event-btn-hover.png") no-repeat center;
+      background-size: 100% 100%;
+      text-shadow: none;
+      //padding: 0 30px;
+    }
+
+  }
+}
+</style>
