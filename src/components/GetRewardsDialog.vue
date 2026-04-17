@@ -181,14 +181,10 @@ export default {
       if (item === 7) {
         return [
           require(`@/assets/wap/common/pop/rewards/gift1-1.png`),
-          require(`@/assets/wap/common/pop/rewards/gift1-2.png`),
-          require(`@/assets/wap/common/pop/rewards/gift1-3.png`),
         ];
       } else if (item === 10) {
         return [
           require(`@/assets/wap/common/pop/rewards/gift2-1.png`),
-          require(`@/assets/wap/common/pop/rewards/gift2-2.png`),
-          require(`@/assets/wap/common/pop/rewards/gift2-3.png`),
         ];
       } else {
         return [];

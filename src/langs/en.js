@@ -6,7 +6,7 @@ const languages = {
   lang: "en",
   navLogin: "Login",
   navDownload: "Download",
-  navSignIn: "Sign-in Event",
+  navSignIn: "Check-in Event",
   navLottery: "Wheel of Fate",
   switchRole: "Switch Character",
   logout: "Logout",
@@ -162,8 +162,8 @@ const languages = {
   popOkBtn:"OK",
 
   // 限时累充语言包
-  rechargeButtonName:"Recharge Rewards",
-  rechargeEventName:"Recharge Rewards",
+  rechargeButtonName:"Top-up Rewards",
+  rechargeEventName:"Top-up Rewards",
   rechargeEventSlogan:"Recharge to receive exclusive figure rewards, one-time only!",
   rechargeEventClick2Recharge:"Click here to Recharge Center.",
   rechargeEvent2RechargeTip1:"Simply pay via the ",

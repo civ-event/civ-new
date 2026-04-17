@@ -134,19 +134,19 @@ export default {
         },
         {
           price: 1999,
-          rewardsNum: 2
+          rewardsNum: 1
         },
         {
           price: 2999,
-          rewardsNum: 2
+          rewardsNum: 1
         },
         {
           price: 4999,
-          rewardsNum: 2
+          rewardsNum: 1
         },
         {
           price: 9999,
-          rewardsNum: 2
+          rewardsNum: 1
         },
       ]
     };
