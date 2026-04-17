@@ -6,12 +6,12 @@
 <!--        :src="titleUrl"-->
 <!--        alt=""-->
 <!--      />-->
-      <div class="tit-left"></div>
+      <!-- <div class="tit-left"></div> -->
       <div>
         <span v-if="$store.state.lang === 'ja'" class="gradient-text">{{ language.module1Title1 }}</span>
         <span v-else class="gradient-text">{{ language.module1Title }}</span>
       </div>
-      <div class="tit-right"></div>
+      <!-- <div class="tit-right"></div> -->
 <!--      <div class="tit-left-bg"><div class="tit-left"></div></div>-->
 <!--      <div class="tit-text" :class="'tit-text-' + this.$store.state.lang">-->
 <!--        <div class="tit-text-line"></div>-->
@@ -19,15 +19,22 @@
 <!--      </div>-->
 <!--      <div class="tit-right-bg"><div class="tit-right"></div></div>-->
     </div>
-    <div class="reward-line"/>
     <h6 class="tit-info">
       {{ language.module1ActivityTime}}{{module1ActivityTime}}
     </h6>
-    <div class="pic" id="pic"></div>
-    <div class="current-time">{{language.module1CurrentTime}} {{ $store.state.currentTime }}</div>
+    <div class="pic" id="pic">
+      <image-carousel
+        :images="carouselImages"
+        :interval="5000"
+      />
+      <div class="current-time">{{language.module1CurrentTime}} {{ $store.state.currentTime }}</div>
+    </div>
     <h6 class="record" @click="$store.dispatch('openSignRocord');">{{ language.module1Record }}</h6>
-    <div class="reward-title">{{language.module1RewardTitle}}</div>
-    <div class="reward-line"/>
+    <div class="reward-title">
+      <div class="reward-title-left"></div>
+      <div class="reward-title-bg">{{ language.module1RewardTitle}}</div>
+      <div class="reward-title-right"></div>
+    </div>
     <div class="daily-sign-in-box">
       <div class="daily-sign-in-area">
           <div class="sign-in-bg" v-for="(item, index) in [1,2,3,4,5,6,7,8,9,10]" :key="index" :class="{ 'is-gray': item <= $store.state.checkInTotal }" :style="{ backgroundImage: 'url(' + signInDayBg(item) + ')' }">
@@ -52,7 +59,6 @@
       <div class="accumulated-times">
         {{ language.module1SumFirst }} {{ $store.state.checkInTotal }} {{ language.module1SumLast }}
       </div>
-      <div class="reward-line"/>
       <div class="gifts">
         <div
           id="accum-7day-gift"
@@ -166,15 +172,24 @@
 </template>
 <script>
 import { mapGetters } from "vuex";
-import { sign, acSign, userInfo } from "@/api/index";
+import ImageCarousel from "@/components/ImageCarousel.vue";
 export default {
   name: "pcPart2",
+  components: {
+    ImageCarousel,
+  },
   data() {
     return {
       signIn7DayTip: false, // 签到7天礼包弹窗
       signIn10DayTip: false, // 签到10天礼包弹窗
       module1ActivityTime: process.env.VUE_APP_SIGN_ACTIVITY_TIME,
       isDebug: process.env.VUE_APP_DEBUG,
+      carouselImages: [
+        require("@/assets/pc/common/2/pic1.png"),
+        require("@/assets/pc/common/2/pic2.png"),
+        require("@/assets/pc/common/2/pic3.png"),
+        require("@/assets/pc/common/2/pic4.png"),
+      ],
     };
   },
   computed: {
@@ -328,7 +343,7 @@ export default {
     }
     .gradient-text {
       /* 1. 设置渐变背景 */
-      background: linear-gradient(180deg, #c5861f, #6e2f03);
+      background: linear-gradient(180deg, #644625, #955c1e);
       /* 2. 裁剪背景到文字区域 */
       -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
       background-clip: text;
@@ -340,10 +355,10 @@ export default {
       /* 确保元素为块级或内联块级 */
       display: inline-block;
       /* 4. 使用filter添加阴影 */
-      filter: drop-shadow(1px 1px 1px #ffffff)
-      drop-shadow(-1px -1px 1px #ffffff)
-      drop-shadow(1px -1px 1px #ffffff)
-      drop-shadow(-1px 1px 1px #ffffff);
+      // filter: drop-shadow(1px 1px 1px #ffffff)
+      // drop-shadow(-1px -1px 1px #ffffff)
+      // drop-shadow(1px -1px 1px #ffffff)
+      // drop-shadow(-1px 1px 1px #ffffff);
     }
     .tit-right{
       //margin-left: 20px;
@@ -441,51 +456,77 @@ export default {
   }
 
   .tit-info {
-    margin-top: 40px;
     font-size: 24px;
+    height: 50px;
     color: #8d5b31;
     font-weight: 500;
-
   }
 
   .pic {
-    margin-top: 30px;
     margin-left: auto;
     margin-right: auto;
-    height: 472px;
-    width: 889px;
-    background: url("~@/assets/pc/common/2/pic.png") no-repeat center;
+    height: 484px;
+    width: 750px;
+    background: url("~@/assets/pc/common/2/pic-bg.png") no-repeat center;
     background-size: 100% 100%;
+    padding-top: 12px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    .current-time{
+      margin-top: 15px;
+      font-size: 24px;
+      color: #f6e9d3;
+      font-weight: 500;
+    }
   }
-  .current-time{
-    margin-top: 35px;
-    font-size: 24px;
-    color: #84562d;
-    font-weight: 500;
-  }
+
   .record {
     cursor: pointer;
     margin-top: 20px;
-    color: #ff8124;
+    color: #de5c47;
     text-decoration: underline;
     text-align: left;
     font-size: 23px;
     margin-left: 1280px;
     font-weight: 500;
+    height: 30px;
   }
-  .reward-title{
-    text-transform: uppercase;
-    font-size: 36px;
-    color: #682f12;
-    font-weight: 500;
-    margin: 30px auto 0 auto;
-  }
-  .reward-line{
-    margin: 0 auto;
-    height: 20px;
-    width: 478px;
-    background-size: 100% 100%;
-    background: url("~@/assets/pc/common/2/line1.png") no-repeat center;
+  .reward-title {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    .reward-title-left {
+      width: 55px;
+      height: 81px;
+      background: url("~@/assets/pc/common/2/reward-title-left.png")
+      no-repeat;
+      background-size: 100% 100%;
+    }
+    .reward-title-bg {
+      display: inline-block;
+      width: fit-content;
+      text-transform: uppercase;
+      font-size: 36px;
+      color: #a66948;
+      font-weight: 500;
+      height: 81px;
+      line-height: 73px;
+      background: url("~@/assets/pc/common/2/reward-title-bg.png")
+      repeat-x;
+      background-size: 100% 100%;
+    }
+    .reward-title-right {
+      width: 55px;
+      height: 81px;
+      background: url("~@/assets/pc/common/2/reward-title-right.png")
+      no-repeat;
+      background-size: 100% 100%;
+    }
   }
   .daily-sign-in-box {
     margin: 30px auto 0 auto;
@@ -505,8 +546,8 @@ export default {
       align-items: center;
       .sign-in-bg{
         margin: 0 10px 0 10px;
-        width: 152px;
-        height: 243px;
+        width: 142px;
+        height: 201px;
         background-size: 100% 100%;
         background-position: center;
         background-repeat: no-repeat;
@@ -517,10 +558,10 @@ export default {
         .sign-hover{
           cursor: pointer;
           position: absolute;
-          top: 14px;
-          left: -2px;
-          width: 157px;
-          height: 216px;
+          top: -5px;
+          left: -5px;
+          width: 152px;
+          height: 212px;
           animation: signInHover 1.5s infinite;
           background: url("~@/assets/pc/common/2/sign-in-hover.png") no-repeat center;
           background-size: 100% 100%;
@@ -528,10 +569,10 @@ export default {
         }
         .signed-in{
           position: absolute;
-          width: 103px;
-          height: 78px;
-          top: 75px;
-          left: 26px;
+          width: 142px;
+          height: 201px;
+          top: 0px;
+          left: 0px;
           background: url("~@/assets/pc/common/2/sign-in-disabled.png") no-repeat center;
           background-size: 100% 100%;
         }
@@ -546,16 +587,16 @@ export default {
           font-weight: bold;
           text-transform: uppercase;
           position: absolute;
-          top: 31px;
-          left: 8px;
+          top: 13px;
+          left: 3px;
           width: 136px;
           height: 44px;
         }
         .daily-title-yellow{
-          color: #84562d;
+          color: #e5b50d;
         }
         .daily-title-green{
-          color: #84562d;
+          color: #bc9959;
         }
         .rewards{
           display: flex;
@@ -567,10 +608,10 @@ export default {
           font-size: 14.5px;
           font-weight: 600;
           position: absolute;
-          top: 175px;
-          left: 8px;
-          width: 136px;
-          height: 44px;
+          top: 155px;
+          left: 5px;
+          width: 132px;
+          height: 41px;
         }
       }
     }
@@ -590,13 +631,6 @@ export default {
       color: #682f12;
       font-weight: 400;
       margin: 10px auto;
-    }
-    .reward-line{
-      margin: 10px auto;
-      height: 20px;
-      width: 477px;
-      background-size: 100% 100%;
-      background: url("~@/assets/pc/common/2/line1.png") no-repeat center;
     }
 
   }

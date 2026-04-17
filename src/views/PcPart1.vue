@@ -10,13 +10,13 @@
         <!--预加载高亮效果-->
         <img style="display: none" src="~@/assets/pc/common/1/event-btn-hover.png">
         <a href="#page2"><div class="event1-btn">{{ language.navSignIn }}</div></a>
-        <a href="#puzzle-page">
-          <div class="puzzle-btn" :class="'puzzle-event-btn-' + this.$store.state.lang">{{ language.puzzleEventBtnName }}</div>
-        </a>
+<!--        <a href="#puzzle-page">-->
+<!--          <div class="puzzle-btn" :class="'puzzle-event-btn-' + this.$store.state.lang">{{ language.puzzleEventBtnName }}</div>-->
+<!--        </a>-->
         <a href="#recharge-page">
-          <div class="recharge-event-btn" :class="'recharge-event-btn-' + this.$store.state.lang">{{ language.rechargeButtonName }}</div>
+          <div class="event1-btn" :class="'recharge-event-btn-' + this.$store.state.lang">{{ language.rechargeButtonName }}</div>
         </a>
-<!--        <a href="#page3"><div class="event2-btn">{{ language.navLottery }}</div></a>-->
+        <a href="#page3"><div class="event1-btn">{{ language.navLottery }}</div></a>
 <!--        <a href="#recharge-lottery-page"><div class="event2-btn">{{ language.rechargeGiftEventBtnName }}</div></a>-->
 <!--        <a href="#thank-you-page"><div class="event2-btn">{{ language.thankYouEventBtnName }}</div></a>-->
       </div>
@@ -51,11 +51,15 @@ export default {
 </script>
 <style scoped lang="scss">
 .page1 {
-  height: 1168px;
+  height: 920px;
   width: 1920px;
-  margin-top: -100px;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
   .part1-cont {
-    height: 350px;
+    height: 100%;
     width: 1430px;
     display: flex;
     flex-direction: column;
@@ -64,31 +68,31 @@ export default {
     align-items: center;
   }
   .tit {
-    margin-top: -25px;
+    margin-top: 460px;
     width: auto;
-    height: 363px;
+    height: 262px;
   }
   .btns{
-    color: #67513a;
+    color: #ffffff;
     display: flex;
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
     flex-direction: row;
-    margin-top: 560px;
     font-size: 39.29px;
     font-weight: 600;
     a{
-      color: #67513a;
+      margin: 0 25px;
+      color: #ffffff;
     }
     a:hover{
-      color: #67513a;
+      color: #ffffff;
     }
     a:visited{
-      color: #67513a;
+      color: #ffffff;
     }
     a:link{
-      color: #67513a;
+      color: #ffffff;
     }
     .recharge-event-btn{
       text-transform: uppercase;
@@ -156,8 +160,8 @@ export default {
       font-size: 35px;
       text-transform: uppercase;
       cursor: pointer;
-      width: 515px;
-      height: 143px;
+      width: 357px;
+      height: 90px;
       line-height: 28px;
       display: flex;
       flex-direction: row;
@@ -169,21 +173,21 @@ export default {
       background-size: 100% 100%;
       text-shadow: none;
     }
-    .event1-btn:hover{
-      cursor: pointer;
-      width: 515px;
-      height: 143px;
-      line-height: 28px;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-content: center;
-      justify-content: center;
-      align-items: center;
-      background: url("~@/assets/pc/common/1/event-btn-hover.png") no-repeat center;
-      background-size: 100% 100%;
-      text-shadow: none;
-    }
+    //.event1-btn:hover{
+    //  cursor: pointer;
+    //  width: 357px;
+    //  height: 90px;
+    //  line-height: 28px;
+    //  display: flex;
+    //  flex-direction: row;
+    //  flex-wrap: wrap;
+    //  align-content: center;
+    //  justify-content: center;
+    //  align-items: center;
+    //  background: url("~@/assets/pc/common/1/event-btn-hover.png") no-repeat center;
+    //  background-size: 100% 100%;
+    //  text-shadow: none;
+    //}
     .puzzle-btn{
       font-size: 35px;
       text-transform: uppercase;

@@ -82,11 +82,12 @@
       />
     </div>
     <div class="lang-box">
-      <SelectLanguage
-        :value="this.$store.state.lang"
-        :langs="langs"
-        @change="change"
-      ></SelectLanguage>
+      <LanguageSelectorImage
+        :languages="imageLangs"
+        :currentLanguage="$store.state.lang"
+        :isMobile="true"
+        @language-change="change"
+      />
     </div>
   </div>
 </template>
@@ -94,13 +95,19 @@
 <script>
 import { mapGetters } from "vuex";
 import SelectLanguage from "@/components/SelectLanguage.vue";
+import LanguageSelectorImage from "@/components/LanguageSelectorImage.vue";
 export default {
   name: "MenuDialog",
   computed: {
     ...mapGetters(["language"]),
+    imageLangs() {
+      const supported = ["en", "pt", "de", "fr", "es"];
+      return this.langs.filter(l => supported.includes(l.code));
+    },
   },
   components:{
-    SelectLanguage
+    SelectLanguage,
+    LanguageSelectorImage
   },
   props: {
     langs: {

@@ -8,7 +8,7 @@
     <div :class="$store.state.ismobile ? 'mobile-home' : 'pc-home'">
       <Index :rechargeConfig="rechargeConfig" v-if="$store.state.ismobile" :payUrl="payUrl"/>
       <div v-else class="pc-content">
-        <Pc :payUrl="payUrl" :rechargeConfig="rechargeConfig" :langs="langs" @copyLink="copyLink" @shareToFacebook="shareToFacebook" @shareToTwitter="shareToTwitter" @shareToDiscord="shareToDiscord"/>
+        <Pc :payUrl="payUrl" :rechargeConfig="rechargeConfig" :langs="langs" @copyLink="copyLink" @shareToFacebook="shareToFacebook" @shareToTwitter="shareToTwitter" @shareToDiscord="shareToDiscord" @change="change"/>
       </div>
       <div
         class="dialog"
@@ -439,7 +439,7 @@ export default {
   .pc-content {
     width: 1920px;
     margin: 0 auto;
-    height: 9500px;
+    height: 8318px;
     background: url("~@/assets/pc/common/bg.png") no-repeat center;
     background-size: 100% 100%;
     //animation: pcBgShine 2.5s infinite;

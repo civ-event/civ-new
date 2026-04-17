@@ -21,7 +21,7 @@ import {
 import { reportMdata } from "@/utils/jsonp";
 import { initFacebookSDK } from "@/utils/facebook";
 let curentLang = window.location.href.split("/").slice(-1)[0].substring(0, 2);
-const languages = ["de", "fr", "ru", "en", "es", "pt", "ja", "ko", "th", "tw", "zh"];
+const languages = ["en", "pt", "de", "fr", "es"];
 if (curentLang.indexOf("#") > -1) {
   curentLang = curentLang.split("#")[0];
 }

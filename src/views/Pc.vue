@@ -6,8 +6,7 @@
           <img class="logo" :src="require('@/assets/pc/common/logo.png')" alt="" />
         </div>
         <div class="right">
-          <a :href="webSite" target="_blank"><div class="home-page">{{ language.homePage }}</div></a>
-          <a :href="storeLink" target="_blank"><div class="download">{{ language.navDownload }}</div></a>
+          <a :href="webSite" target="_blank"><div class="home-page">{{ language.navDownload }}</div></a>
           <div class="login-btn">
             <div class="login" v-if="!$store.state.isLogin" @click="$store.commit('CHANGE_LOGIN_DIALOG', true)">
               {{ language.navLogin}}
@@ -25,19 +24,17 @@
 
             </div>
           </div>
-
           <div class="share">
-            <div class="share-logo"></div>
-            <div class="share-line"></div>
             <div class="share-fb" @click.stop="shareToFacebook"></div>
-            <div class="share-twitter" @click.stop="shareToTwitter"></div>
             <div class="share-discord" @click.stop="shareToDiscord"></div>
-            <div class="share-link" @click.stop="copyLink"></div>
           </div>
           <div class="change-lang">
-            <PcSelectLanguage
-              :langs="langs">
-            </PcSelectLanguage></div>
+            <LanguageSelectorImage
+              :languages="imageLangs"
+              :currentLanguage="$store.state.lang"
+              :isMobile="false"
+              @language-change="onLanguageChange"
+            /></div>
         </div>
     </div>
     <!-- 右侧导航-->
@@ -49,9 +46,9 @@
       <img style="display: none" src="~@/assets/pc/common/float/recharge-lottery-hover.png">
       <img style="display: none" src="~@/assets/pc/common/float/thank-you-hover.png">
       <a href="#page2"><div class="sign-in" ><div class="sign-in-text">{{ language.navSignIn }}</div></div></a>
-      <a href="#puzzle-page"><div class="puzzle-event" > <div class="puzzle-text">{{ language.puzzleEventBtnName }} </div></div></a>
+<!--      <a href="#puzzle-page"><div class="puzzle-event" > <div class="puzzle-text">{{ language.puzzleEventBtnName }} </div></div></a>-->
       <a href="#recharge-page"><div class="recharge-event" > <div class="recharge-event-text">{{ language.rechargeButtonName }} </div></div></a>
-<!--      <a href="#page3"><div class="free-lottery" ><div class="free-lottery-text">{{ language.navLottery }}</div></div></a>-->
+      <a href="#page3"><div class="free-lottery" ><div class="free-lottery-text">{{ language.navLottery }}</div></div></a>
 <!--      <a href="#recharge-lottery-page"><div class="recharge-lottery" ><div class="recharge-lottery-text">{{ language.rechargeGiftEventBtnName }}</div></div></a>-->
 <!--      <a href="#recharge-lottery-page"><div class="recharge-lottery" ><div class="recharge-lottery-text">{{ language.rechargeGiftEventBtnName }}</div></div></a>-->
 <!--      <a href="#thank-you-page"><div class="thank-you" ><div class="thank-you-text">{{ language.thankYouEventBtnName }}</div></div></a>-->
@@ -59,12 +56,11 @@
     </div>
     <PcPart1></PcPart1>
     <PcPart2></PcPart2>
-
-<!--    <PcPart3 :payUrl="payUrl"></PcPart3>-->
 <!--    <PcRechargeLotteryPart :payUrl="payUrl"></PcRechargeLotteryPart>-->
 <!--    <PcThankYouPart ></PcThankYouPart>-->
-    <PcPuzzlePart :payUrl="payUrl"></PcPuzzlePart>
+<!--    <PcPuzzlePart :payUrl="payUrl"></PcPuzzlePart>-->
     <PcRechargePart :payUrl="payUrl" :rechargeConfig="rechargeConfig"></PcRechargePart>
+    <PcPart3 :payUrl="payUrl"></PcPart3>
     <PcPart4></PcPart4>
     <!-- 登录-->
     <div class="login-box" v-if="$store.state.showloginDialog">
@@ -82,6 +78,7 @@
 <script>
 import { mapGetters } from "vuex";
 import PcSelectLanguage from "@/components/PcSelectLanguage.vue";
+import LanguageSelectorImage from "@/components/LanguageSelectorImage.vue";
 import PcPart1 from "@/views/PcPart1.vue";
 import PcRechargePart from "@/views/PcRechargePart.vue";
 import PcPart2 from "@/views/PcPart2.vue";
@@ -101,7 +98,8 @@ export default {
     PcRechargePart,
     PcRechargeLotteryPart,
     PcThankYouPart,
-    PcSelectLanguage
+    PcSelectLanguage,
+    LanguageSelectorImage
   },
   props: {
     langs: {
@@ -134,6 +132,10 @@ export default {
   },
   computed: {
     ...mapGetters(["language"]),
+    imageLangs() {
+      const supported = ["en", "pt", "de", "fr", "es"];
+      return this.langs.filter(l => supported.includes(l.code));
+    },
     displayUserName() {
       if (this.$store.state.roleName){
         return this.$store.state.roleName;
@@ -191,6 +193,9 @@ export default {
     copyLink(){
       this.$emit("copyLink");
     },
+    onLanguageChange(code) {
+      this.$emit("change", code);
+    },
     handleClickOutside(event) {
       if (this.$refs.loginBtn && !this.$refs.loginBtn.contains(event.target)) {
         this.showDropdown = false;
@@ -221,6 +226,11 @@ export default {
 .pc{
   position: relative;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
   .login-box {
     margin-top: 100px;
   }
@@ -230,9 +240,9 @@ export default {
     .left{
       float: left;
       .logo{
-        width: 226px;
-        height: 99px;
-        margin-left: 80px;
+        width: 287px;
+        height: 185px;
+        margin-left: 48px;
         margin-top: 25px;
       }
     }
@@ -241,38 +251,30 @@ export default {
       z-index: 1;
       margin-top: 38px;
       float: right;
-      width: 980px;
-      height: 45px;
+      width: 780px;
+      height: 50px;
       text-align: center;
       font-weight: 600;
       font-size: 20px;
-      color: #fcf6ed;
-      line-height: 44px;
+      color: #b07a28;
+      line-height: 50px;
       a {
-        color: #fcf6ed;
+        color: #b07a28;
       }
       a:hover{
-        color: #fcf6ed;
+        color: #b07a28;
       }
       a:visited{
-        color: #fcf6ed;
+        color: #b07a28;
       }
       a:link{
-        color: #fcf6ed;
+        color: #b07a28;
       }
       .home-page{
         float: left;
-        width: 182px;
-        height: 40px;
+        width: 159px;
+        height: 50px;
         background: url("~@/assets/pc/common/header/home-page.png") no-repeat center;
-        background-size: 100% 100%;
-      }
-      .download{
-        margin-left: 15px;
-        float: left;
-        width: 182px;
-        height: 40px;
-        background: url("~@/assets/pc/common/header/download.png") no-repeat center;
         background-size: 100% 100%;
       }
       .login-btn{
@@ -285,8 +287,8 @@ export default {
           padding: 0 5px;
           float: left;
           margin-left: 15px;
-          width: 148px;
-          height: 40px;
+          width: 120px;
+          height: 50px;
           background: url("~@/assets/pc/common/header/login.png") no-repeat center;
           background-size: 100% 100%;
           position: relative;
@@ -327,62 +329,34 @@ export default {
         }
       }
 
-
       .share{
         float: left;
-        margin-left: 15px;
-        width: 227px;
+        margin-top: 8px;
+        width: 210px;
         height: 39px;
-        background: url("~@/assets/pc/common/header/share-bg.png") no-repeat center;
-        background-size: 100% 100%;
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
         justify-content: space-evenly;
         align-items: center;
-        .share-logo{
-          width: 21px;
-          height: 19px;
-          background: url("~@/assets/pc/common/header/share-logo.png") no-repeat center;
-          background-size: 100% 100%;
-        }
-        .share-line{
-          width: 1px;
-          height: 28px;
-          background: url("~@/assets/pc/common/header/share-line.png") no-repeat center;
-          background-size: 100% 100%;
-        }
         .share-fb{
           cursor: pointer;
-          width: 29px;
-          height: 28px;
+          width: 71px;
+          height: 71px;
           background: url("~@/assets/pc/common/header/share-fb.png") no-repeat center;
-          background-size: 100% 100%;
-        }
-        .share-twitter{
-          cursor: pointer;
-          width: 29px;
-          height: 28px;
-          background: url("~@/assets/pc/common/header/share-twitter.png") no-repeat center;
           background-size: 100% 100%;
         }
         .share-discord{
           cursor: pointer;
-          width: 29px;
-          height: 27px;
+          width: 71px;
+          height: 71px;
           background: url("~@/assets/pc/common/header/share-discord.png") no-repeat center;
-          background-size: 100% 100%;
-        }
-        .share-link{
-          cursor: pointer;
-          width: 29px;
-          height: 28px;
-          background: url("~@/assets/pc/common/header/share-link.png") no-repeat center;
           background-size: 100% 100%;
         }
       }
       .change-lang{
         margin-left: 5px;
+        margin-top: -7px;
         width: 165px;
         height: 40px;
         float: left;

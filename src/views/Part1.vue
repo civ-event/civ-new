@@ -7,12 +7,12 @@
         alt=""
       />
       <div class="link-btns">
-        <a :href="apk" target="_blank" class="link-btn"
+        <a :href="apple" target="_blank" class="link-btn"
           ><img
             :src="appleUrl"
             alt=""
         /></a>
-        <a :href="download" target="_blank" class="link-btn"
+        <a :href="android" target="_blank" class="link-btn"
           ><img
             :src="googleUrl"
             alt=""
@@ -36,8 +36,8 @@ export default {
   name: "part1",
   data() {
     return {
-      apk: process.env.VUE_APP_APK_LINK,
-      download: process.env.VUE_APP_DOWNLOAD_LINK,
+      apple: process.env.VUE_APP_APPLE_LINK,
+      android: process.env.VUE_APP_GOOGLE_LINK,
     };
   },
   methods: {

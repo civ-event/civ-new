@@ -16,7 +16,7 @@
 
 body {
   touch-action: pan-x pan-y;
-  background: #fdeed1;
+  background: #e5dfca;
 }
 @media screen and (max-width: 1889px) {
   body {

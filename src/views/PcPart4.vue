@@ -1,8 +1,8 @@
 <template>
   <div class="page4">
-    <div class="footer-logo">
-      <img :src="require('@/assets/pc/common/logo.png')" alt="Logo" />
-    </div>
+<!--    <div class="footer-logo">-->
+<!--      <img :src="require('@/assets/pc/common/logo.png')" alt="Logo" />-->
+<!--    </div>-->
     <div class="footer-text">
       <div class="privacy-terms">
         <a :href="language.module3privacy_url" target="_blank">{{language.module3privacy}}</a>
@@ -27,7 +27,7 @@ export default {
 .page4{
   position: absolute;
   bottom: 0;
-  background: #000000;
+  //background: #000000;
   width: 100%;
   height: 305px;
   display: flex;
