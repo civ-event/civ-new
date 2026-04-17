@@ -10,7 +10,7 @@
         <div ref="awards" class="awards"></div>
         <div class="center">
           <div class="go-btn"></div>
-          <div class="arrow"></div>
+<!--          <div class="arrow"></div>-->
         </div>
       </div>
       <div class="wife"></div>
@@ -28,7 +28,7 @@
         <div ref="awards" class="awards"></div>
         <div class="center">
           <div class="go-btn"></div>
-          <div class="arrow"></div>
+<!--          <div class="arrow"></div>-->
         </div>
         <div class="wife"></div>
       </div>
@@ -123,11 +123,6 @@ export default {
                 continueRotation = false; //停止请求前的旋转动画
                 that.$store.dispatch("updateRoleInfo", res.data.roles[0])
                 that.startScroll(res.data.winningPrizes[res.data.winningPrizes.length - 1], res.data.winningPrizes, that);
-                // if(num ===1){
-                //   that.startScroll(res.data.winningPrizes[0], res.data.winningPrizes, that);
-                // }else {
-                //   that.scroll10anime(res.data.winningPrizes, that)
-                // }
               })
               .catch(() => {})
               .finally(() => {
@@ -147,13 +142,13 @@ export default {
       let deg = 0;
       switch (num) {
         case 1:
-          deg = 360 - 6;
-          break;
-        case 2:
           deg = 360 - 120;
           break;
-        case 3:
+        case 2:
           deg = 360 - 300;
+          break;
+        case 3:
+          deg = 360 - 195;
           break;
         case 4:
           deg = 360 - 345;
@@ -162,22 +157,22 @@ export default {
           deg = 360 - 160;
           break;
         case 6:
-          deg = 360 - 195;
-          break;
-        case 7:
           deg = 360 - 245;
           break;
-        case 8:
+        case 7:
           deg = 360 - 40;
           break;
-        case 9:
+        case 8:
           deg = 360 - 80;
           break;
-        case 10:
+        case 9:
           deg = 360 - 220;
           break;
-        case 11:
+        case 10:
           deg = 360 - 268;
+          break;
+        case 11:
+          deg = 360 - 6;
           break;
       }
       anime({
@@ -192,7 +187,7 @@ export default {
           });
           that.$store.dispatch('showLotteryReward', data);
           that.rolling = false;
-          if (data.indexOf(1) !== -1) { // 1是折扣券，判断是否是折扣券
+          if (data.indexOf(11) !== -1) { // 1是折扣券，判断是否是折扣券
             that.$store.commit("CHANGE_IS_RECEIVED_COUPONS", true);
           }
         },
@@ -284,17 +279,17 @@ export default {
         background: url("~@/assets/wap/common/3/roll_circle.png");
         background-size: 100% 100%;
       }
-      .arrow {
-        position: absolute;
-        top: 35%;
-        left: 50.5%;
-        transform: translate(-50%, -50%);
-        z-index: 8;
-        width: 0.5rem;
-        height: 0.69rem;
-        background: url("~@/assets/wap/common/3/roll_arrow.png");
-        background-size: 100% 100%;
-      }
+      //.arrow {
+      //  position: absolute;
+      //  top: 35%;
+      //  left: 50.5%;
+      //  transform: translate(-50%, -50%);
+      //  z-index: 8;
+      //  width: 0.5rem;
+      //  height: 0.69rem;
+      //  background: url("~@/assets/wap/common/3/roll_arrow.png");
+      //  background-size: 100% 100%;
+      //}
     }
 
 
@@ -353,13 +348,16 @@ export default {
   margin-top: 70px;
   .container {
     position: relative;
-    width: 734px;
-    height: 734px;
+    width: 755px;
+    height: 802px;
+    background: url("~@/assets/pc/common/3/pp-bg.png") no-repeat;
+    background-size: 100% 100%;
     .awards {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
+      width: 624px;
+      height: 624px;
+      position: absolute;
+      top: 8%;
+      left: 9%;
       background: url("~@/assets/pc/common/3/pp2.png") no-repeat;
       background-size: 100% 100%;
       //animation: pcPicShine 0.8s infinite;
@@ -373,30 +371,30 @@ export default {
         transform: translate(-50%, -50%);
         z-index: 9;
         display: block;
-        width: 177px;
-        height: 177px;
+        width: 755px;
+        height: 802px;
         background: url("~@/assets/pc/common/3/roll_circle.png");
         background-size: 100% 100%;
       }
-      .arrow {
-        margin-left: 3px;
-        position: absolute;
-        top: 35%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        z-index: 8;
-        width: 66px;
-        height: 91px;
-        background: url("~@/assets/pc/common/3/roll_arrow.png");
-        background-size: 100% 100%;
-      }
+      //.arrow {
+      //  margin-left: 3px;
+      //  position: absolute;
+      //  top: 35%;
+      //  left: 50%;
+      //  transform: translate(-50%, -50%);
+      //  z-index: 8;
+      //  width: 66px;
+      //  height: 91px;
+      //  background: url("~@/assets/pc/common/3/roll_arrow.png");
+      //  background-size: 100% 100%;
+      //}
     }
     .wife{
       position: absolute;
-      top: -240px;
-      left: -680px;
-      width: 741px;
-      height: 1103px;
+      top: -140px;
+      left: -780px;
+      width: 806px;
+      height: 1003px;
       background: url("~@/assets/pc/common/3/wife.png");
       background-size: 100% 100%;
     }
@@ -411,7 +409,7 @@ export default {
     margin-top: 30px;
     font-size: 23px;
     line-height: 26px;
-    color: #c9054d;
+    color: #dc9416;
     text-decoration: underline;
     font-weight: 500;
     display: flex;
@@ -427,19 +425,33 @@ export default {
     display: flex;
     margin-left: -300px;
     margin-top: 30px;
-    .btn {
+    .btn-1 {
       z-index: 1;
       cursor: pointer;
       margin: 23px;
-      width: 394px;
-      height: 91px;
+      width: 289px;
+      height: 101px;
       background: url("~@/assets/pc/common/3/btn.png") no-repeat right;
       background-size: 100% 100%;
-      font-size: 35px;
+      font-size: 36px;
       font-weight: bold;
-      color: #ffffff;
-      //text-shadow: #6c3f00 0.015rem 0 0.015rem,#6c3f00 -0.015rem 0 0.015rem,#6c3f00 0 -0.015rem 0.015rem,#6c3f00 0 0.015rem 0.015rem;
-      line-height: 88px;
+      color: #ffecd8;
+      text-shadow: #884a1d 2px 0 2px,#884a1d -2px 0 2px,#884a1d 0 -2px 2px,#884a1d 0 2px 2px;
+      line-height: 101px;
+    }
+    .btn-2 {
+      z-index: 1;
+      cursor: pointer;
+      margin: 23px;
+      width: 289px;
+      height: 101px;
+      background: url("~@/assets/pc/common/3/btn1.png") no-repeat right;
+      background-size: 100% 100%;
+      font-size: 36px;
+      font-weight: bold;
+      color: #ffecd8;
+      text-shadow: #884a1d 2px 0 2px,#884a1d -2px 0 2px,#884a1d 0 -2px 2px,#884a1d 0 2px 2px;
+      line-height: 101px;
     }
   }
 }

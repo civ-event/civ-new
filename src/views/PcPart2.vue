@@ -55,9 +55,13 @@
       </div>
     </div>
     <div class="accumulated-reword-box">
-      <div class="accumulated-title"> {{ language.module1SumTitle }}</div>
-      <div class="accumulated-times">
-        {{ language.module1SumFirst }} {{ $store.state.checkInTotal }} {{ language.module1SumLast }}
+      <div class="accumulated-reword-title">
+        <div class="accumulated-reword-title-left"></div>
+        <div class="accumulated-reword-title-bg">
+          <div class="accumulated-reword-title-text">{{ language.module1SumTitle }}</div>
+          <div class="accumulated-reword-title-count">{{ language.module1SumFirst }} <span style="text-decoration: underline">{{ $store.state.checkInTotal }}</span> {{ language.module1SumLast }}</div>
+        </div>
+        <div class="accumulated-reword-title-right"></div>
       </div>
       <div class="gifts">
         <div
@@ -84,16 +88,6 @@
               <div class="gift-img1"></div>
               <div class="gift-text">{{ language.module1SumGift1_1 }}</div>
             </div>
-            <hr class="popup-line">
-            <div class="content-row">
-              <div class="gift-img2"></div>
-              <div class="gift-text">{{ language.module1SumGift1_2 }}</div>
-            </div>
-            <hr class="popup-line">
-            <div class="content-row">
-              <div class="gift-img3"></div>
-              <div class="gift-text">{{ language.module1SumGift1_3 }}</div>
-            </div>
           </div>
         </div>
         <div class="popup2" v-show="signIn10DayTip" ref="popup2">
@@ -101,16 +95,6 @@
             <div class="content-row">
               <div class="gift-img1"></div>
               <div class="gift-text">{{ language.module1SumGift2_1 }}</div>
-            </div>
-            <hr class="popup-line">
-            <div class="content-row">
-              <div class="gift-img2"></div>
-              <div class="gift-text">{{ language.module1SumGift2_2 }}</div>
-            </div>
-            <hr class="popup-line">
-            <div class="content-row">
-              <div class="gift-img3"></div>
-              <div class="gift-text">{{ language.module1SumGift2_3 }}</div>
             </div>
           </div>
         </div>
@@ -619,41 +603,80 @@ export default {
   .accumulated-reword-box {
     margin: 30px 0 100px 0;
     color: #682f12;
-    .accumulated-title {
+  }
+  .accumulated-reword-title {
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    .accumulated-reword-title-left {
+      width: 62px;
+      height: 104px;
+      background: url("~@/assets/pc/common/2/accumulated-reword-title-left.png")
+      no-repeat;
+      background-size: 100% 100%;
+    }
+    .accumulated-reword-title-bg {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;
+      width: fit-content;
       text-transform: uppercase;
-      font-size: 36px;
-      color: #682f12;
-      font-weight: 500;
-      margin: 0 auto;
-    }
-    .accumulated-times {
       font-size: 28px;
-      color: #682f12;
-      font-weight: 400;
-      margin: 10px auto;
+      color: #a66948;
+      font-weight: 500;
+      height: 104px;
+      line-height: 73px;
+      background: url("~@/assets/pc/common/2/accumulated-reword-title-bg.png")repeat-x;
+      background-size: 100% 100%;
+      .accumulated-reword-title-text{
+        font-weight: bold;
+        height: 50px;
+        line-height: 65px;
+        font-size: 36px;
+        color: #a66948;
+      }
+      .accumulated-reword-title-count{
+        font-weight: bold;
+        height: 40px;
+        line-height: 40px;
+        color: #a66948;
+      }
     }
-
+    .accumulated-reword-title-right {
+      width: 62px;
+      height: 104px;
+      background: url("~@/assets/pc/common/2/accumulated-reword-title-right.png")
+      no-repeat;
+      background-size: 100% 100%;
+    }
   }
   .gifts {
     position: relative;
-    height: 1rem;
-    width: 824px;
-    margin: 20px auto 15px auto;
+    height: 90px;
+    width: 936px;
+    margin: 20px auto 0 auto;
     .gift1 {
       cursor: pointer;
       position: absolute;
-      left: 520px;
-      width: 131px;
-      height: 111px;
+      left: 600px;
+      top: 15px;
+      width: 78px;
+      height: 78px;
       background: url("~@/assets/pc/common/2/gift1.png") no-repeat center;
       background-size: 100% 100%;
     }
     .gift2 {
       cursor: pointer;
       position: absolute;
-      left: 760px;
-      width: 131px;
-      height: 111px;
+      left: 840px;
+      width: 107px;
+      height: 96px;
       background: url("~@/assets/pc/common/2/gift2.png") no-repeat center;
       background-size: 100% 100%;
     }
@@ -672,10 +695,10 @@ export default {
       font-size: 14px;
       color: #ffffff;
       position: absolute;
-      top: -250px;
-      left: 480px;
+      top: -90px;
+      left: 540px;
       width: 200px;
-      height: 240px;
+      height: 80px;
       background-color: rgba(0, 0, 0, 0.7); /* 半透明黑色背景 */
       padding: 2px;
       z-index: 1;
@@ -691,23 +714,23 @@ export default {
           justify-content: flex-start;
           align-items: center;
           .gift-img1{
-            width: 60px;
-            height: 60px;
+            width: 62px;
+            height: 62px;
             background: url("~@/assets/pc/common/2/gift1-1.png") no-repeat center;
             background-size: 100% 100%;
           }
-          .gift-img2{
-            width: 60px;
-            height: 60px;
-            background: url("~@/assets/pc/common/2/gift1-2.png") no-repeat center;
-            background-size: 100% 100%;
-          }
-          .gift-img3{
-            width: 60px;
-            height: 60px;
-            background: url("~@/assets/pc/common/2/gift1-3.png") no-repeat center;
-            background-size: 100% 100%;
-          }
+          //.gift-img2{
+          //  width: 60px;
+          //  height: 60px;
+          //  background: url("~@/assets/pc/common/2/gift1-2.png") no-repeat center;
+          //  background-size: 100% 100%;
+          //}
+          //.gift-img3{
+          //  width: 60px;
+          //  height: 60px;
+          //  background: url("~@/assets/pc/common/2/gift1-3.png") no-repeat center;
+          //  background-size: 100% 100%;
+          //}
           .gift-text{
             margin-left: 5px;
             display: flex;
@@ -733,10 +756,10 @@ export default {
       font-size: 14px;
       color: #ffffff;
       position: absolute;
-      top: -250px;
-      left: 710px;
+      top: -90px;
+      left: 790px;
       width: 200px;
-      height: 240px;
+      height: 80px;
       background-color: rgba(0, 0, 0, 0.7); /* 半透明黑色背景 */
       padding: 2px;
       z-index: 1;
@@ -752,23 +775,23 @@ export default {
           justify-content: flex-start;
           align-items: center;
           .gift-img1{
-            width: 60px;
-            height: 60px;
+            width: 62px;
+            height: 62px;
             background: url("~@/assets/pc/common/2/gift2-1.png") no-repeat center;
             background-size: 100% 100%;
           }
-          .gift-img2{
-            width: 60px;
-            height: 60px;
-            background: url("~@/assets/pc/common/2/gift2-2.png") no-repeat center;
-            background-size: 100% 100%;
-          }
-          .gift-img3{
-            width: 60px;
-            height: 60px;
-            background: url("~@/assets/pc/common/2/gift2-3.png") no-repeat center;
-            background-size: 100% 100%;
-          }
+          //.gift-img2{
+          //  width: 60px;
+          //  height: 60px;
+          //  background: url("~@/assets/pc/common/2/gift2-2.png") no-repeat center;
+          //  background-size: 100% 100%;
+          //}
+          //.gift-img3{
+          //  width: 60px;
+          //  height: 60px;
+          //  background: url("~@/assets/pc/common/2/gift2-3.png") no-repeat center;
+          //  background-size: 100% 100%;
+          //}
           .gift-text{
             margin-left: 5px;
             display: flex;
@@ -792,7 +815,7 @@ export default {
     }
   }
   .progress {
-    width: 824px;
+    width: 936px;
     margin: 20px auto 0 auto;
     position: relative;
     .point {
@@ -805,29 +828,29 @@ export default {
       width: 59px;
       height: 31px;
       left: -25px;
-      background: url("~@/assets/pc/common/2/point0.png") no-repeat;
-      background-size: 100% 100%;
+      //background: url("~@/assets/pc/common/2/point0.png") no-repeat;
+      //background-size: 100% 100%;
     }
     .point-7 {
-      top: -5px;
-      width: 62px;
-      height: 40px;
-      left: 545px;
+      top: -11px;
+      width: 45px;
+      height: 55px;
+      left: 622px;
       background: url("~@/assets/pc/common/2/point7.png") no-repeat;
       background-size: 100% 100%;
     }
     .point-10 {
       top: -10px;
-      width: 61px;
-      height: 46px;
-      right: -30px;
+      width: 45px;
+      height: 55px;
+      right: 5px;
       background: url("~@/assets/pc/common/2/point10.png") no-repeat;
       background-size: 100% 100%;
     }
     .point-text {
       font-size: 28px;
       color: #682f12;
-      top: 40px;
+      top: 45px;
       position: absolute;
       text-align: center;
       font-weight: bold;
@@ -836,23 +859,23 @@ export default {
       left: -30px;
     }
     .point-text-7 {
-      left: 530px;
+      left: 590px;
     }
     .point-text-10 {
-      right: -50px;
+      right: -30px;
     }
     .pro-gray {
-      width: 824px;
-      height: 29px;
+      width: 936px;
+      height: 38px;
       background: url("~@/assets/pc/common/2/pro.png") no-repeat center;
       background-size: 100% 100%;
       position: relative;
       .pro-red {
         position: absolute;
-        top: 4px;
-        left: 0;
-        height: 20px;
-        width: 824px;
+        top: 11px;
+        left: 23px;
+        height: 17px;
+        width: 890px;
         background: url("~@/assets/pc/common/2/achieved.png");
         background-size: 0% 100%;
         background-repeat: no-repeat; /* 不重复显示背景图像 */
@@ -864,14 +887,14 @@ export default {
     .rule-title {
       text-transform: uppercase;
       font-size: 36px;
-      color: #682f12;
+      color: #a66948;
       font-weight: 500;
-      margin: 20px auto;
+      margin: 10px auto 0 auto;
     }
     .rule-line{
       margin: 0 auto;
-      height: 20px;
-      width: 477px;
+      height: 11px;
+      width: 257px;
       background-size: 100% 100%;
       background: url("~@/assets/pc/common/2/line1.png") no-repeat center;
     }
@@ -884,7 +907,7 @@ export default {
       justify-content: center;
       font-weight: 500;
       .rule-title {
-        background-color: #833d33;
+        background-color: #d19f70;
         //background: linear-gradient(to right, #e7a530, #eeb747);
         border-radius: 0.2rem;
         color: #ffffff;
@@ -927,13 +950,13 @@ export default {
         font-size: 0.22rem;
         line-height: 0.39rem;
         white-space: pre-wrap;
-        color: #450012;
+        color: #906b46;
         text-align: left;
       }
       .highlight-text {
         font-size: 0.22rem;
         line-height: 0.39rem;
-        color: #b80441;
+        color: #ce9629;
       }
     }
   }

@@ -6,11 +6,11 @@
 <!--        :src="titleUrl"-->
 <!--        alt=""-->
 <!--      />-->
-      <div class="tit-left"></div>
+<!--      <div class="tit-left"></div>-->
       <div>
         <span class="gradient-text">{{ language.rechargeEventName }}</span>
       </div>
-      <div class="tit-right"></div>
+<!--      <div class="tit-right"></div>-->
 <!--      <div class="tit-left-bg"><div class="tit-left"></div></div>-->
 <!--      <div class="tit-text" :class="'tit-text-' + this.$store.state.lang">-->
 <!--        <div class="tit-text-line"></div>-->
@@ -18,19 +18,19 @@
 <!--      </div>-->
 <!--      <div class="tit-right-bg"><div class="tit-right"></div></div>-->
     </div>
-    <div class="recharge-slogan">
-      <div class="recharge-slogan-left"></div>
-      <div class="recharge-slogan-bg">{{ language.rechargeEventSlogan}}</div>
-      <div class="recharge-slogan-right"></div>
-    </div>
+<!--    <div class="recharge-slogan">-->
+<!--      <div class="recharge-slogan-left"></div>-->
+<!--      <div class="recharge-slogan-bg">{{ language.rechargeEventSlogan}}</div>-->
+<!--      <div class="recharge-slogan-right"></div>-->
+<!--    </div>-->
     <div class="recharge-reword-box">
       <div class="gifts">
         <div v-for="item in rechargeConfig" :key="'pc-recharge-reword' + item.price"
           :class="`recharge-reword${item.price}`" @click="getAccumRechargeGift(item.price)">
-          <div v-for="num in [2, 1]" :key="'pc-gift' + item.price + num"
-            :class="[`gift${item.price}-${num}`,
+          <div
+            :class="[`gift${item.price}-1`,
             {
-              [`gift${item.price}-${num}-opened`] : $store.state['isReceived' + item.price + 'Reward'],
+              [`gift${item.price}-1-opened`] : $store.state['isReceived' + item.price + 'Reward'],
               'gift-shake': $store.state.rechargeTotal >=item.price && !$store.state['isReceived' + item.price + 'Reward'],
             }]"
           >
@@ -45,9 +45,9 @@
         <div class="cup cup-0"></div>
         <div v-for="item in rechargeConfig" :key="'pc-cup' + item.price"
           :class="`cup cup-${item.price}`" ></div>
-        <div class="recharge-tip-btn" @click="showTip()" id="recharge-reward-tip">
-          <div class="show-reward" v-show="showRechargeRewardTip" ref="rechargeRewardDemo"></div>
-        </div>
+<!--        <div class="recharge-tip-btn" @click="showTip()" id="recharge-reward-tip">-->
+<!--          <div class="show-reward" v-show="showRechargeRewardTip" ref="rechargeRewardDemo"></div>-->
+<!--        </div>-->
       </div>
     </div>
     <div class="recharged">{{ language.rechargeEventRecharged }}<div class="recharged-total"><i></i>{{ currentTotalRecharge }}</div></div>
@@ -164,10 +164,10 @@ export default {
     },
   },
   mounted() {
-    document.addEventListener('click', this.handleClickOutside);
+    // document.addEventListener('click', this.handleClickOutside);
   },
   beforeDestroy() {
-    document.removeEventListener('click', this.handleClickOutside);
+    // document.removeEventListener('click', this.handleClickOutside);
   }
 };
 </script>
@@ -240,7 +240,7 @@ export default {
     }
     .gradient-text {
       /* 1. 设置渐变背景 */
-      background: linear-gradient(180deg, #c5861f, #6e2f03);
+      background: linear-gradient(180deg, #ffe393, #ece4cd);
       /* 2. 裁剪背景到文字区域 */
       -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
       background-clip: text;
@@ -252,10 +252,10 @@ export default {
       /* 确保元素为块级或内联块级 */
       display: inline-block;
       /* 4. 使用filter添加阴影 */
-      filter: drop-shadow(1px 1px 1px #ffffff)
-      drop-shadow(-1px -1px 1px #ffffff)
-      drop-shadow(1px -1px 1px #ffffff)
-      drop-shadow(-1px 1px 1px #ffffff);
+      //filter: drop-shadow(1px 1px 1px #ffffff)
+      //drop-shadow(-1px -1px 1px #ffffff)
+      //drop-shadow(1px -1px 1px #ffffff)
+      //drop-shadow(-1px 1px 1px #ffffff);
     }
     .tit-right{
       //margin-left: 20px;
@@ -388,12 +388,12 @@ export default {
   }
   .gifts {
     position: relative;
-    height: 280px;
+    height: 190px;
     width: 824px;
     margin: 20px auto 55px auto;
     font-size: 28px;
     font-weight: bold;
-    color: #5b3c3b;
+    color: #ffffe4;
     .recharge-reword499{
       display: flex;
       position: absolute;
@@ -404,16 +404,9 @@ export default {
       flex-direction: column;
       .gift499-1 {
         width: 122px;
-        height: 140px;
+        height: 174px;
         background: url("~@/assets/pc/common/recharge/gift499-1.png") no-repeat center;
         background-size: 100% 100%;
-        //filter: grayscale(50%);
-        cursor: default;
-      }
-      .gift499-2 {
-        margin-bottom: 5px;
-        width: 122px;
-        height: 122px;
         //filter: grayscale(50%);
         cursor: default;
       }
@@ -426,8 +419,8 @@ export default {
         align-items: center;
         margin-top: 5px;
         i{
-          width: 49px;
-          height: 42px;
+          width: 27px;
+          height: 34px;
           background-image: url("~@/assets/pc/common/recharge/vouchers.png");
           background-position: 50%;
           background-size: cover;
@@ -447,16 +440,9 @@ export default {
       flex-direction: column;
       .gift999-1 {
         width: 122px;
-        height: 140px;
+        height: 174px;
         background: url("~@/assets/pc/common/recharge/gift999-1.png") no-repeat center;
         background-size: 100% 100%;
-        //filter: grayscale(50%);
-        cursor: default;
-      }
-      .gift999-2 {
-        margin-bottom: 5px;
-        width: 122px;
-        height: 122px;
         //filter: grayscale(50%);
         cursor: default;
       }
@@ -469,8 +455,8 @@ export default {
         align-items: center;
         margin-top: 5px;
         i{
-          width: 49px;
-          height: 42px;
+          width: 27px;
+          height: 34px;
           background-image: url("~@/assets/pc/common/recharge/vouchers.png");
           background-position: 50%;
           background-size: cover;
@@ -489,17 +475,8 @@ export default {
       flex-direction: column;
       .gift1999-1 {
         width: 122px;
-        height: 140px;
+        height: 174px;
         background: url("~@/assets/pc/common/recharge/gift1999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        //filter: grayscale(50%);
-        cursor: default;
-      }
-      .gift1999-2 {
-        margin-bottom: 5px;
-        width: 122px;
-        height: 122px;
-        background: url("~@/assets/pc/common/recharge/gift1999-2.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
         cursor: default;
@@ -513,8 +490,8 @@ export default {
         align-items: center;
         margin-top: 5px;
         i{
-          width: 49px;
-          height: 42px;
+          width: 27px;
+          height: 34px;
           background-image: url("~@/assets/pc/common/recharge/vouchers.png");
           background-position: 50%;
           background-size: cover;
@@ -533,17 +510,8 @@ export default {
       flex-direction: column;
       .gift2999-1 {
         width: 122px;
-        height: 140px;
+        height: 174px;
         background: url("~@/assets/pc/common/recharge/gift2999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        //filter: grayscale(50%);
-        cursor: default;
-      }
-      .gift2999-2 {
-        margin-bottom: 5px;
-        width: 122px;
-        height: 122px;
-        background: url("~@/assets/pc/common/recharge/gift2999-2.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
         cursor: default;
@@ -557,8 +525,8 @@ export default {
         align-items: center;
         margin-top: 5px;
         i{
-          width: 49px;
-          height: 42px;
+          width: 27px;
+          height: 34px;
           background-image: url("~@/assets/pc/common/recharge/vouchers.png");
           background-position: 50%;
           background-size: cover;
@@ -577,17 +545,8 @@ export default {
       flex-direction: column;
       .gift4999-1 {
         width: 122px;
-        height: 140px;
+        height: 174px;
         background: url("~@/assets/pc/common/recharge/gift4999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        //filter: grayscale(50%);
-        cursor: default;
-      }
-      .gift4999-2 {
-        margin-bottom: 5px;
-        width: 122px;
-        height: 122px;
-        background: url("~@/assets/pc/common/recharge/gift4999-2.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
         cursor: default;
@@ -601,8 +560,8 @@ export default {
         align-items: center;
         margin-top: 5px;
         i{
-          width: 49px;
-          height: 42px;
+          width: 27px;
+          height: 34px;
           background-image: url("~@/assets/pc/common/recharge/vouchers.png");
           background-position: 50%;
           background-size: cover;
@@ -621,17 +580,8 @@ export default {
       flex-direction: column;
       .gift9999-1 {
         width: 122px;
-        height: 140px;
+        height: 174px;
         background: url("~@/assets/pc/common/recharge/gift9999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        //filter: grayscale(50%);
-        cursor: default;
-      }
-      .gift9999-2 {
-        margin-bottom: 5px;
-        width: 122px;
-        height: 122px;
-        background: url("~@/assets/pc/common/recharge/gift9999-2.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
         cursor: default;
@@ -645,8 +595,8 @@ export default {
         align-items: center;
         margin-top: 5px;
         i{
-          width: 49px;
-          height: 42px;
+          width: 27px;
+          height: 34px;
           background-image: url("~@/assets/pc/common/recharge/vouchers.png");
           background-position: 50%;
           background-size: cover;
@@ -727,10 +677,10 @@ export default {
     position: relative;
     .cup {
       position: absolute;
-      top: -25px;
+      top: -15px;
       display: block;
       width: 60px;
-      height: 80px;
+      height: 60px;
       background-size: 100% 100%;
     }
     .cup-0 {
@@ -776,9 +726,9 @@ export default {
       position: relative;
       .pro-red {
         position: absolute;
-        top: 4px;
+        top: 8px;
         left: 0;
-        height: 20px;
+        height: 15px;
         width: 824px;
         background: url("~@/assets/pc/common/recharge/achieved.png");
         background-size: 0% 100%;
@@ -816,7 +766,7 @@ export default {
     align-items: center;
     font-weight: bold;
     font-size: 28px;
-    color: #4e403e;
+    color: #feffbc;
     margin-left: -720px;
     margin-top: 20px;
     .recharged-total{
@@ -826,10 +776,10 @@ export default {
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
-      color: #6c4148;
+      color: #ffffe4;
       i{
-        width: 49px;
-        height: 42px;
+        width: 27px;
+        height: 34px;
         background-image: url("~@/assets/pc/common/recharge/vouchers.png");
         background-position: 50%;
         background-size: cover;
@@ -850,17 +800,17 @@ export default {
     text-transform: uppercase;
     margin: 40px 0;
     a{
-      color: #7f4915;
+      color: #feffbc;
       text-decoration: underline;
     }
     a:hover{
-      color: #7f4915;
+      color: #feffbc;
     }
     a:link{
-      color: #7f4915;
+      color: #feffbc;
     }
     a:visited{
-      color: #7f4915;
+      color: #feffbc;
     }
   }
   .adapt2different-languages{
@@ -898,14 +848,14 @@ export default {
     .rule-title {
       text-transform: uppercase;
       font-size: 36px;
-      color: #682f12;
+      color: #fff6d7;
       font-weight: 500;
-      margin: 40px auto;
+      margin: 20px auto;
     }
     .rule-line{
-      margin: 15px auto 35px auto;
-      height: 20px;
-      width: 477px;
+      margin: 15px auto 15px auto;
+      height: 11px;
+      width: 257px;
       background-size: 100% 100%;
       background: url("~@/assets/pc/common/recharge/line.png") no-repeat center;
     }
@@ -928,20 +878,20 @@ export default {
         font-size: 0.22rem;
         line-height: 0.39rem;
         white-space: pre-wrap;
-        color: #4e403e;
+        color: #fff6d7;
         text-align: left;
         a{
           text-decoration: underline;
-          color: #7f4915;
+          color: #fff6d7;
         }
         a:hover{
-          color: #7f4915;
+          color: #fff6d7;
         }
         a:visited{
-          color: #7f4915;
+          color: #fff6d7;
         }
         a:link{
-          color: #7f4915;
+          color: #fff6d7;
         }
       }
     }

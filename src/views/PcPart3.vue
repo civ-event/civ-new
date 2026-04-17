@@ -7,16 +7,16 @@
 <!--        alt=""-->
 <!--      />-->
 <!--      <div class="tit-left"></div>-->
-<!--      <div >-->
-<!--        <span class="gradient-text">{{ language.module2Title }}</span>-->
-<!--      </div>-->
-<!--      <div class="tit-right"></div>-->
-      <div class="tit-left-bg"><div class="tit-left"></div></div>
-      <div class="tit-text" :class="'tit-text-' + this.$store.state.lang">
-        <div class="tit-text-line"></div>
+      <div >
         <span class="gradient-text">{{ language.module2Title }}</span>
       </div>
-      <div class="tit-right-bg"><div class="tit-right"></div></div>
+<!--      <div class="tit-right"></div>-->
+<!--      <div class="tit-left-bg"><div class="tit-left"></div></div>-->
+<!--      <div class="tit-text" :class="'tit-text-' + this.$store.state.lang">-->
+<!--        <div class="tit-text-line"></div>-->
+<!--        <span class="gradient-text">{{ language.module2Title }}</span>-->
+<!--      </div>-->
+<!--      <div class="tit-right-bg"><div class="tit-right"></div></div>-->
     </div>
     <h6 class="tit-time">
       {{ language.module2TitleTime}}{{module2ActivityTime}}
@@ -166,28 +166,28 @@ export default {
     //  width: 836px;
     //  height: 117px;
     //}
-    //.tit-left{
-    //  //margin-right: 20px;
-    //  width: 58px;
-    //  height: 110px;
-    //  background: url("~@/assets/pc/common/3/tit-left-bg.png") no-repeat center;
-    //  background-size: 100% 100%;
-    //}
-    //.gradient-text {
-    //  /* 1. 设置渐变背景 */
-    //  background: linear-gradient(180deg, #ededff, #d4d4ff);
-    //  /* 2. 裁剪背景到文字区域 */
-    //  -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
-    //  background-clip: text;
-    //  /* 3. 设置文字颜色透明 */
-    //  color: transparent;
-    //  /* 或使用 -webkit-text-fill-color: transparent; */
-    //  font-size: 101px;
-    //  font-weight: bold;
-    //  /* 确保元素为块级或内联块级 */
-    //  display: inline-block;
-    //  //filter: drop-shadow(3px 3px 3px #fbf8ff) drop-shadow(-3px -3px 3px #fbf8ff) drop-shadow(3px -3px 3px #fbf8ff) drop-shadow(-3px 3px 3px #fbf8ff);
-    //}
+    .tit-left{
+      //margin-right: 20px;
+      width: 58px;
+      height: 110px;
+      background: url("~@/assets/pc/common/3/tit-left-bg.png") no-repeat center;
+      background-size: 100% 100%;
+    }
+    .gradient-text {
+      /* 1. 设置渐变背景 */
+      background: linear-gradient(180deg, #644625, #955c1e);
+      /* 2. 裁剪背景到文字区域 */
+      -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+      background-clip: text;
+      /* 3. 设置文字颜色透明 */
+      color: transparent;
+      /* 或使用 -webkit-text-fill-color: transparent; */
+      font-size: 101px;
+      font-weight: bold;
+      /* 确保元素为块级或内联块级 */
+      display: inline-block;
+      //filter: drop-shadow(3px 3px 3px #fbf8ff) drop-shadow(-3px -3px 3px #fbf8ff) drop-shadow(3px -3px 3px #fbf8ff) drop-shadow(-3px 3px 3px #fbf8ff);
+    }
 
     //.gradient-text {
     //  background: #94260d;
@@ -199,63 +199,63 @@ export default {
     //  padding: 0 88px;
     //  line-height: 116px;
     //}
-    //.tit-right{
-    //  //margin-left: 20px;
-    //  width: 58px;
-    //  height: 110px;
-    //  background: url("~@/assets/pc/common/3/tit-right-bg.png") no-repeat center;
-    //  background-size: 100% 100%;
-    //}
+    .tit-right{
+      //margin-left: 20px;
+      width: 58px;
+      height: 110px;
+      background: url("~@/assets/pc/common/3/tit-right-bg.png") no-repeat center;
+      background-size: 100% 100%;
+    }
 
-    .tit-left-bg{
-      position: relative;
-      height: 120px;
-      width: 150px;
-      //border-bottom: 1px solid #f1216f;
-      .tit-left{
-        position: absolute;
-        left: 0;
-        bottom: 30px;
-        width: 142px;
-        height: 50px;
-        background: url("~@/assets/pc/common/2/tit-left-bg.png") no-repeat center;
-        background-size: 100% 100%;
-      }
-    }
-    .tit-text{
-      position: relative;
-      height: 135px;
-      border-bottom: 1px solid #f1216f;
-      .tit-text-line{
-        position: absolute;
-        transform: translateX(-50%);
-        width: 80%;
-        height: 1px;
-        bottom: -8px;
-        left: 50%;
-        border-bottom: 1px solid #f1216f;
-      }
-      .gradient-text {
-        text-transform: uppercase;
-        /* 1. 设置渐变背景 */
-        background: linear-gradient(180deg, #ce0b51, #ff447d);
-        /* 2. 裁剪背景到文字区域 */
-        -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
-        background-clip: text;
-        /* 3. 设置文字颜色透明 */
-        color: transparent;
-        /* 或使用 -webkit-text-fill-color: transparent; */
-        font-weight: bold;
-        font-size: 101px;
-        /* 确保元素为块级或内联块级 */
-        display: inline-block;
-        /* 4. 使用filter添加阴影 */
-        filter: drop-shadow(2px 2px 2px #ffffff)
-        drop-shadow(-2px -2px 2px #ffffff)
-        drop-shadow(2px -2px 2px #ffffff)
-        drop-shadow(-2px 2px 2px #ffffff);
-      }
-    }
+    //.tit-left-bg{
+    //  position: relative;
+    //  height: 120px;
+    //  width: 150px;
+    //  //border-bottom: 1px solid #f1216f;
+    //  .tit-left{
+    //    position: absolute;
+    //    left: 0;
+    //    bottom: 30px;
+    //    width: 142px;
+    //    height: 50px;
+    //    background: url("~@/assets/pc/common/2/tit-left-bg.png") no-repeat center;
+    //    background-size: 100% 100%;
+    //  }
+    //}
+    //.tit-text{
+    //  position: relative;
+    //  height: 135px;
+    //  border-bottom: 1px solid #f1216f;
+    //  .tit-text-line{
+    //    position: absolute;
+    //    transform: translateX(-50%);
+    //    width: 80%;
+    //    height: 1px;
+    //    bottom: -8px;
+    //    left: 50%;
+    //    border-bottom: 1px solid #f1216f;
+    //  }
+    //  .gradient-text {
+    //    text-transform: uppercase;
+    //    /* 1. 设置渐变背景 */
+    //    background: linear-gradient(180deg, #ce0b51, #ff447d);
+    //    /* 2. 裁剪背景到文字区域 */
+    //    -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+    //    background-clip: text;
+    //    /* 3. 设置文字颜色透明 */
+    //    color: transparent;
+    //    /* 或使用 -webkit-text-fill-color: transparent; */
+    //    font-weight: bold;
+    //    font-size: 101px;
+    //    /* 确保元素为块级或内联块级 */
+    //    display: inline-block;
+    //    /* 4. 使用filter添加阴影 */
+    //    filter: drop-shadow(2px 2px 2px #ffffff)
+    //    drop-shadow(-2px -2px 2px #ffffff)
+    //    drop-shadow(2px -2px 2px #ffffff)
+    //    drop-shadow(-2px 2px 2px #ffffff);
+    //  }
+    //}
     .tit-text-en{
       height: 115px;
     }
@@ -277,34 +277,34 @@ export default {
     .tit-text-th{
       height: 125px;
     }
-    .tit-right-bg{
-      position: relative;
-      height: 120px;
-      width: 150px;
-      //border-bottom: 1px solid #f1216f;
-      .tit-right{
-        position: absolute;
-        right: 0;
-        bottom: 30px;
-        width: 142px;
-        height: 50px;
-        background: url("~@/assets/pc/common/2/tit-right-bg.png") no-repeat center;
-        background-size: 100% 100%;
-      }
-    }
+    //.tit-right-bg{
+    //  position: relative;
+    //  height: 120px;
+    //  width: 150px;
+    //  //border-bottom: 1px solid #f1216f;
+    //  .tit-right{
+    //    position: absolute;
+    //    right: 0;
+    //    bottom: 30px;
+    //    width: 142px;
+    //    height: 50px;
+    //    background: url("~@/assets/pc/common/2/tit-right-bg.png") no-repeat center;
+    //    background-size: 100% 100%;
+    //  }
+    //}
   }
   .tit-time{
     font-size: 24px;
-    color: #c9054d;
+    color: #7c5511;
     font-weight: 500;
     margin-top: 25px;
   }
   .tit-info {
     margin-top: 30px;
     font-size: 30px;
-    color: #c9054d;
+    color: #906137;
     .role-tickets{
-      color: #c9054d;
+      color: #ed8233;
       margin-left: 10px;
       text-decoration: underline;
     }
@@ -314,7 +314,7 @@ export default {
     .rule-title {
       text-transform: uppercase;
       font-size: 36px;
-      color: #ce0a51;
+      color: #a66948;
       font-weight: 500;
       margin: 0 auto;
     }
@@ -334,7 +334,7 @@ export default {
       justify-content: center;
       font-weight: 500;
       .rule-title {
-        background-color: #a90024;
+        background-color: #d19f70;
         //background: linear-gradient(to right, #e7a530, #eeb747);
         border-radius: 0.2rem;
         color: #ffffff;
@@ -387,7 +387,7 @@ export default {
           font-size: 0.22rem;
           line-height: 0.39rem;
           white-space: pre-wrap;
-          color: #44000d;
+          color: #906b46;
           text-align: left;
         }
       }
@@ -395,7 +395,7 @@ export default {
         font-size: 0.22rem;
         line-height: 0.39rem;
         white-space: pre-wrap;
-        color: #44000d;
+        color: #906b46;
         text-align: left;
         a{
           text-decoration: underline;
@@ -414,7 +414,7 @@ export default {
       .highlight-text {
         font-size: 0.22rem;
         line-height: 0.39rem;
-        color: #a90024;
+        color: #ce9629;
       }
     }
   }

@@ -1,16 +1,18 @@
 <template>
   <div :class="ismobile ? 'carousel-wap' : 'carousel-pc'">
     <div class="carousel-arrow carousel-arrow-left" @click="prev"></div>
-    <div class="carousel-bg">
+    <div class="carousel-bg" v-if="images.length > 0">
       <div class="carousel-inner">
-        <transition-group :name="transitionName" tag="div" class="carousel-track">
+        <div class="carousel-track">
           <img
+            v-for="(src, index) in images"
+            :key="index"
             class="carousel-img"
-            :src="images[currentIndex]"
-            :key="currentIndex"
+            :class="getSlideClass(index)"
+            :src="src"
             alt=""
           />
-        </transition-group>
+        </div>
       </div>
       <div class="carousel-dots" v-if="showDots">
       <span
@@ -59,8 +61,9 @@ export default {
   data() {
     return {
       currentIndex: 0,
+      prevIndex: -1,
       timer: null,
-      transitionName: "carousel-slide-left",
+      direction: "left",
     };
   },
   watch: {
@@ -86,29 +89,46 @@ export default {
   },
   methods: {
     prev() {
-      this.transitionName = "carousel-slide-right";
+      this.direction = "right";
+      this.prevIndex = this.currentIndex;
       this.currentIndex =
         (this.currentIndex - 1 + this.images.length) % this.images.length;
       this.restartAutoplay();
     },
     next() {
-      this.transitionName = "carousel-slide-left";
+      this.direction = "left";
+      this.prevIndex = this.currentIndex;
       this.currentIndex = (this.currentIndex + 1) % this.images.length;
       this.restartAutoplay();
     },
     goTo(index) {
-      this.transitionName =
-        index > this.currentIndex
-          ? "carousel-slide-left"
-          : "carousel-slide-right";
+      this.direction =
+        index > this.currentIndex ? "left" : "right";
+      this.prevIndex = this.currentIndex;
       this.currentIndex = index;
       this.restartAutoplay();
+    },
+    getSlideClass(index) {
+      if (index === this.currentIndex) {
+        return this.prevIndex === -1
+          ? "slide-active"
+          : this.direction === "left"
+          ? "slide-enter-from-right"
+          : "slide-enter-from-left";
+      }
+      if (index === this.prevIndex) {
+        return this.direction === "left"
+          ? "slide-leave-to-left"
+          : "slide-leave-to-right";
+      }
+      return "slide-hidden";
     },
     startAutoplay() {
       this.stopAutoplay();
       if (this.images.length > 1) {
         this.timer = setInterval(() => {
-          this.transitionName = "carousel-slide-left";
+          this.direction = "left";
+          this.prevIndex = this.currentIndex;
           this.currentIndex = (this.currentIndex + 1) % this.images.length;
         }, this.interval);
       }
@@ -163,6 +183,33 @@ export default {
         position: absolute;
         top: 0;
         left: 0;
+        transition: transform 0.5s ease;
+
+        &.slide-active {
+          transform: translateX(0);
+          z-index: 1;
+        }
+        &.slide-enter-from-right {
+          animation: enterFromRight 0.5s ease forwards;
+          z-index: 1;
+        }
+        &.slide-enter-from-left {
+          animation: enterFromLeft 0.5s ease forwards;
+          z-index: 1;
+        }
+        &.slide-leave-to-left {
+          animation: leaveToLeft 0.5s ease forwards;
+          z-index: 1;
+        }
+        &.slide-leave-to-right {
+          animation: leaveToRight 0.5s ease forwards;
+          z-index: 1;
+        }
+        &.slide-hidden {
+          transform: translateX(100%);
+          z-index: 0;
+          visibility: hidden;
+        }
       }
     }
     .carousel-dots {
@@ -213,35 +260,24 @@ export default {
 
 }
 
+@keyframes enterFromRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes enterFromLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes leaveToLeft {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@keyframes leaveToRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
 
 </style>
 
-<style lang="scss">
-// 向左滑动（下一张）：新图从右侧滑入，旧图向左滑出
-.carousel-slide-left-enter-active,
-.carousel-slide-left-leave-active {
-  transition: transform 0.5s ease;
-}
 
-.carousel-slide-left-enter {
-  transform: translateX(100%);
-}
-
-.carousel-slide-left-leave-to {
-  transform: translateX(-100%);
-}
-
-// 向右滑动（上一张）：新图从左侧滑入，旧图向右滑出
-.carousel-slide-right-enter-active,
-.carousel-slide-right-leave-active {
-  transition: transform 0.5s ease;
-}
-
-.carousel-slide-right-enter {
-  transform: translateX(-100%);
-}
-
-.carousel-slide-right-leave-to {
-  transform: translateX(100%);
-}
-</style>
