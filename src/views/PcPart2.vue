@@ -299,7 +299,7 @@ export default {
   }
 }
 .page2 {
-  margin-top: 100px;
+  margin-top: 120px;
   display: flex;
   flex-direction: column;
   justify-items: center;
@@ -447,6 +447,7 @@ export default {
   }
 
   .pic {
+    margin-top: 20px;
     margin-left: auto;
     margin-right: auto;
     height: 484px;
@@ -469,12 +470,12 @@ export default {
 
   .record {
     cursor: pointer;
-    margin-top: 20px;
+    margin-top: 30px;
     color: #de5c47;
     text-decoration: underline;
     text-align: left;
     font-size: 23px;
-    margin-left: 1280px;
+    margin-left: 1130px;
     font-weight: 500;
     height: 30px;
   }
@@ -484,6 +485,7 @@ export default {
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
+    margin-top: 80px;
     .reward-title-left {
       width: 55px;
       height: 81px;
@@ -513,7 +515,7 @@ export default {
     }
   }
   .daily-sign-in-box {
-    margin: 30px auto 0 auto;
+    margin: 40px auto 0 auto;
     width: 1920px;
     height: 286px;
     //background: url("~@/assets/pc/common/2/sign-in-bg.png") no-repeat center;
@@ -964,38 +966,20 @@ export default {
     width: 100%;
     height: 0px;
   }
-  .adapt2different-languages-tw{
-    height: 460px;
-  }
   .adapt2different-languages-en{
-    height: 380px;
+    height: 180px;
   }
   .adapt2different-languages-de{
-    height: 350px;
+    height: 170px;
   }
   .adapt2different-languages-fr{
-    height: 350px;
-  }
-  .adapt2different-languages-ru{
-    height: 360px;
+    height: 170px;
   }
   .adapt2different-languages-pt{
-    height: 360px;
+    height: 150px;
   }
   .adapt2different-languages-es{
-    height: 370px;
-  }
-  .adapt2different-languages-ja{
-    height: 410px;
-  }
-  .adapt2different-languages-ko{
-    height: 420px;
-  }
-  .adapt2different-languages-zh{
-    height: 460px;
-  }
-  .adapt2different-languages-th{
-    height: 430px;
+    height: 170px;
   }
 }
 </style>

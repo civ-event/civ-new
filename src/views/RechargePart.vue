@@ -101,7 +101,7 @@ export default {
       return imagePath;
     },
     currentTotalRecharge() {
-      if(this.$store.state.rechargeTotal > 4999){
+      if(this.$store.state.rechargeTotal > 9999){
         return 9999;
       }
       return this.$store.state.rechargeTotal;

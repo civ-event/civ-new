@@ -8,6 +8,8 @@
         <a :href="language.module3privacy_url" target="_blank">{{language.module3privacy}}</a>
         |
         <a :href="language.module3terms_url"  target="_blank">{{language.module3terms}}</a>
+        |
+        <a :href="language.module3privacy_settings_url"  target="_blank">{{language.module3privacy_settings}}</a>
       </div>
       <div class="limit">{{language.module3limit}}</div>
       <div class="copyright">{{language.module3copyright}}</div>

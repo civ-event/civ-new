@@ -34,6 +34,7 @@
               'gift-shake': $store.state.rechargeTotal >=item.price && !$store.state['isReceived' + item.price + 'Reward'],
             }]"
           >
+            <div class="pc-recharge-reward-text" :style="$store.state['isReceived' + item.price + 'Reward'] ? 'filter: grayscale(50%)' : ''">{{ language["rechargeEventRewardText" + item.price]}}</div>
           </div>
           <span :class="`gift${item.price}-cup-text`"><i></i>{{item.price}}</span>
         </div>
@@ -114,7 +115,7 @@ export default {
       return imagePath;
     },
     currentTotalRecharge() {
-      if(this.$store.state.rechargeTotal > 4999){
+      if(this.$store.state.rechargeTotal > 9999){
         return 9999;
       }
       return this.$store.state.rechargeTotal;
@@ -394,6 +395,17 @@ export default {
     font-size: 28px;
     font-weight: bold;
     color: #ffffe4;
+    .pc-recharge-reward-text{
+      color: #b3862d;
+      font-size: 14px;
+      width: 95%;
+      height: 38px;
+      margin: 114px auto 0 auto;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+    }
     .recharge-reword499{
       display: flex;
       position: absolute;
