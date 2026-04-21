@@ -123,8 +123,6 @@ export default {
     return {
       showNotification: false,
       notificationMessage: "",
-      rechargeLotteryTime: process.env.VUE_APP_RECHARGE_LOTTERY_TIME,
-      couponValidityTime: process.env.VUE_APP_COUPON_VALIDITY_TIME,
       oneChanceNum: process.env.VUE_APP_RECHARGE_LOTTERY_ONE_CHANCE_NUM,
     };
   },
@@ -139,6 +137,12 @@ export default {
   },
   computed: {
     ...mapGetters(["language"]),
+    rechargeLotteryTime() {
+      return this.$store.state.rechargeLotteryTime;
+    },
+    couponValidityTime() {
+      return this.$store.state.couponValidityTime;
+    },
     progressBar() {
       return ( this.$store.state.rechargedNum % this.oneChanceNum/this.oneChanceNum).toFixed(2) * 100;
     },

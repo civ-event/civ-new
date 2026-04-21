@@ -166,18 +166,20 @@ export default {
     return {
       signIn7DayTip: false, // 签到7天礼包弹窗
       signIn10DayTip: false, // 签到10天礼包弹窗
-      module1ActivityTime: process.env.VUE_APP_SIGN_ACTIVITY_TIME,
       isDebug: process.env.VUE_APP_DEBUG,
       carouselImages: [
-        require("@/assets/pc/common/2/pic1.png"),
-        require("@/assets/pc/common/2/pic2.png"),
-        require("@/assets/pc/common/2/pic3.png"),
         require("@/assets/pc/common/2/pic4.png"),
+        require("@/assets/pc/common/2/pic3.png"),
+        require("@/assets/pc/common/2/pic2.png"),
+        require("@/assets/pc/common/2/pic1.png"),
       ],
     };
   },
   computed: {
     ...mapGetters(["language"]),
+    module1ActivityTime() {
+      return this.$store.state.signActivityTime;
+    },
     isTest() {
       return this.isDebug === "true";
     },
@@ -684,14 +686,19 @@ export default {
     }
     .gift-shake {
       animation: shake 1s infinite;
+      cursor: pointer;
     }
     .gift1-opened {
-      background: url("~@/assets/pc/common/2/gift1-open.png") no-repeat center;
-      background-size: 100% 100%;
+      filter: grayscale(50%);
+      cursor: default;
+      //background: url("~@/assets/pc/common/2/gift1-open.png") no-repeat center;
+      //background-size: 100% 100%;
     }
     .gift2-opened {
-      background: url("~@/assets/pc/common/2/gift2-open.png") no-repeat center;
-      background-size: 100% 100%;
+      filter: grayscale(50%);
+      cursor: default;
+      //background: url("~@/assets/pc/common/2/gift2-open.png") no-repeat center;
+      //background-size: 100% 100%;
     }
     .popup1{
       font-size: 14px;

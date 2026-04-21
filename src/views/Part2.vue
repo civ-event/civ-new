@@ -2,23 +2,32 @@
   <div class="page2" id="page2">
     <div class="tit-bg">
         <!-- <img class="tit" :src="titleUrl" alt="" /> -->
-       <div class="tit-left"></div>
+<!--       <div class="tit-left"></div>-->
        <div>
          <span class="gradient-text">{{ language.module1Title }}</span>
        </div>
-       <div class="tit-right"></div>
+<!--       <div class="tit-right"></div>-->
     </div>
-       <div class="underline">
-        <img src="@/assets/wap/common/2/line.png" alt="">
-       </div>
+<!--     <div class="underline">-->
+<!--      <img src="@/assets/wap/common/2/line.png" alt="">-->
+<!--     </div>-->
     <h6 class="tit-info">
       {{ language.module1ActivityTime}}{{module1ActivityTime}}
     </h6>
-    <div class="pic" id="pic"></div>
-    <div class="current-time">{{language.module1CurrentTime}} {{ $store.state.currentTime }}</div>
+    <div class="pic" id="pic">
+      <image-carousel
+        :images="carouselImages"
+        :interval="5000"
+      />
+      <div class="current-time">{{language.module1CurrentTime}} {{ $store.state.currentTime }}</div>
+    </div>
     <h6 class="record" @click="$store.dispatch('openSignRocord');">{{ language.module1Record }}</h6>
-    <div class="reward-title">{{language.module1RewardTitle}}</div>
-    <div class="reward-line"/>
+    <div class="reward-title">
+      <div class="reward-title-left"></div>
+      <div class="reward-title-bg">{{ language.module1RewardTitle}}</div>
+      <div class="reward-title-right"></div>
+    </div>
+<!--    <div class="reward-line"/>-->
     <div class="daily-sign-in-box">
       <div class="daily-sign-in-area">
           <div class="sign-in-bg" v-for="(item, index) in [1,2,3,4,5,6,7,8,9,10]" :key="index" :style="{ backgroundImage: 'url(' + signInDayBg(item) + ')' }">
@@ -39,11 +48,15 @@
       </div>
     </div>
     <div class="accumulated-reword-box">
-      <div class="accumulated-title">{{ language.module1SumTitle }}</div>
-      <div class="accumulated-times">
-        {{ language.module1SumFirst }} {{ $store.state.checkInTotal }} {{ language.module1SumLast }}
+      <div class="accumulated-reword-title">
+        <div class="accumulated-reword-title-left"></div>
+        <div class="accumulated-reword-title-bg">
+          <div class="accumulated-reword-title-text">{{ language.module1SumTitle }}</div>
+          <div class="accumulated-reword-title-count">{{ language.module1SumFirst }} <span style="text-decoration: underline">{{ $store.state.checkInTotal }}</span> {{ language.module1SumLast }}</div>
+        </div>
+        <div class="accumulated-reword-title-right"></div>
       </div>
-      <div class="accumulated-line"></div>
+<!--      <div class="accumulated-line"></div>-->
       <div class="gifts">
         <div
           id="accum-7day-gift"
@@ -69,16 +82,6 @@
               <div class="gift-img1"></div>
               <div class="gift-text">{{ language.module1SumGift1_1 }}</div>
             </div>
-            <hr class="popup-line">
-            <div class="content-row">
-              <div class="gift-img2"></div>
-              <div class="gift-text">{{ language.module1SumGift1_2 }}</div>
-            </div>
-            <hr class="popup-line">
-            <div class="content-row">
-              <div class="gift-img3"></div>
-              <div class="gift-text">{{ language.module1SumGift1_3 }}</div>
-            </div>
           </div>
         </div>
         <div class="popup2" v-show="signIn10DayTip" ref="popup2">
@@ -86,16 +89,6 @@
             <div class="content-row">
               <div class="gift-img1"></div>
               <div class="gift-text">{{ language.module1SumGift2_1 }}</div>
-            </div>
-            <hr class="popup-line">
-            <div class="content-row">
-              <div class="gift-img2"></div>
-              <div class="gift-text">{{ language.module1SumGift2_2 }}</div>
-            </div>
-            <hr class="popup-line">
-            <div class="content-row">
-              <div class="gift-img3"></div>
-              <div class="gift-text">{{ language.module1SumGift2_3 }}</div>
             </div>
           </div>
         </div>
@@ -122,19 +115,30 @@
 </template>
 <script>
 import { mapGetters } from "vuex";
-import { sign, acSign, userInfo } from "@/api/index";
+import ImageCarousel from "@/components/ImageCarousel.vue";
 export default {
   name: "part2",
+  components: {
+    ImageCarousel,
+  },
   data() {
     return {
       signIn7DayTip: false, // 签到7天礼包弹窗
       signIn10DayTip: false, // 签到10天礼包弹窗
-      module1ActivityTime: process.env.VUE_APP_SIGN_ACTIVITY_TIME,
       isDebug: process.env.VUE_APP_DEBUG,
+      carouselImages: [
+        require("@/assets/wap/common/2/pic4.png"),
+        require("@/assets/wap/common/2/pic3.png"),
+        require("@/assets/wap/common/2/pic2.png"),
+        require("@/assets/wap/common/2/pic1.png"),
+      ],
     };
   },
   computed: {
     ...mapGetters(["language"]),
+    module1ActivityTime() {
+      return this.$store.state.signActivityTime;
+    },
     isTest() {
       return this.isDebug === "true";
     },
@@ -256,7 +260,7 @@ export default {
   }
 }
 .page2 {
-  margin-top: -0.9rem;
+  margin-top: -0.5rem;
   display: flex;
   flex-direction: column;
   justify-items: center;
@@ -286,7 +290,7 @@ export default {
     }
     .gradient-text {
     //  background: linear-gradient(180deg, #f1c0d2 0%, #ec2d6c 50%, #cc084f 100%);
-      background: linear-gradient(180deg, #c5861f, #6e2f03);
+      background: linear-gradient(180deg, #644625, #955c1e);
      -webkit-background-clip: text;
      background-clip: text;
     //  -webkit-text-fill-color: transparent;
@@ -322,59 +326,82 @@ export default {
   }
 
   .tit-info {
-    margin-top: 0.3rem;
-    font-size: 0.1826rem;
-    color: #8d5b31;
+    margin-top: 0.1rem;
+    font-size: 0.18rem;
+    color: #7c5511;
     font-weight: 500;
+    height: 0.25rem;
     // text-shadow: #fff9f0 0.02rem 0 0.02rem, #fff9f0 -0.02rem 0 0.02rem, #fff9f0 0 -0.02rem 0.02rem, #fff9f0 0 0.02rem 0.02rem;
   }
 
   .pic {
-    margin-top: 0.15rem;
+    margin-top: 0.2rem;
     margin-left: auto;
     margin-right: auto;
-    height: 3.83rem;
-    width: 7.17rem;
-    background: url("~@/assets/wap/common/2/pic.png") no-repeat center;
+    height: 3.67rem;
+    width: 5.25rem;
+    background: url("~@/assets/wap/common/2/pic-bg.png") no-repeat center;
     background-size: 100% 100%;
-  }
-  .current-time{
-    margin-top: 0.15rem;
-    font-size: 0.18rem;
-    color: #84562d;
-    font-weight: 500;
+    padding-top: 0.1rem;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    .current-time{
+      margin-top: 0.1rem;
+      font-size: 0.18rem;
+      color: #f6e9d3;
+      font-weight: 500;
+    }
   }
   .record {
-    color: #ff8124;
+    color: #de5c47;
     text-decoration: underline;
     text-align: right;
     font-size: 0.175rem;
-    margin-right: 0.3rem;
-    margin-top: 0.1rem;
+    margin-right: 1.1rem;
+    margin-top: 0.25rem;
     font-weight: 500;
   }
-  .reward-title{
-    text-transform: uppercase;
-    color: #682f12;
-    font-size: 0.27rem;
-    font-weight: 500;
-    width: 6.1rem;
-    height: 0.31rem;
-    margin: 0.15rem auto 0 auto;
-    background-size: 100% 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
-  .reward-line{
-    margin: 0.05rem auto 0 auto;
-    height: 0.1rem;
-    width: 2.49rem;
-    background: url("~@/assets/wap/common/2/sign-in-reward-line.png") no-repeat center;
-    background-size: cover;
+  .reward-title {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    margin-top: 0.25rem;
+    .reward-title-left {
+      width: 0.47rem;
+      height: 0.71rem;
+      background: url("~@/assets/wap/common/2/reward-title-left.png")
+      no-repeat;
+      background-size: cover;
+    }
+    .reward-title-bg {
+      display: inline-block;
+      width: fit-content;
+      text-transform: uppercase;
+      font-size: 0.27rem;
+      color: #a66948;
+      font-weight: 500;
+      height: 0.71rem;
+      line-height: 0.65rem;
+      background: url("~@/assets/wap/common/2/reward-title-bg.png")
+      repeat-x;
+      background-size: 100% 100%;
+    }
+    .reward-title-right {
+      width: 0.47rem;
+      height: 0.71rem;
+      background: url("~@/assets/wap/common/2/reward-title-right.png")
+      no-repeat;
+      background-size: cover;
+    }
   }
 
   .daily-sign-in-box {
-    margin: 0.1rem auto 0 auto;
+    margin: 0.2rem auto 0 auto;
     width: 7.5rem;
     height: 3.9rem;
     //background: url("~@/assets/wap/common/2/sign-in-bg.png") no-repeat center;
@@ -391,19 +418,19 @@ export default {
       justify-content: space-between;
       align-items: center;
       .sign-in-bg{
-        margin-top: 0.1rem;
-        width: 1.17rem;
-        height: 1.84rem;
+        margin: 0.1rem 0.1rem;
+        width: 1.09rem;
+        height: 1.54rem;
         background-size: 100% 100%;
         background-position: center;
         background-repeat: no-repeat;
         position: relative;
         .sign-hover{
           position: absolute;
-          top: 0.06rem;
-          left: -0.05rem;
-          width: 1.27rem;
-          height: 1.7rem;
+          top: -0.03rem;
+          left: -0.04rem;
+          width: 1.16rem;
+          height: 1.63rem;
           animation: signInHover 1.5s infinite;
           background: url("~@/assets/wap/common/2/sign-in-hover.png") no-repeat center;
           background-size: 100% 100%;
@@ -426,32 +453,32 @@ export default {
           font-size: 0.2rem;
           font-weight: bold;
           position: absolute;
-          top: 0.2rem;
-          left: 0.09rem;
-          width: 0.96rem;
+          top: 0.1rem;
+          left: 0.06rem;
+          width: 0.98rem;
           height: 0.35rem;
           text-transform: uppercase;
         }
         .daily-title-yellow{
-          color: #682f12;
+          color: #e5b50d;
         }
         .daily-title-green{
-          color: #682f12;
+          color: #bc9959;
         }
         .rewards{
           display: flex;
           flex-direction: row;
           justify-content: center;
-          color: #fff5e1;
+          color: #ffffff;
           align-items: center;
           line-height: 0.12rem;
           font-size: 0.13rem;
           font-weight: 600;
           position: absolute;
-          top: 1.33rem;
-          left: 0.09rem;
-          width: 0.99rem;
-          height: 0.34rem;
+          top: 1.18rem;
+          left: 0.06rem;
+          width: 0.98rem;
+          height: 0.33rem;
         }
       }
     }
@@ -460,71 +487,106 @@ export default {
   .accumulated-reword-box {
     margin-top: 0.3rem;
     color: #682f12;
-    .accumulated-title {
-      text-transform: uppercase;
-      color: #682f12;
-      font-size: 0.27rem;
-      font-weight: 500;
-      width: 6.1rem;
-      height: 0.31rem;
-      margin: 0 auto;
-    }
-    .accumulated-times {
-      margin-top: 0.1rem;
-      font-size: 0.213rem;
-      font-weight: 500;
-    }
-    .accumulated-line{
-      margin: 0.01rem auto 0 auto;
-      height: 0.16rem;
-      width: 2.59rem;
-      background: url("~@/assets/wap/common/2/sign-in-reward-line.png") no-repeat center;
+  }
+  .accumulated-reword-title {
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    .accumulated-reword-title-left {
+      width: 0.45rem;
+      height: 0.82rem;
+      background: url("~@/assets/wap/common/2/accumulated-reword-title-left.png")
+      no-repeat;
       background-size: cover;
     }
-
+    .accumulated-reword-title-bg {
+      display: flex;
+      flex-direction: column;
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;
+      width: fit-content;
+      text-transform: uppercase;
+      color: #a66948;
+      font-weight: 500;
+      height: 0.82rem;
+      line-height: 0.6rem;
+      background: url("~@/assets/wap/common/2/accumulated-reword-title-bg.png")repeat-x;
+      background-size: 100% 100%;
+      .accumulated-reword-title-text{
+        font-weight: bold;
+        height: 0.35rem;
+        line-height: 0.5rem;
+        font-size: 0.28rem;
+        color: #a66948;
+      }
+      .accumulated-reword-title-count{
+        font-weight: bold;
+        font-size: 0.21rem;
+        height: 0.4rem;
+        line-height: 0.4rem;
+        color: #a66948;
+      }
+    }
+    .accumulated-reword-title-right {
+      width: 0.45rem;
+      height: 0.82rem;
+      background: url("~@/assets/pc/common/2/accumulated-reword-title-right.png")
+      no-repeat;
+      background-size: cover;
+    }
   }
   .gifts {
-    margin-top: 0.2rem;
+    margin-top: 1.1rem;
     position: relative;
-    height: 1rem;
+    height: 0.8rem;
     width: 7.5rem;
     .gift1 {
       position: absolute;
-      left: 4.5rem;
-      width: 1rem;
-      height: 0.84rem;
+      margin-top: 0.08rem;
+      left: 4.73rem;
+      width: 0.56rem;
+      height: 0.56rem;
       background: url("~@/assets/wap/common/2/gift1.png") no-repeat center;
       background-size: 100% 100%;
     }
     .gift2 {
       position: absolute;
-      left: 6.4rem;
-      width: 1rem;
-      height: 0.84rem;
+      left: 6.6rem;
+      width: 0.76rem;
+      height: 0.68rem;
       background: url("~@/assets/wap/common/2/gift2.png") no-repeat center;
       background-size: 100% 100%;
     }
     .gift-shake {
       animation: shake 1s infinite;
+      cursor: pointer;
     }
     .gift1-opened {
-      background: url("~@/assets/wap/common/2/gift1-open.png") no-repeat center;
-      background-size: 100% 100%;
+      filter: grayscale(50%);
+      cursor: default;
+      //background: url("~@/assets/wap/common/2/gift1-open.png") no-repeat center;
+      //background-size: 100% 100%;
     }
     .gift2-opened {
-      background: url("~@/assets/wap/common/2/gift2-open.png") no-repeat center;
-      background-size: 100% 100%;
+      filter: grayscale(50%);
+      cursor: default;
+      //background: url("~@/assets/wap/common/2/gift2-open.png") no-repeat center;
+      //background-size: 100% 100%;
     }
     .popup1{
       font-size: 13.77rem;
       color: #ffffff;
       position: absolute;
-      top: -2.5rem;
-      left: 3.6rem;
+      top: -1rem;
+      left: 4rem;
       width: 2rem;
-      height: 2.4rem;
+      height: 0.8rem;
       background-color: rgba(0, 0, 0, 0.7); /* 半透明黑色背景 */
-      padding: 0.02rem;
       z-index: 1;
       .popup-content {
         position: relative;
@@ -543,18 +605,6 @@ export default {
             background: url("~@/assets/wap/common/2/gift1-1.png") no-repeat center;
             background-size: 100% 100%;
           }
-          .gift-img2{
-            width: 0.6rem;
-            height: 0.6rem;
-            background: url("~@/assets/wap/common/2/gift1-2.png") no-repeat center;
-            background-size: 100% 100%;
-          }
-          .gift-img3{
-            width: 0.6rem;
-            height: 0.6rem;
-            background: url("~@/assets/wap/common/2/gift1-3.png") no-repeat center;
-            background-size: 100% 100%;
-          }
           .gift-text{
             margin-left: 0.05rem;
             display: flex;
@@ -569,23 +619,17 @@ export default {
             text-align: left;
           }
         }
-        .popup-line {
-          margin: 0 0.1rem;
-          border: none;
-          border-top: 0.02rem solid #bdbbb9;
-        }
       }
     }
     .popup2{
       font-size: 13.77rem;
       color: #ffffff;
       position: absolute;
-      top: -2.5rem;
-      left: 5.4rem;
+      top: -1rem;
+      left: 5.45rem;
       width: 2rem;
-      height: 2.4rem;
+      height: 0.8rem;
       background-color: rgba(0, 0, 0, 0.7); /* 半透明黑色背景 */
-      padding: 0.02rem;
       z-index: 1;
       .popup-content {
         position: relative;
@@ -604,18 +648,6 @@ export default {
             background: url("~@/assets/wap/common/2/gift2-1.png") no-repeat center;
             background-size: 100% 100%;
           }
-          .gift-img2{
-            width: 0.6rem;
-            height: 0.6rem;
-            background: url("~@/assets/wap/common/2/gift2-2.png") no-repeat center;
-            background-size: 100% 100%;
-          }
-          .gift-img3{
-            width: 0.6rem;
-            height: 0.6rem;
-            background: url("~@/assets/wap/common/2/gift2-3.png") no-repeat center;
-            background-size: 100% 100%;
-          }
           .gift-text{
             margin-left: 0.05rem;
             display: flex;
@@ -630,11 +662,6 @@ export default {
             text-align: left;
           }
         }
-        .popup-line {
-          margin: 0 0.1rem;
-          border: none;
-          border-top: 0.02rem solid #bdbbb9;
-        }
       }
     }
   }
@@ -648,26 +675,26 @@ export default {
       background-size: 100% 100%;
     }
     .point-0 {
-      left: -0.1rem;
-      top: -0.02rem;
-      width: 0.45rem;
-      height: 0.24rem;
-      background: url("~@/assets/wap/common/2/point0.png") no-repeat;
-      background-size: 100% 100%;
+      //left: -0.1rem;
+      //top: -0.02rem;
+      //width: 0.45rem;
+      //height: 0.24rem;
+      //background: url("~@/assets/wap/common/2/point0.png") no-repeat;
+      //background-size: 100% 100%;
     }
     .point-7 {
-      left: 4.2rem;
-      top: -0.03rem;
-      width: 0.46rem;
-      height: 0.3rem;
+      left: 4.37rem;
+      top: -0.08rem;
+      width: 0.34rem;
+      height: 0.42rem;
       background: url("~@/assets/wap/common/2/point7.png") no-repeat;
       background-size: 100% 100%;
     }
     .point-10 {
-      right: 0;
+      right: -0.15rem;
       top: -0.08rem;
-      width: 0.47rem;
-      height: 0.34rem;
+      width: 0.34rem;
+      height: 0.42rem;
       background: url("~@/assets/wap/common/2/point10.png") no-repeat;
       background-size: 100% 100%;
     }
@@ -689,17 +716,17 @@ export default {
       right: -0.1rem;
     }
     .pro-gray {
-      width: 6.28rem;
-      height: 0.23rem;
+      width: 6.67rem;
+      height: 0.25rem;
       background: url("~@/assets/wap/common/2/pro.png") no-repeat center;
       background-size: 100% 100%;
       position: relative;
       .pro-red {
         position: absolute;
-        top: 0.035rem;
-        left: 0;
-        height: 0.16rem;
-        width: 6.28rem;
+        top: 0.08rem;
+        left: 0.16rem;
+        height: 0.1rem;
+        width: 6.33rem;
         background: url("~@/assets/wap/common/2/achieved.png");
         background-size: 0% 100%;
         background-repeat: no-repeat; /* 不重复显示背景图像 */
@@ -708,15 +735,17 @@ export default {
 
   }
   .sign-rule-btn {
-    width: 7.21rem;
-    height: 1.09rem;
+    width: 6.8rem;
+    height: 0.78rem;
     background: url("~@/assets/wap/common/2/rule-bg.png") no-repeat right;
     background-size: 100% 100%;
     text-transform: uppercase;
-    color: #fffff4;
+    color: #ffffff;
     font-size: 0.3rem;
+    font-weight: bold;
+    text-shadow: #9a6837 0.02rem 0 0.02rem, #9a6837 -0.02rem 0 0.02rem, #9a6837 0 -0.02rem 0.02rem, #9a6837 0 0.02rem 0.02rem;
     text-align: center;
-    line-height: 1.05rem;
+    line-height: 0.78rem;
     margin: 0.85rem auto 0.6rem auto;
   }
 }

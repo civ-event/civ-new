@@ -30,12 +30,13 @@ import { mapActions, mapGetters } from "vuex";
 export default {
   name: "PcThankYouPart",
   data() {
-    return {
-      thankYouEventTime: process.env.VUE_APP_THANK_YOU_TIME,
-    };
+    return {};
   },
   computed: {
     ...mapGetters(["language"]),
+    thankYouEventTime() {
+      return this.$store.state.thankYouTime;
+    },
   },
   methods: {
     ...mapActions(["getThankYouGift"]),

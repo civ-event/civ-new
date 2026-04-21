@@ -63,3 +63,6 @@ export const placePiece = (params) =>
 export const claimPuzzleMilestone = (params) =>
   post("/api/puzzle/claim-milestone", { ...params, source: process.env.VUE_APP_SOURCE });
 
+export const getTimeConfig = () =>
+  get("/api/activities/time-config", { gamecode: process.env.VUE_APP_GAME, activity_id: process.env.VUE_APP_SOURCE });
+

@@ -182,13 +182,17 @@ export default {
       showNotification: false,
       notificationMessage: "",
       specialLanguage: ['zh','tw', 'ja', 'ko', 'th'],
-      rechargeLotteryTime: process.env.VUE_APP_RECHARGE_LOTTERY_TIME,
-      couponValidityTime: process.env.VUE_APP_COUPON_VALIDITY_TIME,
       oneChanceNum: process.env.VUE_APP_RECHARGE_LOTTERY_ONE_CHANCE_NUM,
     };
   },
   computed: {
     ...mapGetters(["language"]),
+    rechargeLotteryTime() {
+      return this.$store.state.rechargeLotteryTime;
+    },
+    couponValidityTime() {
+      return this.$store.state.couponValidityTime;
+    },
     rechargeCumulativeProgressBar() {
       const eachProcess = 33.33;
       if (this.$store.state.rechargeLotteryCumulativeTotal >= 20){

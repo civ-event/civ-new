@@ -78,12 +78,13 @@ export default {
     },
   },
   data() {
-    return {
-      puzzleActivityTime: process.env.VUE_APP_PUZZLE_TIME,
-    };
+    return {};
   },
   computed: {
     ...mapGetters(["language"]),
+    puzzleActivityTime() {
+      return this.$store.state.puzzleTime;
+    },
   },
   methods: {
     handleClose() {

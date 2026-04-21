@@ -259,7 +259,116 @@ export default {
   }
 
 }
+.carousel-wap{
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-start;
+  .carousel-bg{
+    position: relative;
+    overflow: hidden;
+    width: 5.09rem;
+    height: 3.15rem;
+    background: url("~@/assets/wap/common/2/carousel-bg.png") no-repeat center;
+    background-size: 100% 100%;
+    .carousel-inner {
+      margin: 0.09rem 0.09rem;
+      width: 4.9rem;
+      height: 2.94rem;
+      position: relative;
+      .carousel-track {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
 
+      .carousel-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+        transition: transform 0.5s ease;
+
+        &.slide-active {
+          transform: translateX(0);
+          z-index: 1;
+        }
+        &.slide-enter-from-right {
+          animation: enterFromRight 0.5s ease forwards;
+          z-index: 1;
+        }
+        &.slide-enter-from-left {
+          animation: enterFromLeft 0.5s ease forwards;
+          z-index: 1;
+        }
+        &.slide-leave-to-left {
+          animation: leaveToLeft 0.5s ease forwards;
+          z-index: 1;
+        }
+        &.slide-leave-to-right {
+          animation: leaveToRight 0.5s ease forwards;
+          z-index: 1;
+        }
+        &.slide-hidden {
+          transform: translateX(100%);
+          z-index: 0;
+          visibility: hidden;
+        }
+      }
+    }
+    .carousel-dots {
+      position: absolute;
+      bottom: 0.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.08rem;
+      z-index: 2;
+
+      .dot {
+        width: 0.1rem;
+        height: 0.1rem;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: background 0.3s;
+
+        &.active {
+          background: #fff;
+        }
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.8);
+        }
+      }
+    }
+  }
+  .carousel-arrow {
+    margin-top: 1.4rem;
+    cursor: pointer;
+  }
+  .carousel-arrow-left {
+    margin-right: -0.02rem;
+    width: 0.34rem;
+    height: 0.49rem;
+    background: url("~@/assets/wap/common/2/prev.png") no-repeat center;
+    background-size: 100% 100%;
+  }
+  .carousel-arrow-right {
+    margin-left: -0.02rem;
+    width: 0.34rem;
+    height: 0.49rem;
+    background: url("~@/assets/wap/common/2/next.png") no-repeat center;
+    background-size: 100% 100%;
+  }
+
+}
 @keyframes enterFromRight {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }

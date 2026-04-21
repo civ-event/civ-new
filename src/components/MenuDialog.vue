@@ -18,21 +18,21 @@
               this.language.navSignIn
             }}</a>
         </li>
-        <li class="nav-item1">
-          <a href="#puzzle-page" @click="handleClose()">{{
-              this.language.puzzleEventBtnName
-            }}</a>
-        </li>
+<!--        <li class="nav-item1">-->
+<!--          <a href="#puzzle-page" @click="handleClose()">{{-->
+<!--              this.language.puzzleEventBtnName-->
+<!--            }}</a>-->
+<!--        </li>-->
         <li class="nav-item2">
           <a href="#recharge" @click="handleClose()">{{
               this.language.rechargeButtonName
             }}</a>
         </li>
-<!--        <li class="nav-item2">-->
-<!--          <a href="#part3" @click="handleClose()">{{-->
-<!--              this.language.navLottery-->
-<!--            }}</a>-->
-<!--        </li>-->
+        <li class="nav-item2">
+          <a href="#part3" @click="handleClose()">{{
+              this.language.navLottery
+            }}</a>
+        </li>
 <!--        <li class="nav-item2">-->
 <!--          <a href="#recharge-lottery-page" @click="handleClose()">{{-->
 <!--              this.language.rechargeGiftEventBtnName-->
@@ -45,69 +45,54 @@
 <!--        </li>-->
       </ul>
     </div>
-    <div class="share-box">
-      <img
-        class="line"
-        :src="require('@/assets/wap/common/pop/menu/share-logo.png')"
-        alt=""
-      />
-      <img
-        class="line"
-        :src="require('@/assets/wap/common/pop/menu/share-line.png')"
-        alt=""
-      />
-      <img
-        class="line"
-        :src="require('@/assets/wap/common/pop/menu/share-fb.png')"
-        alt=""
-        @click.stop="shareFB"
-      />
-      <img
-        class="line"
-        :src="require('@/assets/wap/common/pop/menu/share-twitter.png')"
-        alt=""
-        @click.stop="shareTwitter"
-      />
-      <img
-        class="line"
-        :src="require('@/assets/wap/common/pop/menu/share-discord.png')"
-        alt=""
-        @click.stop="shareDiscord"
-      />
-      <img
-        class="line"
-        :src="require('@/assets/wap/common/pop/menu/share-link.png')"
-        alt=""
-        @click.stop="copyLink"
-      />
-    </div>
-    <div class="lang-box">
-      <LanguageSelectorImage
-        :languages="imageLangs"
-        :currentLanguage="$store.state.lang"
-        :isMobile="true"
-        @language-change="change"
-      />
-    </div>
+<!--    <div class="share-box">-->
+<!--      <img-->
+<!--        class="line"-->
+<!--        :src="require('@/assets/wap/common/pop/menu/share-logo.png')"-->
+<!--        alt=""-->
+<!--      />-->
+<!--      <img-->
+<!--        class="line"-->
+<!--        :src="require('@/assets/wap/common/pop/menu/share-line.png')"-->
+<!--        alt=""-->
+<!--      />-->
+<!--      <img-->
+<!--        class="line"-->
+<!--        :src="require('@/assets/wap/common/pop/menu/share-fb.png')"-->
+<!--        alt=""-->
+<!--        @click.stop="shareFB"-->
+<!--      />-->
+<!--      <img-->
+<!--        class="line"-->
+<!--        :src="require('@/assets/wap/common/pop/menu/share-twitter.png')"-->
+<!--        alt=""-->
+<!--        @click.stop="shareTwitter"-->
+<!--      />-->
+<!--      <img-->
+<!--        class="line"-->
+<!--        :src="require('@/assets/wap/common/pop/menu/share-discord.png')"-->
+<!--        alt=""-->
+<!--        @click.stop="shareDiscord"-->
+<!--      />-->
+<!--      <img-->
+<!--        class="line"-->
+<!--        :src="require('@/assets/wap/common/pop/menu/share-link.png')"-->
+<!--        alt=""-->
+<!--        @click.stop="copyLink"-->
+<!--      />-->
+<!--    </div>-->
+
   </div>
 </template>
 
 <script>
 import { mapGetters } from "vuex";
-import SelectLanguage from "@/components/SelectLanguage.vue";
-import LanguageSelectorImage from "@/components/LanguageSelectorImage.vue";
 export default {
   name: "MenuDialog",
   computed: {
     ...mapGetters(["language"]),
-    imageLangs() {
-      const supported = ["en", "pt", "de", "fr", "es"];
-      return this.langs.filter(l => supported.includes(l.code));
-    },
   },
   components:{
-    SelectLanguage,
-    LanguageSelectorImage
   },
   props: {
     langs: {
@@ -125,9 +110,6 @@ export default {
     },
   },
   methods: {
-    change(code){
-      this.$emit('change', code);
-    },
     handleClose() {
       // 通过 $emit 发送事件到父组件
       this.$emit('close');
@@ -157,7 +139,7 @@ export default {
   .close {
     position: absolute;
     right: 0.5rem;
-    top: 1rem;
+    top: 2rem;
     width: 0.75rem;
     height: 0.75rem;
   }
@@ -188,10 +170,10 @@ export default {
     }
   }
   .nav-item2 {
-    //margin-bottom: 0.2rem;
+    margin-top: 0.25rem;
     a {
       font-weight: bold;
-      color: #ffe9f7;
+      color: #fef8e4;
       font-size: 0.76rem;
       text-align: center;
       text-decoration: none;
@@ -205,9 +187,6 @@ export default {
   }
   .nav-box {
     margin-top: 0.2rem;
-  }
-  .lang-box {
-    //margin-top: 0.1rem;
   }
   .share-box {
     margin-top: 0.3rem;

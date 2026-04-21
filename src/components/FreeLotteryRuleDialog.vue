@@ -3,9 +3,10 @@
     class="lottery-rule-dialog"
     v-if="$store.state.showLotteryRuleDialog"
   >
-    <div class="dialog-border"></div>
+<!--    <div class="dialog-border"></div>-->
     <div class="cont">
       <div class="cont-title">{{ language.module2WheelRule }}</div>
+      <div class="cont-line"></div>
       <div class="cont-rule">
         <hd-scroll>
           <div class="content">
@@ -58,7 +59,7 @@
     </div>
     <img
       class="close"
-      :src="require('@/assets/wap/common/pop/menu/close.png')"
+      :src="require('@/assets/wap/common/pop/rule/close.png')"
       alt=""
       @click="handleClose"
     />
@@ -85,13 +86,16 @@ export default {
     },
   },
   data() {
-    return {
-      module2ActivityTime: process.env.VUE_APP_WHEEL_ACTIVITY_TIME,
-      couponValidityTime: process.env.VUE_APP_COUPON_VALIDITY_TIME,
-    };
+    return {};
   },
   computed: {
     ...mapGetters(["language"]),
+    module2ActivityTime() {
+      return this.$store.state.wheelActivityTime;
+    },
+    couponValidityTime() {
+      return this.$store.state.couponValidityTime;
+    },
   },
   methods: {
     handleClose() {
@@ -105,18 +109,20 @@ export default {
 <style scoped lang="scss">
 .lottery-rule-dialog {
   position: relative;
-  width: 7.17rem;
-  height: 8.4rem;
-  padding-bottom: 1rem;
-  border: 0.01rem solid #d17695;
-  background: #fed9dc;
-  .dialog-border{
-    margin: 0.07rem;
-    position: absolute;
-    width: 6.99rem;
-    height: 9.2rem;
-    border: 0.02rem solid #d17695;
-  }
+  width: 6.19rem;
+  height: 8.25rem;
+  background: url("~@/assets/wap/common/pop/rule/rule-dailog-bg.png") no-repeat center;
+  background-size: cover;
+  padding: 0.25rem;
+  //border: 0.01rem solid #d17695;
+  //background: #fed9dc;
+  //.dialog-border{
+  //  margin: 0.07rem;
+  //  position: absolute;
+  //  width: 6.99rem;
+  //  height: 9.2rem;
+  //  border: 0.02rem solid #d17695;
+  //}
   .cont {
     white-space: pre-line;
     display: flex;
@@ -126,13 +132,19 @@ export default {
     align-items: center;
     .cont-title {
       font-weight: bold;
-      margin-top: 0.64rem;
-      font-size: 0.36rem;
-      color: #ea4b82;
+      margin-top: 0.4rem;
+      font-size: 0.38rem;
+      color: #a66948;
+    }
+    .cont-line{
+      width: 2.57rem;
+      height: 0.11rem;
+      background: url("~@/assets/wap/common/pop/rule/rule-dailog-line.png") no-repeat center;
+      background-size: cover;
     }
     .cont-rule {
-      height: 7.3rem;
-      margin: 0 0.2rem;
+      height: 6.8rem;
+      margin: 0.2rem 0.2rem;
       .content {
         white-space: pre; /* 保留空格 */
         display: flex;
@@ -143,7 +155,7 @@ export default {
         font-weight: 500;
         .rule-title {
           //background: linear-gradient(to bottom, #e49d26, #f0bd4f);
-          background: #c01153;
+          background: #d19f70;
           color: #ffffff;
           border-radius: 0.2rem;
           font-size: 0.22rem;
@@ -154,7 +166,7 @@ export default {
           padding: 0 0.2rem;
           margin-top: 0.2rem;
           margin-bottom: 0.2rem;
-          border: 0.05rem solid white;
+          //border: 0.05rem solid white;
         }
         .rule-duration {
           display: flex;
@@ -185,26 +197,26 @@ export default {
           font-size: 0.21rem;
           line-height: 0.39rem;
           white-space: pre-wrap;
-          color: black;
+          color: #906b46;
           text-align: left;
           a{
             text-decoration: underline;
-            color: #c42a5f;
+            color: #ce9629;
           }
           a:hover{
-            color: #c42a5f;
+            color: #ce9629;
           }
           a:visited{
-            color: #c42a5f;
+            color: #ce9629;
           }
           a:link{
-            color: #c42a5f;
+            color: #ce9629;
           }
         }
         .highlight-text {
           font-size: 0.22rem;
           line-height: 0.39rem;
-          color: #c01153;
+          color: #ce9629;
         }
       }
     }
@@ -214,8 +226,8 @@ export default {
     left: 50%;
     transform: translateX(-50%);
     top: 102%;
-    width: 0.75rem;
-    height: 0.75rem;
+    width: 0.53rem;
+    height: 0.55rem;
   }
 }
 </style>

@@ -18,13 +18,28 @@
             alt=""
         /></a>
       </div>
-     <div class="scroll">
-       <img
-         :src="require('@/assets/wap/common/1/scroll.png')"
-         alt=""
-       />
-       <span>{{ language.scrollDown }}</span>
-     </div>
+<!--     <div class="scroll">-->
+<!--       <img-->
+<!--         :src="require('@/assets/wap/common/1/scroll.png')"-->
+<!--         alt=""-->
+<!--       />-->
+<!--       <span>{{ language.scrollDown }}</span>-->
+<!--     </div>-->
+
+      <div class="share-box">
+        <img
+          class="share-icon"
+          :src="require('@/assets/wap/common/1/share-fb.png')"
+          alt="Facebook"
+          @click.stop="shareFB"
+        />
+        <img
+          class="share-icon"
+          :src="require('@/assets/wap/common/1/share-discord.png')"
+          alt="Discord"
+          @click.stop="shareDiscord"
+        />
+      </div>
 
     </div>
   </div>
@@ -41,6 +56,12 @@ export default {
     };
   },
   methods: {
+    shareFB() {
+      this.$emit('shareFB');
+    },
+    shareDiscord() {
+      this.$emit('shareDiscord');
+    },
   },
   computed: {
     ...mapGetters(["language"]),
@@ -76,26 +97,31 @@ export default {
 </script>
 <style scoped lang="scss">
 .page1 {
-  height: 12rem;
+  height: 9.3rem;
   width: 7.5rem;
+  position: relative;
   .part1-cont {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
     width: 7.5rem;
-    height: 12rem;
+    height: 9.3rem;
     position: absolute;
     top: 0;
     left: 0;
     z-index: 2;
   }
   .tit {
-    height: 2.91rem;
+    height: 1.73rem;
     width: auto;
-    margin-top: 0.8rem;
+    margin-top: 6rem;
   }
   .link-btns {
     display: flex;
     align-content: center;
     justify-content: center;
-    margin-top: 5.65rem;
     a {
       width: 2.71rem;
       height: 0.8rem;
@@ -104,6 +130,20 @@ export default {
       img {
         width: 100%;
       }
+    }
+  }
+  .share-box {
+    position: absolute;
+    right: 0.1rem;
+    top:1.1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .share-icon {
+      width: 0.71rem;
+      height: 0.71rem;
+      margin: 0 0.15rem;
+      cursor: pointer;
     }
   }
   @keyframes scrollAni {
@@ -117,24 +157,24 @@ export default {
       transform: translateY(-0.2rem);
     }
   }
-  .scroll {
-    // width: 0.75rem;
-    margin-top: 0.45rem;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    justify-content: center;
-    align-items: center;
-    image{
-      height: 0.52rem;
-    }
-    span{
-      color: #ffe0a5;
-      font-weight: bold;
-      font-size: 0.24rem;
-      text-shadow: #633812 0.02rem 0 0.02rem, #633812 -0.02rem 0 0.02rem, #633812 0 -0.02rem 0.02rem, #633812 0 0.02rem 0.02rem;
-    }
-    animation: scrollAni 2.2s linear infinite;
-  }
+  //.scroll {
+  //  // width: 0.75rem;
+  //  margin-top: 0.45rem;
+  //  display: flex;
+  //  flex-direction: column;
+  //  flex-wrap: nowrap;
+  //  justify-content: center;
+  //  align-items: center;
+  //  image{
+  //    height: 0.52rem;
+  //  }
+  //  span{
+  //    color: #ffe0a5;
+  //    font-weight: bold;
+  //    font-size: 0.24rem;
+  //    text-shadow: #633812 0.02rem 0 0.02rem, #633812 -0.02rem 0 0.02rem, #633812 0 -0.02rem 0.02rem, #633812 0 0.02rem 0.02rem;
+  //  }
+  //  animation: scrollAni 2.2s linear infinite;
+  //}
 }
 </style>

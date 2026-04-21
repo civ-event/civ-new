@@ -118,10 +118,7 @@ import { mapGetters } from "vuex";
 export default {
   name: "pcPart3",
   data() {
-    return {
-      module2ActivityTime: process.env.VUE_APP_WHEEL_ACTIVITY_TIME,
-      couponValidityTime: process.env.VUE_APP_COUPON_VALIDITY_TIME,
-    };
+    return {};
   },
   props: {
     payUrl: {
@@ -134,6 +131,12 @@ export default {
   },
   computed: {
     ...mapGetters(["language"]),
+    module2ActivityTime() {
+      return this.$store.state.wheelActivityTime;
+    },
+    couponValidityTime() {
+      return this.$store.state.couponValidityTime;
+    },
     titleUrl() {
       let imagePath;
       try {

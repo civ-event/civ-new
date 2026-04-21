@@ -254,16 +254,22 @@ export default {
   position: relative;
   .container {
     position: relative;
-    width: 4.4rem;
-    height: 4.4rem;
-    margin-left: 3rem;
+    width: 5.76rem;
+    height: 6.03rem;
+    background: url("~@/assets/wap/common/3/pp-bg.png") no-repeat;
+    background-size: cover;
+    margin-top: 0.4rem;
+    margin-left: 1.7rem;
+    z-index: 1;
     .awards {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: url("~@/assets/wap/common/3/pp1.png") no-repeat;
-      background-size: 100% 100%;
-      animation: picShine 0.8s infinite;
+      width: 4.65rem;
+      height: 4.65rem;
+      position: absolute;
+      top: 8%;
+      left: 9.5%;
+      background: url("~@/assets/wap/common/3/pp2.png") no-repeat;
+      background-size: cover;
+      //animation: picShine 0.8s infinite;
       z-index: 1;
     }
     .center{
@@ -274,10 +280,10 @@ export default {
         transform: translate(-50%, -50%);
         z-index: 9;
         display: block;
-        width: 1.1rem;
-        height: 1.1rem;
+        width: 5.76rem;
+        height: 6.03rem;
         background: url("~@/assets/wap/common/3/roll_circle.png");
-        background-size: 100% 100%;
+        background-size: cover;
       }
       //.arrow {
       //  position: absolute;
@@ -291,24 +297,22 @@ export default {
       //  background-size: 100% 100%;
       //}
     }
-
-
   }
   .wife{
     position: absolute;
-    top: -0.68rem;
+    top: -0.48rem;
     left: 0;
-    width: 2.98rem;
-    height: 5.24rem;
+    width: 3.65rem;
+    height: 6.91rem;
     background: url("~@/assets/wap/common/3/wife.png");
     background-size: 100% 100%;
   }
   .record-btn {
     width: 5.1rem;
-    margin-top: 0.2rem;
+    margin-top: 0.7rem;
     margin-left: 2.35rem;
     font-size: 0.1752rem;
-    color: #ea598b;
+    color: #dc9416;
     text-decoration: underline;
     font-weight: 500;
     display: flex;
@@ -317,24 +321,40 @@ export default {
     justify-content: center;
     align-items: center;
     .rewards-record{
-      margin-top: 0.1rem;
+      margin-top: 0.2rem;
     }
   }
   .btns {
     display: flex;
-    margin-top: -0.1rem;
+    margin-top: 0.4rem;
     justify-content: center;
-    .btn {
-      width: 1.93rem;
-      height: 0.52rem;
+    .btn-1 {
+      z-index: 1;
+      cursor: pointer;
+      margin: 0.2rem;
+      width: 2.16rem;
+      height: 0.75rem;
       background: url("~@/assets/wap/common/3/btn.png") no-repeat right;
       background-size: 100% 100%;
-      margin: 0.34rem;
-      font-size: 0.22rem;
+      font-size: 0.28rem;
       font-weight: bold;
-      color: #ffffff;
-      line-height: 0.52rem;
-      // text-shadow: #ffdb71 0.02rem 0 0.02rem, #ffdb71 -0.02rem 0 0.02rem, #ffdb71 0 -0.02rem 0.02rem, #ffdb71 0 0.02rem 0.02rem;
+      color: #fff9d8;
+      text-shadow: #884a1d 0.02rem 0 0.02rem,#884a1d -0.02rem 0 0.02rem,#884a1d 0 -0.02rem 0.02rem,#884a1d 0 0.02rem 0.02rem;
+      line-height: 0.75rem;
+    }
+    .btn-2 {
+      z-index: 1;
+      cursor: pointer;
+      margin: 0.2rem;
+      width: 2.16rem;
+      height: 0.75rem;
+      background: url("~@/assets/wap/common/3/btn1.png") no-repeat right;
+      background-size: 100% 100%;
+      font-size: 0.28rem;
+      font-weight: bold;
+      color: #ffecd8;
+      text-shadow: #884a1d 0.02rem 0 0.02rem,#884a1d -0.02rem 0 0.02rem,#884a1d 0 -0.02rem 0.02rem,#884a1d 0 0.02rem 0.02rem;
+      line-height: 0.75rem;
     }
   }
 }
@@ -435,7 +455,7 @@ export default {
       background-size: 100% 100%;
       font-size: 36px;
       font-weight: bold;
-      color: #ffecd8;
+      color: #fff9d8;
       text-shadow: #884a1d 2px 0 2px,#884a1d -2px 0 2px,#884a1d 0 -2px 2px,#884a1d 0 2px 2px;
       line-height: 101px;
     }

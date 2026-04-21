@@ -16,7 +16,8 @@ import {
   getRechargeReward, getRechargeInfo, getLotteryReward, getRechargeLotteryReward, getThankYouReward,
   completeTask,
   placePiece,
-  claimPuzzleMilestone as claimPuzzleMilestoneApi
+  claimPuzzleMilestone as claimPuzzleMilestoneApi,
+  getTimeConfig
 } from "@/api";
 import { reportMdata } from "@/utils/jsonp";
 import { initFacebookSDK } from "@/utils/facebook";
@@ -160,6 +161,12 @@ export default new Vuex.Store({
       visitRecharge: false,
       shareEvent: false,
     },
+    signActivityTime: "",
+    wheelActivityTime: "",
+    couponValidityTime: "",
+    rechargeLotteryTime: "",
+    thankYouTime: "",
+    puzzleTime: "",
     urlParams: {
       player_token: "",
       role_id: "",
@@ -176,6 +183,24 @@ export default new Vuex.Store({
   mutations: {
     SET_URL_PARAMS(state, params) {
       state.urlParams = params;
+    },
+    SET_SIGN_ACTIVITY_TIME(state, val) {
+      state.signActivityTime = val;
+    },
+    SET_WHEEL_ACTIVITY_TIME(state, val) {
+      state.wheelActivityTime = val;
+    },
+    SET_COUPON_VALIDITY_TIME(state, val) {
+      state.couponValidityTime = val;
+    },
+    SET_RECHARGE_LOTTERY_TIME(state, val) {
+      state.rechargeLotteryTime = val;
+    },
+    SET_THANK_YOU_TIME(state, val) {
+      state.thankYouTime = val;
+    },
+    SET_PUZZLE_TIME(state, val) {
+      state.puzzleTime = val;
     },
     // 拼图相关变更
     PUZZLE_SET_PLACED(state, { level, index }) {
@@ -989,6 +1014,19 @@ export default new Vuex.Store({
       getTimestamp().then((res)=>{
         commit("CHANGE_CURRENT_TIMESTAMP", res.data.time);
       });
+    },
+    async fetchTimeConfig({ commit }) {
+      getTimeConfig().then((res) => {
+        const config = res.data.time_config;
+        if (config) {
+          commit("SET_SIGN_ACTIVITY_TIME", config.sign_activity_time || "");
+          commit("SET_WHEEL_ACTIVITY_TIME", config.wheel_activity_time || "");
+          commit("SET_COUPON_VALIDITY_TIME", config.coupon_validity_time || "");
+          commit("SET_RECHARGE_LOTTERY_TIME", config.recharge_lottery_time || "");
+          commit("SET_THANK_YOU_TIME", config.thank_you_time || "");
+          commit("SET_PUZZLE_TIME", config.puzzle_time || "");
+        }
+      }).catch(() => {});
     },
     //切换角色操作
     async switchRole({ dispatch, state, commit }, data={}){

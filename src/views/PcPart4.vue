@@ -33,7 +33,7 @@ export default {
   width: 100%;
   height: 305px;
   display: flex;
-  color: #ded8d9;
+  color: #efcfad;
   font-size: 0.1676rem;
   font-weight: 600;
   flex-direction: row;
@@ -55,14 +55,17 @@ export default {
   }
   .privacy-terms{
     margin-top: 0;
+    a{
+      color: #efcfad;
+    }
     a:hover{
-      color: #ded8d9;
+      color: #efcfad;
     }
     a:link{
-      color: #ded8d9;
+      color: #efcfad;
     }
     a:visited{
-      color: #ded8d9;
+      color: #efcfad;
     }
   }
   .limit{

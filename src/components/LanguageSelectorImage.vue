@@ -285,11 +285,26 @@ export default {
 /* 移动端适配 */
 .language-selector-image.mobile {
     .lang-btn-img {
-        width: 180px;
+        width: 1.4rem;
     }
 
     .lang-option-img {
-        width: 180px; /* 统一尺寸 */
+        width: 1.4rem; /* 统一尺寸 */
+    }
+    .lang-dropdown {
+    position: absolute;
+    top: 100%; /* 紧贴按钮，无间隙 */
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
+    padding: 0;
+    min-width: auto;
+    backdrop-filter: none;
+    border: none;
+    margin-top: -0.1rem!important;
     }
 }
 

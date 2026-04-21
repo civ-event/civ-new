@@ -1,8 +1,8 @@
 <template>
   <div class="page4">
-    <div class="footer-logo">
-      <img :src="require('@/assets/wap/common/nav/logo.png')" alt="Logo" />
-    </div>
+<!--    <div class="footer-logo">-->
+<!--      <img :src="require('@/assets/wap/common/nav/logo.png')" alt="Logo" />-->
+<!--    </div>-->
     <div class="privacy-terms">
       <a :href="language.module3privacy_url" target="_blank">{{language.module3privacy}}</a>
       |
@@ -27,11 +27,11 @@ export default {
 .page4{
   position: absolute;
   bottom: 0;
-  background: #000000;
+  //background: #000000;
   width: 7.5rem;
   height: 1.85rem;
   display: flex;
-  color: #c1c1c1;
+  color: #efcfad;
   font-size: 0.20rem;
   font-weight: 600;
   flex-direction: column;
@@ -45,18 +45,18 @@ export default {
     }
   }
   .privacy-terms{
-    margin-top: 0.1rem;
+    margin-top: 0.6rem;
     a{
-      color: #c1c1c1;
+      color: #efcfad;
     }
     a:hover{
-      color: #c1c1c1;
+      color: #efcfad;
     }
     a:link{
-      color: #c1c1c1;
+      color: #efcfad;
     }
     a:visited{
-      color: #c1c1c1;
+      color: #efcfad;
     }
   }
   .limit{

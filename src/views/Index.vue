@@ -2,6 +2,14 @@
   <div class="index">
     <div :class="['nav', { 'nav-m': $store.state.ismobile }]">
       <img class="logo" :src="require('@/assets/wap/common/nav/logo.png')" alt="" />
+      <div class="nav-lang-selector">
+        <LanguageSelectorImage
+          :languages="imageLangs"
+          :currentLanguage="$store.state.lang"
+          :isMobile="true"
+          @language-change="changeLanguage"
+        />
+      </div>
       <div class="login-btn"  v-if="!$store.state.isLogin" @click="$store.commit('CHANGE_LOGIN_DIALOG', true)">
         {{ language.navLogin }}
       </div>
@@ -36,11 +44,11 @@
 <!--      <img :src="floatLinkImage" alt="Go to Part4" />-->
 <!--    </a>-->
 
-    <Part1 id="part1"></Part1>
+    <Part1 id="part1" @shareFB="shareFB" @shareDiscord="shareDiscord"></Part1>
     <Part2 id="part2"></Part2>
-    <PuzzlePart id="puzzle-page"></PuzzlePart>
+<!--    <PuzzlePart id="puzzle-page"></PuzzlePart>-->
     <RechargePart :payUrl="payUrl" id="recharge" :rechargeConfig="rechargeConfig"></RechargePart>
-<!--    <Part3 id="part3"></Part3>-->
+    <Part3 id="part3"></Part3>
 <!--    <RechargeLotteryPart id="recharge-lottery-page" :payUrl="payUrl"></RechargeLotteryPart>-->
 <!--    <ThankYouPart id="thank-you-page" ></ThankYouPart>-->
      <Part4 id="part4"></Part4>
@@ -66,6 +74,7 @@ import Part3 from "@/views/Part3.vue";
 import Part4 from "@/views/Part4.vue";
 import RechargeLotteryPart from "@/views/RechargeLotteryPart.vue";
 import ThankYouPart from "@/views/ThankYouPart.vue";
+import LanguageSelectorImage from "@/components/LanguageSelectorImage.vue";
 import { mapGetters } from "vuex";
 import PuzzlePart from "@/views/PuzzlePart.vue";
 export default {
@@ -79,9 +88,14 @@ export default {
     Part2,
     Part3,
     Part4,
+    LanguageSelectorImage,
   },
   computed: {
     ...mapGetters(["language"]),
+    imageLangs() {
+      const supported = ["en", "pt", "de", "fr", "es"];
+      return this.langs.filter(l => supported.includes(l.code));
+    },
     displayUserName() {
       if (this.$store.state.roleName){
         return this.$store.state.roleName;
@@ -117,6 +131,19 @@ export default {
     },
   },
   props: {
+    langs: {
+      type: Array,
+      default() {
+        return [
+          {
+            name: "English",
+            code: "en",
+            iso_code: "us",
+          },
+        ];
+      },
+      required: false,
+    },
     rechargeConfig: {
       type: Array,
       default() {
@@ -138,6 +165,9 @@ export default {
     };
   },
   methods: {
+    changeLanguage(code) {
+      this.$emit('change', code);
+    },
     handleClickOutside(event) {
       if (this.$refs.loginBtn && !this.$refs.loginBtn.contains(event.target)) {
         this.showDropdown = false;
@@ -149,6 +179,12 @@ export default {
     openMenu() {
       this.$store.commit("CHANGE_SHOW_DIALOG", true);
       this.$store.commit("CHANGE_SHOW_MENU", true);
+    },
+    shareFB() {
+      this.$emit('shareToFacebook');
+    },
+    shareDiscord() {
+      this.$emit('shareToDiscord');
     },
     loginCallBack(e) {
       this.$store.dispatch('loginApi', e.data.access_token);
@@ -228,30 +264,35 @@ export default {
   }
 
   .nav {
-    height: 1.02rem;
+    height: 0.85rem;
     width: 100vw;
-    background: #100e19;
+    background: #875b3f;
     z-index: 999;
     position: fixed;
+    border-bottom: 0.02rem solid #e7d58e;
     .logo {
-      width: 2.34rem;
-      height: 1.04rem;
+      width: 1.27rem;
+      height: 0.7rem;
       float: left;
       margin-left: 0.13rem;
       margin-top: 0.11rem;
     }
+    .nav-lang-selector {
+      float: left;
+      margin-left: 2rem;
+      margin-top: 0.2rem;
+    }
     .login-btn {
-      width: 2rem;
-      height: 0.66rem;
+      width: 1.2rem;
+      height: 0.5rem;
       background: url("~@/assets/wap/common/nav/login.png") no-repeat center;
       background-size: 100% 100%;
-      margin: 0.2rem 0.2rem 0 1.66rem;
+      margin: 0.24rem 0 0 0.2rem;
       float: left;
-      font-size: 0.3rem;
-      line-height: 0.66rem;
-      color: #fff;
+      font-size: 0.2rem;
+      line-height: 0.5rem;
+      color: #b07a28;
       font-weight: bold;
-      padding-left: 0.07rem;
     }
     .login-name {
       overflow: hidden;
@@ -285,9 +326,9 @@ export default {
     }
     .menu {
       width: 0.78rem;
-      height: 0.45rem;
+      height: 0.47rem;
       float: right;
-      margin: 0.3rem 0.2rem 0 0;
+      margin: 0.2rem 0.2rem 0 0;
     }
   }
   .nav-m {

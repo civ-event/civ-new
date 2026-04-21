@@ -6,7 +6,7 @@
       @close="showNotification = false"
     />
     <div :class="$store.state.ismobile ? 'mobile-home' : 'pc-home'">
-      <Index :rechargeConfig="rechargeConfig" v-if="$store.state.ismobile" :payUrl="payUrl"/>
+      <Index :rechargeConfig="rechargeConfig" v-if="$store.state.ismobile" :payUrl="payUrl" :langs="langs" @change="change" @shareToFacebook="shareToFacebook" @shareToDiscord="shareToDiscord"/>
       <div v-else class="pc-content">
         <Pc :payUrl="payUrl" :rechargeConfig="rechargeConfig" :langs="langs" @copyLink="copyLink" @shareToFacebook="shareToFacebook" @shareToTwitter="shareToTwitter" @shareToDiscord="shareToDiscord" @change="change"/>
       </div>
@@ -103,9 +103,6 @@ export default {
   // },
   data() {
     return {
-      module1ActivityTime: process.env.VUE_APP_SIGN_ACTIVITY_TIME,
-      module2ActivityTime: process.env.VUE_APP_WHEEL_ACTIVITY_TIME,
-      couponValidityTime: process.env.VUE_APP_COUPON_VALIDITY_TIME,
       payLink: process.env.VUE_APP_PAY_LINK,
       showNotification: false,
       notificationMessage: "",
@@ -313,6 +310,7 @@ export default {
   mounted() {
     this.$store.dispatch("reportPageVisit");
     this.$store.dispatch("SAVE_URL_PARAMS");
+    this.$store.dispatch("fetchTimeConfig");
     const vm = this;
     document.addEventListener('visibilitychange', function() {
       if (!document.hidden) {
@@ -375,7 +373,7 @@ export default {
 .mobile-home {
   width: 7.5rem;
   margin: 0 auto;
-  height: 51.81rem;
+  height: 50.83rem;
   background: url("~@/assets/wap/common/bg.png") no-repeat center;
   background-size: 100% 100%;
   //animation: wapBgShine 2.5s infinite;

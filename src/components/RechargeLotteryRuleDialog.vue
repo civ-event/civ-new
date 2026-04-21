@@ -81,8 +81,6 @@ export default {
   },
   data() {
     return {
-      rechargeLotteryTime: process.env.VUE_APP_RECHARGE_LOTTERY_TIME,
-      couponValidityTime: process.env.VUE_APP_COUPON_VALIDITY_TIME,
       specialLanguage: ['zh','tw', 'ja', 'ko', 'th'],
       oneChanceNum: process.env.VUE_APP_RECHARGE_LOTTERY_ONE_CHANCE_NUM,
     };
@@ -98,6 +96,12 @@ export default {
   },
   computed: {
     ...mapGetters(["language"]),
+    rechargeLotteryTime() {
+      return this.$store.state.rechargeLotteryTime;
+    },
+    couponValidityTime() {
+      return this.$store.state.couponValidityTime;
+    },
   },
   methods: {
     handleClose() {

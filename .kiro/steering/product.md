@@ -1,6 +1,6 @@
 # 产品概述
 
-本项目是手游《Influencer Story: Rise to Fame》的线上活动推广页面，由 Oasis Games（Future Fusion Energy 品牌）发行。
+本项目是手游活动页面。
 
 该网站是一个限时周年庆/运营活动页面，包含以下功能模块：
 - 每日签到奖励（连续签到累计系统）

@@ -96,7 +96,6 @@ export default {
   components: { Puzzle },
   data() {
     return {
-      puzzleActivityTime: process.env.VUE_APP_PUZZLE_TIME,
       puzzleTip1: false,
       puzzleTip2: false,
       puzzleTip3: false,
@@ -105,6 +104,9 @@ export default {
   computed: {
     ...mapGetters(["language"]),
     ...mapState(["placed", "isReceivedPuzzleMilestone1Reward", "isReceivedPuzzleMilestone2Reward", "isReceivedPuzzleMilestone3Reward"]),
+    puzzleActivityTime() {
+      return this.$store.state.puzzleTime;
+    },
     levelsCompletedCount() {
       return this.placed.filter(arr => Array.isArray(arr) && arr.length === 9).length;
     },

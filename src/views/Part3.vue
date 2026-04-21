@@ -2,13 +2,13 @@
   <div class="page3">
     <div class="tit-bg">
       <!-- <img class="tit" :src="titleUrl" alt="" /> -->
-     <div class="tit-left"></div>
+<!--     <div class="tit-left"></div>-->
      <div class="gradient-text-container">
        <span class="gradient-text">{{ language.module2Title }}</span>
      </div>
-     <div class="tit-right"></div>
+<!--     <div class="tit-right"></div>-->
     </div>
-    <div class="under-line"></div>
+<!--    <div class="under-line"></div>-->
     <h6 class="tit-time">
       {{ language.module2TitleTime}}{{module2ActivityTime}}
     </h6>
@@ -32,11 +32,13 @@ export default {
   data() {
     return {
       dragonShot: 1,
-      module2ActivityTime: process.env.VUE_APP_WHEEL_ACTIVITY_TIME,
     };
   },
   computed: {
     ...mapGetters(["language"]),
+    module2ActivityTime() {
+      return this.$store.state.wheelActivityTime;
+    },
     titleUrl() {
       let imagePath;
       try {
@@ -64,7 +66,7 @@ export default {
   }
   .tit-bg{
     position: relative;
-    padding-top: 0.5rem;
+    padding-top: 0.9rem;
     width: 7.5rem;
     height: 0.8rem;
     display: flex;
@@ -92,7 +94,7 @@ export default {
     .gradient-text {
       text-transform: uppercase;
       /* 1. 设置渐变背景 */
-      background: linear-gradient(180deg, #ce0b51, #ff447d);
+      background: linear-gradient(180deg, #644625, #955c1e);
       /* 2. 裁剪背景到文字区域 */
       -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
       background-clip: text;
@@ -100,14 +102,14 @@ export default {
       color: transparent;
       /* 或使用 -webkit-text-fill-color: transparent; */
       font-weight: bold;
-      font-size: 0.42rem;
+      font-size: 0.68rem;
       /* 确保元素为块级或内联块级 */
       display: inline-block;
       /* 4. 使用filter添加阴影 */
-      filter: drop-shadow(2px 2px 2px #ffffff)
-      drop-shadow(-2px -2px 2px #ffffff)
-      drop-shadow(2px -2px 2px #ffffff)
-      drop-shadow(-2px 2px 2px #ffffff);
+      //filter: drop-shadow(2px 2px 2px #ffffff)
+      //drop-shadow(-2px -2px 2px #ffffff)
+      //drop-shadow(2px -2px 2px #ffffff)
+      //drop-shadow(-2px 2px 2px #ffffff);
     }
     .tit-right{
       width: 1.13rem;
@@ -119,30 +121,32 @@ export default {
   .tit-time{
     margin-top: 0.3rem;
     font-size: 0.18rem;
-    color: #ea598b;
+    color: #7c5511;
   }
   .tit-info {
     margin-top: 0.3rem;
-    font-size: 0.18rem;
-    color: #ea598b;
+    font-size: 0.22rem;
+    font-weight: bold;
+    color: #906137;
     .role-tickets{
-      color: #ea598b;
+      color: #ed8233;
       margin-left: 0.1rem;
       text-decoration: underline;
     }
   }
   .wheel-rule-btn {
-    width: 7.17rem;
-    height: 1.05rem;
+    width: 6.8rem;
+    height: 0.78rem;
     background: url("~@/assets/wap/common/2/rule-bg.png") no-repeat right;
     background-size: 100% 100%;
     text-transform: uppercase;
-    color: #fffff4;
+    color: #ffffff;
     font-size: 0.3rem;
-    font-weight: 500;
+    font-weight: bold;
+    text-shadow: #9a6837 0.02rem 0 0.02rem, #9a6837 -0.02rem 0 0.02rem, #9a6837 0 -0.02rem 0.02rem, #9a6837 0 0.02rem 0.02rem;
     text-align: center;
-    line-height: 1.05rem;
-    margin: 0.5rem auto -0.16rem;
+    line-height: 0.78rem;
+    margin: 0.6rem auto 0.6rem auto;
   }
 }
 </style>
