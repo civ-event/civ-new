@@ -8,7 +8,7 @@
 <!--      />-->
 <!--      <div class="tit-left"></div>-->
       <div>
-        <span class="gradient-text">{{ language.rechargeEventName }}</span>
+        <span class="gradient-text">{{ language.rechargeButtonName }}</span>
       </div>
 <!--      <div class="tit-right"></div>-->
 <!--      <div class="tit-left-bg"><div class="tit-left"></div></div>-->
@@ -240,6 +240,7 @@ export default {
       background-size: 100% 100%;
     }
     .gradient-text {
+      text-transform: uppercase;
       /* 1. 设置渐变背景 */
       background: linear-gradient(180deg, #ffe393, #ece4cd);
       /* 2. 裁剪背景到文字区域 */

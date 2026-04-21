@@ -15,7 +15,7 @@
       <ul class="nav-box">
         <li class="nav-item2">
           <a href="#part2" @click="handleClose()">{{
-              this.language.navSignIn
+              this.language.module1Title
             }}</a>
         </li>
 <!--        <li class="nav-item1">-->
@@ -30,7 +30,7 @@
         </li>
         <li class="nav-item2">
           <a href="#part3" @click="handleClose()">{{
-              this.language.navLottery
+              this.language.module2Title
             }}</a>
         </li>
 <!--        <li class="nav-item2">-->

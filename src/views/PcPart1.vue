@@ -9,14 +9,14 @@
       <div class="btns">
         <!--预加载高亮效果-->
         <img style="display: none" src="~@/assets/pc/common/1/event-btn-hover.png">
-        <a href="#page2"><div class="event1-btn">{{ language.navSignIn }}</div></a>
+        <a href="#page2"><div class="event1-btn">{{ language.module1Title }}</div></a>
 <!--        <a href="#puzzle-page">-->
 <!--          <div class="puzzle-btn" :class="'puzzle-event-btn-' + this.$store.state.lang">{{ language.puzzleEventBtnName }}</div>-->
 <!--        </a>-->
         <a href="#recharge-page">
           <div class="event1-btn" :class="'recharge-event-btn-' + this.$store.state.lang">{{ language.rechargeButtonName }}</div>
         </a>
-        <a href="#page3"><div class="event1-btn">{{ language.navLottery }}</div></a>
+        <a href="#page3"><div class="event1-btn">{{ language.module2Title }}</div></a>
 <!--        <a href="#recharge-lottery-page"><div class="event2-btn">{{ language.rechargeGiftEventBtnName }}</div></a>-->
 <!--        <a href="#thank-you-page"><div class="event2-btn">{{ language.thankYouEventBtnName }}</div></a>-->
       </div>
@@ -157,12 +157,12 @@ export default {
       line-height: 30px;
     }
     .event1-btn{
-      font-size: 35px;
+      font-size: 32px;
       text-transform: uppercase;
       cursor: pointer;
-      width: 357px;
-      height: 90px;
-      line-height: 28px;
+      width: 384px;
+      height: 100px;
+      line-height: 32px;
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
@@ -172,6 +172,7 @@ export default {
       background: url("~@/assets/pc/common/1/event-btn.png") no-repeat center;
       background-size: 100% 100%;
       text-shadow: none;
+      padding: 0 10px;
     }
     //.event1-btn:hover{
     //  cursor: pointer;

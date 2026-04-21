@@ -177,6 +177,7 @@ export default {
       background-size: 100% 100%;
     }
     .gradient-text {
+      text-transform: uppercase;
       /* 1. 设置渐变背景 */
       background: linear-gradient(180deg, #644625, #955c1e);
       /* 2. 裁剪背景到文字区域 */
