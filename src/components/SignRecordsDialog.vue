@@ -80,7 +80,7 @@ export default {
           text-align: center;
           font-weight: bold;
           font-size: 0.24rem;
-          background-color: #955d2c;
+          background-color: #f0a92c;
           color: white;
           display: flex;
           margin: 0;
@@ -186,7 +186,7 @@ export default {
           text-align: center;
           font-weight: bold;
           font-size: 0.24rem;
-          background-color: #955d2c;
+          background-color: #f0a92c;
           color: white;
           display: flex;
           margin: 0;

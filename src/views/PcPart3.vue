@@ -37,11 +37,11 @@
         </div>
         <div class="rule-duration">
           <div class="defalut-text">{{ language.module2WheelEventDuration1 }}</div>
-          <div class="highlight-text">{{ module2ActivityTime }}</div>
+          <div class="highlight-text"> {{ module2ActivityTime }}</div>
         </div>
         <div class="rule-duration">
           <div class="defalut-text">{{ language.module2WheelEventDuration3 }}</div>
-          <div class="highlight-text">{{ couponValidityTime }}</div>
+          <div class="highlight-text"> {{ couponValidityTime }}</div>
         </div>
         <div class="rule-title">
           {{ language.module2WheelEventConditionTitle }}

@@ -472,6 +472,7 @@ export default {
   }
 
   .record {
+    text-transform: uppercase;
     cursor: pointer;
     margin-top: 30px;
     color: #de5c47;
@@ -542,7 +543,7 @@ export default {
         background-repeat: no-repeat;
         position: relative;
         &.is-gray{
-          filter: grayscale(100%);
+          //filter: grayscale(100%);
         }
         .sign-hover{
           cursor: pointer;

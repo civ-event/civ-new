@@ -6,7 +6,7 @@
           <img class="logo" :src="require('@/assets/pc/common/logo.png')" alt="" />
         </div>
         <div class="right">
-          <a :href="webSite" target="_blank"><div class="home-page">{{ language.navDownload }}</div></a>
+          <a :href="webSite" target="_blank" @click="$store.dispatch('reportDownloadButtonClick')"><div class="home-page">{{ language.navDownload }}</div></a>
           <div class="login-btn">
             <div class="login" v-if="!$store.state.isLogin" @click="$store.commit('CHANGE_LOGIN_DIALOG', true)">
               {{ language.navLogin}}
@@ -182,12 +182,14 @@ export default {
       }
     },
     shareToFacebook(){
+      this.$store.dispatch("reportFacebookButtonClick");
       this.$emit("shareToFacebook");
     },
     shareToTwitter(){
       this.$emit("shareToTwitter");
     },
     shareToDiscord(){
+      this.$store.dispatch("reportDiscordButtonClick");
       this.$emit("shareToDiscord");
     },
     copyLink(){

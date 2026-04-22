@@ -524,11 +524,56 @@ export default new Vuex.Store({
       });
       commit('SET_URL_PARAMS', params);
     },
+    reportFacebookButtonClick({ state }) {
+      reportMdata(
+        {
+          event: "button_click",
+          buttonName: "facebook",
+          serverId: state.serverId,
+          playerId: state.playerId,
+          roleId: state.roleId,
+          locale: state.lang,
+        },
+        null,
+        null,
+        true
+      );
+    },
+    reportDiscordButtonClick({ state }) {
+      reportMdata(
+        {
+          event: "button_click",
+          buttonName: "discord",
+          serverId: state.serverId,
+          playerId: state.playerId,
+          roleId: state.roleId,
+          locale: state.lang,
+        },
+        null,
+        null,
+        true
+      );
+    },
+    reportDownloadButtonClick({ state }) {
+      reportMdata(
+        {
+          event: "button_click",
+          buttonName: "download",
+          serverId: state.serverId,
+          playerId: state.playerId,
+          roleId: state.roleId,
+          locale: state.lang,
+        },
+        null,
+        null,
+        true
+      );
+    },
     reportRechargePageButtonClick({ state }) {
       reportMdata(
         {
           event: "button_click",
-          buttonName: "recharge_pagebutton_click",
+          buttonName: "recharge_page",
           serverId: state.serverId,
           playerId: state.playerId,
           roleId: state.roleId,

@@ -289,6 +289,7 @@ export default {
      background-size: 100% 100%;
     }
     .gradient-text {
+      text-transform: uppercase;
     //  background: linear-gradient(180deg, #f1c0d2 0%, #ec2d6c 50%, #cc084f 100%);
       background: linear-gradient(180deg, #644625, #955c1e);
      -webkit-background-clip: text;
@@ -356,6 +357,7 @@ export default {
     }
   }
   .record {
+    text-transform: uppercase;
     color: #de5c47;
     text-decoration: underline;
     text-align: right;
@@ -437,10 +439,10 @@ export default {
         }
         .signed-in{
           position: absolute;
-          width: 0.78rem;
-          height: 0.59rem;
-          top: 0.56rem;
-          left: 0.2rem;
+          width: 1.09rem;
+          height: 1.54rem;
+          top: 0rem;
+          left: 0rem;
           background: url("~@/assets/wap/common/2/sign-in-disabled.png") no-repeat center;
           background-size: 100% 100%;
         }
@@ -723,7 +725,7 @@ export default {
       position: relative;
       .pro-red {
         position: absolute;
-        top: 0.08rem;
+        top: 0.07rem;
         left: 0.16rem;
         height: 0.1rem;
         width: 6.33rem;

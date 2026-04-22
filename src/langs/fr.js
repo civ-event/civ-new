@@ -20,7 +20,7 @@ const languages = {
   module1RecordTitle: "Historique de Réclamation",
   module1RewardName: "Nom de la Récompense",
   module1ClaimTime: "Heure de Réclamation",
-  module1RewardTitle: "Récompense de Connexion Quotidienne",
+  module1RewardTitle: "Bonus Connexion",
   module1Day1Title: "Jour 1",
   module1Day2Title: "Jour 2",
   module1Day3Title: "Jour 3",
@@ -70,7 +70,7 @@ const languages = {
     "3. Les Chefs peuvent réclamer une récompense supplémentaire après avoir atteint un total cumulé de connexion de 7 et 10 jours.",
     "4. Les récompenses de connexion seront automatiquement envoyées à la boîte aux lettres en jeu. Veuillez vérifier votre courrier.",
   ],
-  module2Title: "DESTIN ROUE",
+  module2Title: "Roue de la chance",
   module2TitleTime: "Durée de l'événement : ",
   module2LotteryTimes: "Billets de loterie :",
   module2TicketRecord: "HISTORIQUE D'ACQUISITION DE BILLET DE LOTERIE",
@@ -164,8 +164,8 @@ const languages = {
   popOkBtn:"OK",
 
   // 限时累充语言包
-  rechargeButtonName:"Récompenses de recharge cumulative",
-  rechargeEventName:"Récompenses de recharge cumulative",
+  rechargeButtonName:"Bonus Cumul",
+  rechargeEventName:"Bonus Cumul",
   rechargeEventSlogan:"Rechargez et recevez un skin exclusif, une fois seulement ！",
   rechargeEventClick2Recharge:"Cliquez pour visiter le Centre de recharge officiel",
   rechargeEvent2RechargeTip1:"Allez au ",

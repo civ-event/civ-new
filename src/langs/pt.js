@@ -70,7 +70,7 @@ const languages = {
     "3. Chefes podem resgatar uma recompensa adicional ao atingir 7 e 10 dias de check-in acumulado.",
     "4. As recompensas de check-in serão enviadas automaticamente para a caixa de correio do chefe no jogo. Por favor, verifique seu correio.",
   ],
-  module2Title: "RODA DO DESTINO",
+  module2Title: "Roda da sorte",
   module2TitleTime: "Duração do evento: ",
   module2LotteryTimes: "Bilhetes de loteria:",
   module2TicketRecord: "REGISTRO DE AQUISIÇÃO DE BILHETE DE LOTERIA",

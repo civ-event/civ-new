@@ -183,10 +183,13 @@ export default {
         position: absolute;
         top: 0;
         left: 0;
-        transition: transform 0.5s ease;
+        will-change: transform, opacity;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
 
         &.slide-active {
           transform: translateX(0);
+          opacity: 1;
           z-index: 1;
         }
         &.slide-enter-from-right {
@@ -207,8 +210,8 @@ export default {
         }
         &.slide-hidden {
           transform: translateX(100%);
+          opacity: 0;
           z-index: 0;
-          visibility: hidden;
         }
       }
     }
@@ -293,10 +296,13 @@ export default {
         position: absolute;
         top: 0;
         left: 0;
-        transition: transform 0.5s ease;
+        will-change: transform, opacity;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
 
         &.slide-active {
           transform: translateX(0);
+          opacity: 1;
           z-index: 1;
         }
         &.slide-enter-from-right {
@@ -317,8 +323,8 @@ export default {
         }
         &.slide-hidden {
           transform: translateX(100%);
+          opacity: 0;
           z-index: 0;
-          visibility: hidden;
         }
       }
     }
@@ -370,20 +376,20 @@ export default {
 
 }
 @keyframes enterFromRight {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+  from { transform: translateX(100%); opacity: 1; }
+  to { transform: translateX(0); opacity: 1; }
 }
 @keyframes enterFromLeft {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(0); }
+  from { transform: translateX(-100%); opacity: 1; }
+  to { transform: translateX(0); opacity: 1; }
 }
 @keyframes leaveToLeft {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-100%); opacity: 1; }
 }
 @keyframes leaveToRight {
-  from { transform: translateX(0); }
-  to { transform: translateX(100%); }
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 1; }
 }
 
 

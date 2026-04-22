@@ -158,7 +158,7 @@ export default {
     a {
       font-weight: bold;
       color: #ffdc61;
-      font-size: 0.76rem;
+      font-size: 0.56rem;
       text-align: center;
       text-decoration: none;
       display: block;
@@ -170,11 +170,12 @@ export default {
     }
   }
   .nav-item2 {
+    text-transform: uppercase;
     margin-top: 0.25rem;
     a {
       font-weight: bold;
       color: #fef8e4;
-      font-size: 0.76rem;
+      font-size: 0.56rem;
       text-align: center;
       text-decoration: none;
       display: block;

@@ -290,7 +290,7 @@ export default {
       margin: 0.24rem 0 0 0.2rem;
       float: left;
       font-size: 0.2rem;
-      line-height: 0.5rem;
+      line-height: 0.55rem;
       color: #b07a28;
       font-weight: bold;
     }
