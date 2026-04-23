@@ -823,7 +823,7 @@ export default {
     font-size: 23px;
     font-weight: 500;
     text-transform: uppercase;
-    margin: 40px 0;
+    margin: 30px 0;
     a{
       color: #feffbc;
       text-decoration: underline;
@@ -875,7 +875,7 @@ export default {
       font-size: 36px;
       color: #fff6d7;
       font-weight: 500;
-      margin: 20px auto;
+      margin: 10px auto;
     }
     .rule-line{
       margin: 15px auto 15px auto;
