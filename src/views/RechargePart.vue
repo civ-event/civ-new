@@ -14,6 +14,9 @@
 <!--       <div class="recharge-slogan-bg">{{ language.rechargeEventSlogan}}</div>-->
 <!--       <div class="recharge-slogan-right"></div>-->
 <!--    </div>-->
+    <h6 class="tit-info">
+      {{ language.rechargeEventActivityTime}}{{ rechargeRewardTime }}
+    </h6>
     <div class="recharge-reword-box">
       <div class="gifts">
         <div v-for="item in rechargeConfig" :key="'wap-recharge-reword' + item.price"
@@ -92,6 +95,9 @@ export default {
   },
   computed: {
     ...mapGetters(["language"]),
+    rechargeRewardTime() {
+      return this.$store.state.rechargeRewardTime;
+    },
     titleUrl() {
       let imagePath;
       try {
@@ -239,7 +245,7 @@ export default {
   .tit-bg{
     display: flex;
     width: 100%;
-    height: 1.2rem;
+    height: 1rem;
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
@@ -290,20 +296,14 @@ export default {
     //.gradient-text-de {
     //  font-size: 0.38rem;
     //}
-    //.gradient-text-pt {
-    //  font-size: 0.34rem;
-    //  line-height: 0.7rem;
-    //  white-space: normal;
-    //  max-width: 6rem;
-    //  padding: 0.05rem 0.1rem;
-    //}
-    //.gradient-text-es {
-    //  font-size: 0.38rem;
-    //  line-height: 0.7rem;
-    //  white-space: normal;
-    //  max-width: 6rem;
-    //  padding: 0.05rem 0.1rem;
-    //}
+    .gradient-text-pt {
+      font-size: 0.5rem!important;
+      line-height: 0.5rem;
+    }
+    .gradient-text-es {
+      font-size: 0.5rem!important;
+      line-height: 0.5rem;
+    }
     //.gradient-text-fr {
     //  font-size: 0.38rem;
     //  line-height: 0.7rem;
@@ -350,6 +350,12 @@ export default {
     }
 
   }
+  .tit-info {
+    font-size: 0.24rem;
+    height: 0.5rem;
+    color: #fadca7;
+    font-weight: 500;
+  }
   .recharge-reword-box {
     margin: 0 0 0.2rem 0;
     color: #5a7431;
@@ -359,7 +365,7 @@ export default {
     position: relative;
     height: 1.7rem;
     width: 7.2rem;
-    margin: 0.4rem auto 0 auto;
+    margin: 0.2rem auto 0 auto;
     font-size: 0.19rem;
     font-weight: bold;
     color: #ffffe4;

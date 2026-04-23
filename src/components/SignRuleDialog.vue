@@ -102,6 +102,7 @@ export default {
     justify-content: center;
     align-items: center;
     .cont-title {
+      text-transform: uppercase;
       font-weight: bold;
       margin-top: 0.4rem;
       font-size: 0.38rem;

@@ -4,7 +4,7 @@
       <!-- <img class="tit" :src="titleUrl" alt="" /> -->
 <!--     <div class="tit-left"></div>-->
      <div class="gradient-text-container">
-       <span class="gradient-text">{{ language.module2Title }}</span>
+       <span class="gradient-text" :class="'gradient-text-' + this.$store.state.lang">{{ language.module2Title }}</span>
      </div>
 <!--     <div class="tit-right"></div>-->
     </div>
@@ -110,6 +110,12 @@ export default {
       //drop-shadow(-2px -2px 2px #ffffff)
       //drop-shadow(2px -2px 2px #ffffff)
       //drop-shadow(-2px 2px 2px #ffffff);
+    }
+    .gradient-text-es {
+      font-size: 0.58rem!important;
+    }
+    .gradient-text-fr {
+      font-size: 0.6rem!important;
     }
     .tit-right{
       width: 1.13rem;

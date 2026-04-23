@@ -23,6 +23,9 @@
 <!--      <div class="recharge-slogan-bg">{{ language.rechargeEventSlogan}}</div>-->
 <!--      <div class="recharge-slogan-right"></div>-->
 <!--    </div>-->
+    <h6 class="tit-info">
+      {{ language.rechargeEventActivityTime}}{{ rechargeRewardTime }}
+    </h6>
     <div class="recharge-reword-box">
       <div class="gifts">
         <div v-for="item in rechargeConfig" :key="'pc-recharge-reword' + item.price"
@@ -105,6 +108,9 @@ export default {
   },
   computed: {
     ...mapGetters(["language"]),
+    rechargeRewardTime() {
+      return this.$store.state.rechargeRewardTime;
+    },
     titleUrl() {
       let imagePath;
       try {
@@ -223,7 +229,7 @@ export default {
   .tit-bg{
     display: flex;
     width: 100%;
-    height: 200px;
+    height: 150px;
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
@@ -383,8 +389,14 @@ export default {
     }
 
   }
+  .tit-info {
+    font-size: 24px;
+    height: 50px;
+    color: #fadca7;
+    font-weight: 500;
+  }
   .recharge-reword-box {
-    margin: 40px 0 20px 0;
+    margin: 20px 0 20px 0;
     color: #5a7431;
 
   }

@@ -166,6 +166,7 @@ const languages = {
   // 限时累充语言包
   rechargeButtonName:"Top-up Rewards",
   rechargeEventName:"Top-up Rewards",
+  rechargeEventActivityTime: "Event Duration: ",
   rechargeEventSlogan:"Recharge to receive exclusive figure rewards, one-time only!",
   rechargeEventClick2Recharge:"Click to visit the Official Top-up Center",
   rechargeEvent2RechargeTip1:"Simply pay via the ",
@@ -174,8 +175,8 @@ const languages = {
   rechargeEventRuleTitle:"Event rules",
   rechargeEventRule1_1:"1. Reach the target cumulative top-up amount at the ",
   rechargeEventRule1_2:"Official Top-up Center",
-  rechargeEventRule1_3:" to claim rewards! (In-game top-ups are not included)",
-  rechargeEventRule2:"2. Each character and ID can only participate once.",
+  rechargeEventRule1_3:" during the event to claim rewards! (Only top-ups made during the event period will be counted; top-ups made before or after the event, as well as in-game top-ups, are not included.)",
+  rechargeEventRule2:"2. Each character and ID can only participate once during the event.",
   rechargeEventRule3:"3. Gifted coupons do not count towards this cumulative top-up event.",
   rechargeEventRecharged:"Total Top-up:",
   rechargeEventRepeatClaimTip:"You have already claimed the current reward and cannot claim it again!",

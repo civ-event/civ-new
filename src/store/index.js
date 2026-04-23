@@ -165,6 +165,7 @@ export default new Vuex.Store({
     wheelActivityTime: "",
     couponValidityTime: "",
     rechargeLotteryTime: "",
+    rechargeRewardTime: "",
     thankYouTime: "",
     puzzleTime: "",
     urlParams: {
@@ -195,6 +196,9 @@ export default new Vuex.Store({
     },
     SET_RECHARGE_LOTTERY_TIME(state, val) {
       state.rechargeLotteryTime = val;
+    },
+    SET_RECHARGE_REWARD_TIME(state, val) {
+      state.rechargeRewardTime = val;
     },
     SET_THANK_YOU_TIME(state, val) {
       state.thankYouTime = val;
@@ -1068,6 +1072,7 @@ export default new Vuex.Store({
           commit("SET_WHEEL_ACTIVITY_TIME", config.wheel_activity_time || "");
           commit("SET_COUPON_VALIDITY_TIME", config.coupon_validity_time || "");
           commit("SET_RECHARGE_LOTTERY_TIME", config.recharge_lottery_time || "");
+          commit("SET_RECHARGE_REWARD_TIME", config.recharge_reward_time || "");
           commit("SET_THANK_YOU_TIME", config.thank_you_time || "");
           commit("SET_PUZZLE_TIME", config.puzzle_time || "");
         }
