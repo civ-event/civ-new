@@ -48,7 +48,7 @@ export default {
   font-size: 0.39rem;
   font-weight: bold;
   color: #fbfff1;
-  background-color: rgba(227, 146, 172, 0.9); /* 半透明背景 */
+  background-color: rgba(190, 117, 70, 0.9); /* 半透明背景 */
   padding: 0.2rem;
   border-radius: 0.15rem;
   border: rgb(234, 239, 218) 0.02rem solid;

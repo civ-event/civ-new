@@ -49,9 +49,9 @@
         <div class="cup cup-0"></div>
         <div v-for="item in rechargeConfig" :key="'pc-cup' + item.price"
           :class="`cup cup-${item.price}`" ></div>
-<!--        <div class="recharge-tip-btn" @click="showTip()" id="recharge-reward-tip">-->
-<!--          <div class="show-reward" v-show="showRechargeRewardTip" ref="rechargeRewardDemo"></div>-->
-<!--        </div>-->
+        <div class="recharge-tip-btn" @click="showTip()" id="recharge-reward-tip">
+          <div class="show-reward" v-show="showRechargeRewardTip" ref="rechargeRewardDemo"></div>
+        </div>
       </div>
     </div>
     <div class="recharged">{{ language.rechargeEventRecharged }}<div class="recharged-total"><i></i>{{ currentTotalRecharge }}</div></div>
@@ -171,10 +171,10 @@ export default {
     },
   },
   mounted() {
-    // document.addEventListener('click', this.handleClickOutside);
+    document.addEventListener('click', this.handleClickOutside);
   },
   beforeDestroy() {
-    // document.removeEventListener('click', this.handleClickOutside);
+    document.removeEventListener('click', this.handleClickOutside);
   }
 };
 </script>
@@ -763,20 +763,20 @@ export default {
     .recharge-tip-btn{
       cursor: pointer;
       position: absolute;
-      top: -13px;
+      top: -6px;
       display: block;
-      width: 48px;
-      height: 52px;
+      width: 44px;
+      height: 43px;
       background-size: 100% 100%;
-      left: -120px;
+      left: -165px;
       background: url("~@/assets/pc/common/recharge/recharge-tip-btn.png") no-repeat;
       background-size: 100% 100%;
       .show-reward{
         position: absolute;
-        top: -5px;
+        top: -25px;
         left: 24px;
-        width: 263px;
-        height: 355px;
+        width: 388px;
+        height: 266px;
         background: url("~@/assets/pc/common/recharge/show-reward.png") no-repeat;
         background-size: 100% 100%;
         transform: translate(-50%, -100%);

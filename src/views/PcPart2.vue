@@ -672,8 +672,8 @@ export default {
       position: absolute;
       left: 600px;
       top: 15px;
-      width: 78px;
-      height: 78px;
+      width: 86px;
+      height: 82px;
       background: url("~@/assets/pc/common/2/gift1.png") no-repeat center;
       background-size: 100% 100%;
     }
@@ -681,8 +681,8 @@ export default {
       cursor: pointer;
       position: absolute;
       left: 840px;
-      width: 107px;
-      height: 96px;
+      width: 94px;
+      height: 97px;
       background: url("~@/assets/pc/common/2/gift2.png") no-repeat center;
       background-size: 100% 100%;
     }

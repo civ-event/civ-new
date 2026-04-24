@@ -40,13 +40,13 @@
         <div class="cup cup-0"></div>
         <div v-for="item in rechargeConfig" :key="'wap-cup' + item.price"
              :class="`cup cup-${item.price}`" ></div>
-<!--        <div class="recharge-tip-btn" @click="showTip()">-->
-<!--          <div class="show-reward-bg" v-show="showRechargeRewardTip">-->
-<!--            <div class="show-reward">-->
-<!--              <div class="close" @click="hideTip($event)"></div>-->
-<!--            </div>-->
-<!--          </div>-->
-<!--        </div>-->
+        <div class="recharge-tip-btn" @click="showTip()">
+          <div class="show-reward-bg" v-show="showRechargeRewardTip">
+            <div class="show-reward">
+              <div class="close" @click="hideTip($event)"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="recharged">{{ language.rechargeEventRecharged }}<div class="recharged-total"><i></i>{{ currentTotalRecharge }}</div></div>
@@ -389,8 +389,8 @@ export default {
       align-items: center;
       flex-direction: column;
       .gift499-1 {
-        width: 0.94rem;
-        height: 1.34rem;
+        width: 0.89rem;
+        height: 1.26rem;
         background: url("~@/assets/wap/common/recharge/gift499-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -423,8 +423,8 @@ export default {
       align-items: center;
       flex-direction: column;
       .gift999-1 {
-        width: 0.94rem;
-        height: 1.34rem;
+        width: 0.89rem;
+        height: 1.26rem;
         background: url("~@/assets/wap/common/recharge/gift999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -457,8 +457,8 @@ export default {
       align-items: center;
       flex-direction: column;
       .gift1999-1 {
-        width: 0.94rem;
-        height: 1.34rem;
+        width: 0.89rem;
+        height: 1.26rem;
         background: url("~@/assets/wap/common/recharge/gift1999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -491,8 +491,8 @@ export default {
       align-items: center;
       flex-direction: column;
       .gift2999-1 {
-        width: 0.94rem;
-        height: 1.34rem;
+        width: 0.89rem;
+        height: 1.26rem;
         background: url("~@/assets/wap/common/recharge/gift2999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -525,8 +525,8 @@ export default {
       align-items: center;
       flex-direction: column;
       .gift4999-1 {
-        width: 0.94rem;
-        height: 1.34rem;
+        width: 0.89rem;
+        height: 1.26rem;
         background: url("~@/assets/wap/common/recharge/gift4999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -559,8 +559,8 @@ export default {
       align-items: center;
       flex-direction: column;
       .gift9999-1 {
-        width: 0.94rem;
-        height: 1.34rem;
+        width: 0.89rem;
+        height: 1.26rem;
         background: url("~@/assets/wap/common/recharge/gift9999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -694,12 +694,12 @@ export default {
     .recharge-tip-btn{
       cursor: pointer;
       position: absolute;
-      top: -0.07rem;
+      top: -0.08rem;
       display: block;
-      width: 0.37rem;
-      height: 0.40rem;
+      width: 0.31rem;
+      height: 0.32rem;
       background-size: 100% 100%;
-      left: -0.7rem;
+      left: -0.65rem;
       background: url("~@/assets/wap/common/recharge/recharge-tip-btn.png") no-repeat;
       background-size: 100% 100%;
       .show-reward-bg{
@@ -718,14 +718,14 @@ export default {
           position: fixed; /* 使用 fixed 使其相对于视口定位 */
           top: 50%; /* 居中 */
           left: 50%; /* 居中 */
-          width: 2.97rem;
-          height: 4.01rem;
+          width: 3.62rem;
+          height: 2.29rem;
           background: url("~@/assets/wap/common/recharge/show-reward.png") no-repeat;
           background-size: 100% 100%;
           transform: translate(-50%, -50%);
           .close{
-            left: 1.45rem;
-            bottom: -0.8rem;
+            left: 1.8rem;
+            bottom: -0.9rem;
             position: absolute;
             width: 0.6rem;
             height: 0.6rem;

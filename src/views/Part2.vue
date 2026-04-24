@@ -543,24 +543,24 @@ export default {
     }
   }
   .gifts {
-    margin-top: 1.1rem;
+    margin-top: 1.05rem;
     position: relative;
-    height: 0.8rem;
+    height: 0.85rem;
     width: 7.5rem;
     .gift1 {
       position: absolute;
       margin-top: 0.08rem;
       left: 4.73rem;
-      width: 0.56rem;
-      height: 0.56rem;
+      width: 0.63rem;
+      height: 0.6rem;
       background: url("~@/assets/wap/common/2/gift1.png") no-repeat center;
       background-size: 100% 100%;
     }
     .gift2 {
       position: absolute;
       left: 6.6rem;
-      width: 0.76rem;
-      height: 0.68rem;
+      width: 0.71rem;
+      height: 0.74rem;
       background: url("~@/assets/wap/common/2/gift2.png") no-repeat center;
       background-size: 100% 100%;
     }
