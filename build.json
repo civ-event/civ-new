@@ -1,0 +1,13 @@
+{
+    "targets": {
+        "mislen-event": {
+            "type": "static",
+            "hosts": "isrtf-webevent.futurefusionenergy.com",
+            "root": "dist",
+            "404_response_page": "/index.html"
+        }
+    },
+    "node_major_version": 12,
+    "node_sub_projects": [""],
+    "node_auto_build_disabled": true
+}
