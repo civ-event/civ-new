@@ -182,7 +182,7 @@ const languages = {
   rechargeEventRepeatClaimTip:"You have already claimed the current reward and cannot claim it again!",
   rechargeEventRewardText499:"Chat Bubble x1",
   rechargeEventRewardText999:"Fine Clay x5",
-  rechargeEventRewardText1999:"Emoji Chest x3",
+  rechargeEventRewardText1999:"Emoji Chest x1",
   rechargeEventRewardText2999:"Avatar Frame x1",
   rechargeEventRewardText4999:"Fine Clay x20",
   rechargeEventRewardText9999:"Protagonist Skin Chest",

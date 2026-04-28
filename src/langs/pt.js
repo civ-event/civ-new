@@ -182,7 +182,7 @@ const languages = {
   rechargeEventRepeatClaimTip:"Você já reivindicou a recompensa atual e não pode reivindicá-la novamente!",
   rechargeEventRewardText499:"Balão de fala x1",
   rechargeEventRewardText999:"Argila fina x5",
-  rechargeEventRewardText1999:"Baú de Emoji x3",
+  rechargeEventRewardText1999:"Baú de Emoji x1",
   rechargeEventRewardText2999:"Moldura de avatar x1",
   rechargeEventRewardText4999:"Argila fina x20",
   rechargeEventRewardText9999:"Baú de skin do protagonista",

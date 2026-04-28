@@ -182,7 +182,7 @@ const languages = {
   rechargeEventRepeatClaimTip:"Vous avez déjà réclamé la récompense actuelle et ne pouvez pas la réclamer à nouveau !",
   rechargeEventRewardText499:"Bulle de discussion x1",
   rechargeEventRewardText999:"Argile fine x5",
-  rechargeEventRewardText1999:"Emoji coffre x3",
+  rechargeEventRewardText1999:"Emoji coffre x1",
   rechargeEventRewardText2999:"Cadre d'avatar x1",
   rechargeEventRewardText4999:"Argile fine x20",
   rechargeEventRewardText9999:"Coffre de skins du protagoniste",
