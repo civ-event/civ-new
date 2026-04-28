@@ -24,7 +24,7 @@
 
       <div
         class="dropdown"
-        v-show="showDropdown"
+        v-show="showDropdown  && !isNativeApp"
       >
         <div class="item" @click="$store.dispatch('showSwitchRole')">{{ language.switchRole }}</div>
         <hr class="line">
@@ -92,6 +92,10 @@ export default {
   },
   computed: {
     ...mapGetters(["language"]),
+    isNativeApp() {
+      const os = this.$store.state.urlParams.os;
+      return os === "android" || os === "ios";
+    },
     imageLangs() {
       const supported = ["en", "pt", "de", "fr", "es"];
       return this.langs.filter(l => supported.includes(l.code));
@@ -306,9 +310,9 @@ export default {
       font-weight: 500;
       color: #ffffff;
       position: absolute;
-      top: 1.1rem;
+      top: 0.85rem;
       z-index: 9;
-      right: 1.4rem;
+      right: 1.2rem;
       display: flex;
       flex-direction: column;
       flex-wrap: nowrap;
