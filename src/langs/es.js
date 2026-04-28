@@ -182,7 +182,7 @@ const languages = {
   rechargeEventRepeatClaimTip:"¡Ya has reclamado la recompensa actual y no puedes reclamarla de nuevo!",
   rechargeEventRewardText499:"Burbuja de chat x1",
   rechargeEventRewardText999:"Arcilla fina x5",
-  rechargeEventRewardText1999:"Cofre de emojis x3",
+  rechargeEventRewardText1999:"Cofre de emojis x1",
   rechargeEventRewardText2999:"Marco de avatar x1",
   rechargeEventRewardText4999:"Arcilla fina x20",
   rechargeEventRewardText9999:"Cofre de aspecto de protagonista",

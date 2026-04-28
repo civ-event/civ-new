@@ -182,7 +182,7 @@ const languages = {
   rechargeEventRepeatClaimTip:"Sie haben die aktuelle Belohnung bereits abgeholt und können sie nicht erneut beanspruchen!",
   rechargeEventRewardText499:"Chatblase x1",
   rechargeEventRewardText999:"Feiner Ton x5",
-  rechargeEventRewardText1999:"Emoji-Truhe x3",
+  rechargeEventRewardText1999:"Emoji-Truhe x1",
   rechargeEventRewardText2999:"Avatar-Rahmen x1",
   rechargeEventRewardText4999:"Feiner Ton x20",
   rechargeEventRewardText9999:"Protagonisten-Skin-Truhe",
