@@ -1,8 +1,8 @@
 {
     "targets": {
-        "mislen-event": {
+        "mpopen-event": {
             "type": "static",
-            "hosts": "isrtf-webevent.futurefusionenergy.com",
+            "hosts": "popepoch-fest.nex-wave-tech.com",
             "root": "dist",
             "404_response_page": "/index.html"
         }
