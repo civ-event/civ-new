@@ -92,6 +92,7 @@ export function reportMdata(
     client_resolution: info.clientResolution,
     page_url: info.pageUrl,
     page_source: info.referrerUrl,
+    activity_id: process.env.VUE_APP_SOURCE,
   };
   // 合并参数
   const mergedParams = Object.assign({}, baseParams, params);

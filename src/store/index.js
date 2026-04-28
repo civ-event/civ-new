@@ -885,9 +885,10 @@ export default new Vuex.Store({
           });
       });
     },
-    loginApi({ dispatch, commit }, token) {
+    loginApi({ dispatch, state, commit }, token) {
       const params = {
         accessToken: token,
+        roleId: state.urlParams.role_id,
       };
       dispatch("showLoading");
       login(params).then((res) => {
@@ -1053,11 +1054,19 @@ export default new Vuex.Store({
     },
     showLoginDialog() {
       localStorage.setItem("accessToken", "");
-      window.location.reload();
+      const url = new URL(window.location.href);
+      ['player_token', 'role_id', 'game_code', 'server_id'].forEach(key => {
+        url.searchParams.delete(key);
+      });
+      window.location.href = url.href;
     },
     clickLogout() {
       localStorage.setItem("accessToken", "");
-      window.location.reload();
+      const url = new URL(window.location.href);
+      ['player_token', 'role_id', 'game_code', 'server_id'].forEach(key => {
+        url.searchParams.delete(key);
+      });
+      window.location.href = url.href;
     },
     async timestamp({ dispatch, state, commit }){
       getTimestamp().then((res)=>{
