@@ -587,6 +587,7 @@ export default new Vuex.Store({
         null,
         true
       );
+      fbq('track', 'AddToWishlist',{});
     },
     reportPageVisit() {
       reportMdata({event: "page_visit", activity_id: process.env.VUE_APP_SOURCE,}, null, null, true);
