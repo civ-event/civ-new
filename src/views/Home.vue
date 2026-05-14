@@ -6,7 +6,9 @@
       @close="showNotification = false"
     />
     <div :class="$store.state.ismobile ? 'mobile-home' : 'pc-home'">
-      <Index :rechargeConfig="rechargeConfig" v-if="$store.state.ismobile" :payUrl="payUrl" :langs="langs" @change="change" @shareToFacebook="shareToFacebook" @shareToDiscord="shareToDiscord"/>
+      <Index :rechargeConfig="rechargeConfig" v-if="$store.state.ismobile" :payUrl="payUrl" :langs="langs"
+             @change="change" @shareToFacebook="shareToFacebook" @shareToDiscord="shareToDiscord"
+             @openAppleStore="openAppleStore" @openGoogleStore="openGoogleStore"/>
       <div v-else class="pc-content">
         <Pc :payUrl="payUrl" :rechargeConfig="rechargeConfig" :langs="langs" @copyLink="copyLink" @shareToFacebook="shareToFacebook" @shareToTwitter="shareToTwitter" @shareToDiscord="shareToDiscord" @change="change"/>
       </div>
@@ -90,6 +92,7 @@ import RechargeLotteryRuleDialog from "@/components/RechargeLotteryRuleDialog.vu
 import PuzzleSuccessRewardDialog from "@/components/PuzzleSuccessRewardDialog.vue";
 import PuzzleRuleDialog from "@/components/PuzzleRuleDialog.vue";
 import { reinitFacebookSDK } from "@/utils/facebook";
+import { BridgeMethod, callBridgeReady } from "@/utils/jsBridge";
 export default {
   name: "Home",
   // metaInfo () {
@@ -104,6 +107,8 @@ export default {
   data() {
     return {
       payLink: process.env.VUE_APP_PAY_LINK,
+      apple: process.env.VUE_APP_APPLE_LINK,
+      android: process.env.VUE_APP_GOOGLE_LINK,
       showNotification: false,
       notificationMessage: "",
       langs: [
@@ -150,6 +155,10 @@ export default {
   },
   computed: {
     ...mapGetters(["language"]),
+    isNativeApp() {
+      const os = this.$store.state.urlParams.os;
+      return os === "android" || os === "ios";
+    },
     payUrl() {
       let lang = this.$store.state.lang === 'zh' ? 'tw' : this.$store.state.lang;
       if(this.$store.state.isHasRole){
@@ -261,8 +270,13 @@ export default {
         }
       );
     },
-    shareToDiscord() {
-      window.open(process.env.VUE_APP_DISCORD_LINK, '_blank');
+    shareToDiscord(e) {
+      if (this.isNativeApp) {
+        e.preventDefault();
+        callBridgeReady(BridgeMethod.OPEN_EXTERNAL_URL, process.env.VUE_APP_DISCORD_LINK);
+      } else {
+        window.open(process.env.VUE_APP_DISCORD_LINK, '_blank');
+      }
     },
     shareToTwitter() {
       window.open(process.env.VUE_APP_X_LINK, '_blank');
@@ -270,8 +284,30 @@ export default {
     currentLangInfo(code) {
       return this.langs.filter((lang) => lang.code === code)[0];
     },
-    shareToFacebook() {
-      window.open(process.env.VUE_APP_FB_LINK, '_blank');
+    shareToFacebook(e) {
+      if (this.isNativeApp) {
+        e.preventDefault();
+        callBridgeReady(BridgeMethod.OPEN_EXTERNAL_URL, process.env.VUE_APP_FB_LINK);
+      } else {
+        window.open(process.env.VUE_APP_FB_LINK, '_blank');
+      }
+
+    },
+    openAppleStore(e){
+      if (this.isNativeApp) {
+        e.preventDefault();
+        callBridgeReady(BridgeMethod.OPEN_EXTERNAL_URL, this.apple);
+      } else {
+        window.open(this.apple, '_blank');
+      }
+    },
+    openGoogleStore(e){
+      if (this.isNativeApp) {
+        e.preventDefault();
+        callBridgeReady(BridgeMethod.OPEN_EXTERNAL_URL, this.android);
+      } else {
+        window.open(this.android, '_blank');
+      }
     },
     setTime(createdAt) {
       return moment(createdAt * 1000).format("DD/MM/YYYY HH:mm:ss");

@@ -7,12 +7,12 @@
         alt=""
       />
       <div class="link-btns">
-        <a :href="apple" target="_blank" class="link-btn"
+        <a class="link-btn" @click.stop="openAppleStore"
           ><img
             :src="appleUrl"
             alt=""
         /></a>
-        <a :href="android" target="_blank" class="link-btn"
+        <a class="link-btn" @click.stop="openGoogleStore"
           ><img
             :src="googleUrl"
             alt=""
@@ -56,11 +56,17 @@ export default {
     };
   },
   methods: {
-    shareFB() {
-      this.$emit('shareFB');
+    openAppleStore(e){
+      this.$emit('openAppleStore', e);
     },
-    shareDiscord() {
-      this.$emit('shareDiscord');
+    openGoogleStore(e){
+      this.$emit('openGoogleStore', e);
+    },
+    shareFB(e) {
+      this.$emit('shareFB', e);
+    },
+    shareDiscord(e) {
+      this.$emit('shareDiscord', e);
     },
   },
   computed: {

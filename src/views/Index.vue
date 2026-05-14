@@ -44,7 +44,7 @@
 <!--      <img :src="floatLinkImage" alt="Go to Part4" />-->
 <!--    </a>-->
 
-    <Part1 id="part1" @shareFB="shareFB" @shareDiscord="shareDiscord"></Part1>
+    <Part1 id="part1" @shareFB="shareFB" @shareDiscord="shareDiscord" @openAppleStore="openAppleStore" @openGoogleStore="openGoogleStore"></Part1>
     <Part2 id="part2"></Part2>
 <!--    <PuzzlePart id="puzzle-page"></PuzzlePart>-->
     <RechargePart :payUrl="payUrl" id="recharge" :rechargeConfig="rechargeConfig"></RechargePart>
@@ -184,11 +184,17 @@ export default {
       this.$store.commit("CHANGE_SHOW_DIALOG", true);
       this.$store.commit("CHANGE_SHOW_MENU", true);
     },
-    shareFB() {
-      this.$emit('shareToFacebook');
+    shareFB(e) {
+      this.$emit('shareToFacebook', e);
     },
-    shareDiscord() {
-      this.$emit('shareToDiscord');
+    shareDiscord(e) {
+      this.$emit('shareToDiscord', e);
+    },
+    openAppleStore(e){
+      this.$emit('openAppleStore', e);
+    },
+    openGoogleStore(e){
+      this.$emit('openGoogleStore', e);
     },
     loginCallBack(e) {
       this.$store.dispatch('loginApi', e.data.access_token);
