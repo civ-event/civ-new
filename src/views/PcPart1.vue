@@ -1,5 +1,9 @@
 <template>
   <div class="page1" id="page1">
+    <!-- 右侧链接按钮（固定在 PcPart1 区域内） -->
+    <a href="#recharge-page" class="link-right">
+      <img :src="floatLinkImage" alt="" />
+    </a>
     <div class="part1-cont">
       <img
         class="tit"
@@ -45,12 +49,21 @@ export default {
       }
       return imagePath;
     },
+    floatLinkImage() {
+      const imageLang = this.$store.state.lang;
+      try {
+        return require(`@/assets/pc/${imageLang}/1/scroll2topup.png`);
+      } catch (e) {
+        return require('@/assets/pc/en/1/scroll2topup.png');
+      }
+    },
   },
 
 };
 </script>
 <style scoped lang="scss">
 .page1 {
+  position: relative;
   height: 920px;
   width: 1920px;
   display: flex;
@@ -58,6 +71,19 @@ export default {
   flex-wrap: nowrap;
   justify-content: flex-start;
   align-items: center;
+  .link-right {
+    position: absolute;
+    right: 90px;
+    top: 25px;
+    display: block;
+    cursor: pointer;
+
+    img {
+      display: block;
+      width: 160px;
+      height: auto;
+    }
+  }
   .part1-cont {
     height: 100%;
     width: 1430px;

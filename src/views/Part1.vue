@@ -1,5 +1,9 @@
 <template>
   <div class="page1">
+    <!-- 右侧链接按钮（固定在 Part1 区域内） -->
+    <a href="#recharge" class="link-right">
+      <img :src="floatLinkImage" alt="" />
+    </a>
     <div class="part1-cont">
       <img
         class="tit"
@@ -80,6 +84,14 @@ export default {
       }
       return imagePath;
     },
+    floatLinkImage() {
+      const imageLang = this.$store.state.lang;
+      try {
+        return require(`@/assets/wap/${imageLang}/1/scroll2topup.png`);
+      } catch (e) {
+        return require('@/assets/wap/en/1/scroll2topup.png');
+      }
+    },
     googleUrl() {
       let imagePath;
       try {
@@ -106,6 +118,20 @@ export default {
   height: 9.3rem;
   width: 7.5rem;
   position: relative;
+  .link-right {
+    position: absolute;
+    right: 0.1rem;
+    top: 2rem;
+    display: block;
+    cursor: pointer;
+    z-index: 10;
+
+    img {
+      display: block;
+      width: 1.02rem;
+      height: auto;
+    }
+  }
   .part1-cont {
     display: flex;
     flex-direction: column;
