@@ -40,19 +40,26 @@
         <div class="cup cup-0"></div>
         <div v-for="item in rechargeConfig" :key="'wap-cup' + item.price"
              :class="`cup cup-${item.price}`" ></div>
-        <div class="recharge-tip-btn" @click="showTip()">
-          <div class="show-reward-bg" v-show="showRechargeRewardTip">
-            <div class="show-reward">
-              <div class="close" @click="hideTip($event)"></div>
-            </div>
-          </div>
-        </div>
+<!--        <div class="recharge-tip-btn" @click="showTip()">-->
+<!--          <div class="show-reward-bg" v-show="showRechargeRewardTip">-->
+<!--            <div class="show-reward">-->
+<!--              <div class="close" @click="hideTip($event)"></div>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
       </div>
     </div>
     <div class="recharged">{{ language.rechargeEventRecharged }}<div class="recharged-total"><i></i>{{ currentTotalRecharge }}</div></div>
     <div class="click-to-recharge">{{ language.rechargeEvent2RechargeTip1 }} <ExternalLink :href="payUrl" @click.native="$store.dispatch('reportRechargePageButtonClick')">{{ language.rechargeEvent2RechargeTip2 }}</ExternalLink> {{ language.rechargeEvent2RechargeTip3 }}</div>
     <div class="recharge-rule-btn" @click="$store.dispatch('openRechargeRules');">
       {{ language.rechargeEventRuleTitle }}
+    </div>
+    <div class="expression-tip-bg" v-show="showRewardPreviewTip">
+      <div class="expression-tip">
+        <img class="expression-img" v-if="rewardPreviewPrice === 1999" :src="expressionImgUrl" alt="" />
+        <img class="skin-img" v-if="rewardPreviewPrice === 9999" :src="skinImgUrl" alt="" />
+        <div class="expression-close" @click="hideRewardPreviewTip()"></div>
+      </div>
     </div>
     <Notification
       v-if="showNotification"
@@ -75,6 +82,8 @@ export default {
       showNotification: false,
       notificationMessage: "",
       showRechargeRewardTip: false, // 是否展示奖励效果弹窗
+      showRewardPreviewTip: false, // 是否展示奖励预览弹窗
+      rewardPreviewPrice: null, // 当前预览的档位
     };
   },
   props: {
@@ -107,6 +116,24 @@ export default {
       }
       return imagePath;
     },
+    expressionImgUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/wap/" + this.$store.state.lang + "/recharge/expression.png");
+      } catch (error) {
+        imagePath = require("@/assets/wap/en/recharge/expression.png");
+      }
+      return imagePath;
+    },
+    skinImgUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/wap/" + this.$store.state.lang + "/recharge/skin.png");
+      } catch (error) {
+        imagePath = require("@/assets/wap/en/recharge/skin.png");
+      }
+      return imagePath;
+    },
     currentTotalRecharge() {
       if(this.$store.state.rechargeTotal > 9999){
         return 9999;
@@ -136,9 +163,16 @@ export default {
   watch: {
     showRechargeRewardTip(val) {
       if (val) {
-        this.disableScroll(); // 当 showRechargeRewardTip 为 true 时禁用滚动
+        this.disableScroll();
       } else {
-        this.enableScroll(); // 当 showRechargeRewardTip 为 false 时启用滚动
+        this.enableScroll();
+      }
+    },
+    showRewardPreviewTip(val) {
+      if (val) {
+        this.disableScroll();
+      } else {
+        this.enableScroll();
       }
     },
   },
@@ -173,9 +207,33 @@ export default {
       event.stopPropagation(); // 阻止事件冒泡
       this.showRechargeRewardTip = false;
     },
+    hideRewardPreviewTip(){
+      this.showRewardPreviewTip = false;
+      this.rewardPreviewPrice = null;
+    },
     getAccumRechargeGift(num) {
       if (this.$store.state[`isReceived${num}Reward`]) {
         this.showTips(this.language.rechargeEventRepeatClaimTip);
+        return;
+      }
+      // 1999档位特殊逻辑：可领取则直接领取，不可领取则显示奖励预览弹窗
+      if (num === 1999) {
+        if (this.$store.state.rechargeTotal >= 1999) {
+          this.$store.dispatch('getAccumRechargeGift', num);
+        } else {
+          this.rewardPreviewPrice = 1999;
+          this.showRewardPreviewTip = true;
+        }
+        return;
+      }
+      // 9999档位特殊逻辑：可领取则直接领取，不可领取则显示奖励预览弹窗
+      if (num === 9999) {
+        if (this.$store.state.rechargeTotal >= 9999) {
+          this.$store.dispatch('getAccumRechargeGift', num);
+        } else {
+          this.rewardPreviewPrice = 9999;
+          this.showRewardPreviewTip = true;
+        }
         return;
       }
       this.$store.dispatch('getAccumRechargeGift', num);
@@ -374,7 +432,8 @@ export default {
       font-size: 0.1rem;
       width: 95%;
       height: 0.26rem;
-      margin: 0.9rem auto 0 auto;
+      line-height: 0.13rem;
+      margin: 0.84rem auto 0 auto;
       display: flex;
       flex-direction: row;
       justify-content: center;
@@ -810,6 +869,44 @@ export default {
     margin: 0.4rem auto 0.6rem auto;
     font-weight: bold;
     text-shadow: #ffecb5 0.02rem 0 0.02rem, #ffecb5 -0.02rem 0 0.02rem, #ffecb5 0 -0.02rem 0.02rem, #ffecb5 0 0.02rem 0.02rem;
+  }
+  .expression-tip-bg{
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1001;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    .expression-tip{
+      z-index: 1002;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      .expression-img{
+        width: 5.18rem;
+        height: auto;
+      }
+      .skin-img{
+        width: 4.82rem;
+        height: auto;
+      }
+      .expression-close{
+        margin-top: 0.2rem;
+        width: 0.44rem;
+        height: 0.44rem;
+        background: url("~@/assets/wap/common/recharge/close.png") no-repeat;
+        background-size: 100% 100%;
+        cursor: pointer;
+      }
+    }
   }
   .adapt2different-languages{
     width: 100%;

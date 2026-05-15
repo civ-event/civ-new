@@ -37,6 +37,7 @@
             /></div>
         </div>
     </div>
+
     <!-- 右侧导航-->
     <div class="float-menu-btn">
       <!--预加载高亮效果-->
@@ -147,6 +148,7 @@ export default {
         return this.$store.state.userName;
       }
     },
+
     loginRegConfig() {
       let loginRegConfig = {
         lang: this.$store.state.lang,
@@ -370,6 +372,7 @@ export default {
       }
     }
   }
+
   .float-menu-btn{
     position: fixed;
     right: 50px;

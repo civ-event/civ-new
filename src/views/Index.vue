@@ -39,11 +39,6 @@
         @click="openMenu"
       />
     </div>
-    <!-- 右侧浮动链接到 part4 -->
-<!--    <a href="#part4" class="float-link-right">-->
-<!--      <img :src="floatLinkImage" alt="Go to Part4" />-->
-<!--    </a>-->
-
     <Part1 id="part1" @shareFB="shareFB" @shareDiscord="shareDiscord" @openAppleStore="openAppleStore" @openGoogleStore="openGoogleStore"></Part1>
     <Part2 id="part2"></Part2>
 <!--    <PuzzlePart id="puzzle-page"></PuzzlePart>-->
@@ -107,16 +102,7 @@ export default {
         return this.$store.state.userName;
       }
     },
-    // 根据当前语种获取对应的浮动链接图片
-    floatLinkImage() {
-      const imageLang = this.$store.state.lang;
-      try {
-        return require(`@/assets/wap/common/float_link/${imageLang}.png`);
-      } catch (e) {
-        console.warn(`Float link image not found for language: ${imageLang}`);
-        return require('@/assets/wap/common/float_link/en.png'); // 默认使用英文
-      }
-    },
+
     loginRegConfig() {
       let loginRegConfig = {
         lang: this.$store.state.lang,
@@ -252,26 +238,7 @@ export default {
   height: 100%;
   position: relative;
 
-  // 右侧浮动链接
-  .float-link-right {
-    position: fixed;
-    right: 0;
-    top: 7.5rem; // 距离顶部固定位置
-    z-index: 998;
-    display: block;
-    cursor: pointer;
 
-    img {
-      display: block;
-      width: 1.2rem; // 根据实际图片大小调整
-      height: auto;
-      transition: transform 0.3s ease;
-    }
-
-    &:hover img {
-      transform: scale(1.05);
-    }
-  }
 
   .nav {
     height: 0.85rem;

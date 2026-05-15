@@ -49,9 +49,9 @@
         <div class="cup cup-0"></div>
         <div v-for="item in rechargeConfig" :key="'pc-cup' + item.price"
           :class="`cup cup-${item.price}`" ></div>
-        <div class="recharge-tip-btn" @click="showTip()" id="recharge-reward-tip">
-          <div class="show-reward" v-show="showRechargeRewardTip" ref="rechargeRewardDemo"></div>
-        </div>
+<!--        <div class="recharge-tip-btn" @click="showTip()" id="recharge-reward-tip">-->
+<!--          <div class="show-reward" v-show="showRechargeRewardTip" ref="rechargeRewardDemo"></div>-->
+<!--        </div>-->
       </div>
     </div>
     <div class="recharged">{{ language.rechargeEventRecharged }}<div class="recharged-total"><i></i>{{ currentTotalRecharge }}</div></div>
@@ -68,6 +68,13 @@
       </div>
     </div>
     <div class="adapt2different-languages" :class="'adapt2different-languages-' + this.$store.state.lang"></div>
+    <div class="reward-preview-bg" v-show="showRewardPreviewTip">
+      <div class="reward-preview-tip" @click.stop>
+        <img class="expression-img" v-if="rewardPreviewPrice === 1999" :src="expressionImgUrl" alt="" />
+        <img class="skin-img" v-if="rewardPreviewPrice === 9999" :src="skinImgUrl" alt="" />
+        <div class="reward-preview-close" @click="hideRewardPreviewTip()"></div>
+      </div>
+    </div>
     <Notification
       v-if="showNotification"
       :showTime="5000"
@@ -88,6 +95,8 @@ export default {
       showNotification: false,
       notificationMessage: "",
       showRechargeRewardTip: false, // 是否展示奖励效果弹窗
+      showRewardPreviewTip: false, // 是否展示奖励预览弹窗
+      rewardPreviewPrice: null, // 当前预览的档位
     };
   },
   props: {
@@ -117,6 +126,24 @@ export default {
         imagePath = require("@/assets/pc/" + this.$store.state.lang + "/recharge/tit.png");
       } catch (error) {
         imagePath = require("@/assets/pc/en/recharge/tit.png");
+      }
+      return imagePath;
+    },
+    expressionImgUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/pc/" + this.$store.state.lang + "/recharge/expression.png");
+      } catch (error) {
+        imagePath = require("@/assets/pc/en/recharge/expression.png");
+      }
+      return imagePath;
+    },
+    skinImgUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/pc/" + this.$store.state.lang + "/recharge/skin.png");
+      } catch (error) {
+        imagePath = require("@/assets/pc/en/recharge/skin.png");
       }
       return imagePath;
     },
@@ -152,16 +179,40 @@ export default {
         this.showTips(this.language.rechargeEventRepeatClaimTip);
         return;
       }
+      // 1999档位特殊逻辑：可领取则直接领取，不可领取则显示奖励预览弹窗
+      if (num === 1999) {
+        if (this.$store.state.rechargeTotal >= 1999) {
+          this.$store.dispatch('getAccumRechargeGift', num);
+        } else {
+          this.rewardPreviewPrice = 1999;
+          this.showRewardPreviewTip = true;
+        }
+        return;
+      }
+      // 9999档位特殊逻辑：可领取则直接领取，不可领取则显示奖励预览弹窗
+      if (num === 9999) {
+        if (this.$store.state.rechargeTotal >= 9999) {
+          this.$store.dispatch('getAccumRechargeGift', num);
+        } else {
+          this.rewardPreviewPrice = 9999;
+          this.showRewardPreviewTip = true;
+        }
+        return;
+      }
       this.$store.dispatch('getAccumRechargeGift', num);
+    },
+    hideRewardPreviewTip() {
+      this.showRewardPreviewTip = false;
+      this.rewardPreviewPrice = null;
     },
     showTips(message) {
       this.notificationMessage = message;
       this.showNotification = true;
     },
     handleClickOutside(event) {
-      if (!this.$refs.rechargeRewardDemo.contains(event.target) && event.target.id !== 'recharge-reward-tip') {
-        this.hideTip();
-      }
+      // if (!this.$refs.rechargeRewardDemo.contains(event.target) && event.target.id !== 'recharge-reward-tip') {
+      //   this.hideTip();
+      // }
     },
     showTip(){
         this.showRechargeRewardTip = true;
@@ -504,7 +555,7 @@ export default {
         background: url("~@/assets/pc/common/recharge/gift1999-1.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
-        cursor: default;
+        cursor: pointer;
       }
       .gift1999-cup-text{
         height: 42px;
@@ -609,7 +660,7 @@ export default {
         background: url("~@/assets/pc/common/recharge/gift9999-1.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
-        cursor: default;
+        cursor: pointer;
       }
       .gift9999-cup-text{
         height: 42px;
@@ -918,6 +969,40 @@ export default {
         a:link{
           color: #fff6d7;
         }
+      }
+    }
+  }
+  .reward-preview-bg{
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    .reward-preview-tip{
+      z-index: 1002;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      .expression-img{
+        width: 948px;
+        height: auto;
+      }
+      .skin-img{
+        width: 895px;
+        height: auto;
+      }
+      .reward-preview-close{
+        margin-top: 20px;
+        width: 60px;
+        height: 60px;
+        background: url("~@/assets/pc/common/recharge/close.png") no-repeat;
+        background-size: 100% 100%;
+        cursor: pointer;
       }
     }
   }
