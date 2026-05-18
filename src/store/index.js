@@ -1067,7 +1067,11 @@ export default new Vuex.Store({
       ['player_token', 'role_id', 'game_code', 'server_id'].forEach(key => {
         url.searchParams.delete(key);
       });
-      window.location.href = url.href;
+      if (url.href === window.location.href) {
+        window.location.reload();
+      } else {
+        window.location.href = url.href;
+      }
     },
     async timestamp({ dispatch, state, commit }){
       getTimestamp().then((res)=>{
