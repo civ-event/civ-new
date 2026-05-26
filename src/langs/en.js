@@ -159,7 +159,7 @@ const languages = {
   popSwitchRoleTip:"Switching characters...",
   popNotEnough:"Not enough lottery tickets.",
   loading:"Loading...",
-  popNoRoleFoundTip:"No character found. Please try another login method.",
+  popNoRoleFoundTip:"Sorry, you do not have an eligible character to participate in this event.",
   popRechargeBtn:"Recharge",
   popOkBtn:"OK",
 

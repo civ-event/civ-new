@@ -159,7 +159,7 @@ const languages = {
   popSwitchRoleTip:"Charaktere werden gewechselt...",
   popNotEnough:"Nicht genügend Glückstickets.",
   loading:"Laden...",
-  popNoRoleFoundTip:"Kein Charakter gefunden. Bitte versuchen Sie eine andere Anmeldemethode.",
+  popNoRoleFoundTip:"Es tut uns leid, Sie haben keinen berechtigten Charakter, um an diesem Event teilzunehmen.",
   popRechargeBtn:"Aufladen",
   popOkBtn:"OK",
 
