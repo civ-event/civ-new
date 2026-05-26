@@ -159,7 +159,7 @@ const languages = {
   popSwitchRoleTip:"Trocando de personagens...",
   popNotEnough:"Não há bilhetes de loteria suficientes.",
   loading:"Carregando...",
-  popNoRoleFoundTip:"Nenhum personagem encontrado. Por favor, tente outro método de login.",
+  popNoRoleFoundTip:"Desculpe, você não tem um personagem elegível para participar deste evento.",
   popRechargeBtn:"Recarregar",
   popOkBtn:"OK",
 
