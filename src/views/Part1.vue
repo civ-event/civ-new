@@ -22,13 +22,13 @@
             alt=""
         /></a>
       </div>
-<!--     <div class="scroll">-->
-<!--       <img-->
-<!--         :src="require('@/assets/wap/common/1/scroll.png')"-->
-<!--         alt=""-->
-<!--       />-->
-<!--       <span>{{ language.scrollDown }}</span>-->
-<!--     </div>-->
+     <div class="scroll">
+       <img
+         :src="require('@/assets/wap/common/1/scroll.png')"
+         alt=""
+       />
+       <span>{{ language.scrollDown }}</span>
+     </div>
 
       <div class="share-box">
         <img
@@ -190,25 +190,25 @@ export default {
       transform: translateY(-0.2rem);
     }
   }
-  //.scroll {
-  //  // width: 0.75rem;
-  //  margin-top: 0.45rem;
-  //  display: flex;
-  //  flex-direction: column;
-  //  flex-wrap: nowrap;
-  //  justify-content: center;
-  //  align-items: center;
-  //  image{
-  //    height: 0.52rem;
-  //  }
-  //  span{
-  //    color: #ffe0a5;
-  //    font-weight: bold;
-  //    font-size: 0.24rem;
-  //    text-shadow: #633812 0.02rem 0 0.02rem, #633812 -0.02rem 0 0.02rem, #633812 0 -0.02rem 0.02rem, #633812 0 0.02rem 0.02rem;
-  //  }
-  //  animation: scrollAni 2.2s linear infinite;
-  //}
+  .scroll {
+    // width: 0.75rem;
+    margin-top: 0.45rem;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    image{
+      height: 0.52rem;
+    }
+    span{
+      color: #ffe0a5;
+      font-weight: bold;
+      font-size: 0.24rem;
+      text-shadow: #633812 0.02rem 0 0.02rem, #633812 -0.02rem 0 0.02rem, #633812 0 -0.02rem 0.02rem, #633812 0 0.02rem 0.02rem;
+    }
+    animation: scrollAni 2.2s linear infinite;
+  }
 }
 
 @keyframes breathe {
@@ -216,7 +216,7 @@ export default {
     opacity: 1;
   }
   50% {
-    opacity: 0.6;
+    opacity: 0.5;
   }
 }
 </style>

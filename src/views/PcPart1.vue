@@ -94,7 +94,7 @@ export default {
     align-items: center;
   }
   .tit {
-    margin-top: 460px;
+    margin-top: 495px;
     width: auto;
     height: 275px;
   }
