@@ -125,6 +125,7 @@ export default {
     display: block;
     cursor: pointer;
     z-index: 10;
+    animation: breathe 2s ease-in-out infinite;
 
     img {
       display: block;
@@ -208,5 +209,14 @@ export default {
   //  }
   //  animation: scrollAni 2.2s linear infinite;
   //}
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
 }
 </style>

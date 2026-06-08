@@ -23,6 +23,7 @@
       {{ language.module1ActivityTime}}{{module1ActivityTime}}
     </h6>
     <div class="pic" id="pic">
+      <div class="pic-border"></div>
       <image-carousel
         :images="carouselImages"
         :interval="5000"
@@ -445,7 +446,7 @@ export default {
   .tit-info {
     font-size: 24px;
     height: 50px;
-    color: #8d5b31;
+    color: #7c5511;
     font-weight: 500;
   }
 
@@ -453,16 +454,25 @@ export default {
     margin-top: 20px;
     margin-left: auto;
     margin-right: auto;
-    height: 484px;
-    width: 750px;
-    background: url("~@/assets/pc/common/2/pic-bg.png") no-repeat center;
-    background-size: 100% 100%;
+    height: 497px;
+    width: 881px;
+    //background: url("~@/assets/pc/common/2/pic-bg.png") no-repeat center;
+    //background-size: 100% 100%;
     padding-top: 12px;
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
     justify-content: flex-start;
     align-items: center;
+    position: relative;
+    .pic-border{
+      position: absolute;
+      height: 497px;
+      width: 881px;
+      background: url("~@/assets/pc/common/2/pic-bg.png") no-repeat center;
+      background-size: 100% 100%;
+      z-index: 2;
+    }
     .current-time{
       margin-top: 15px;
       font-size: 24px;
@@ -475,7 +485,7 @@ export default {
     text-transform: uppercase;
     cursor: pointer;
     margin-top: 30px;
-    color: #de5c47;
+    color: #ffffff;
     text-decoration: underline;
     text-align: left;
     font-size: 23px;
@@ -860,7 +870,7 @@ export default {
     }
     .point-text {
       font-size: 28px;
-      color: #682f12;
+      color: #ffedc6;
       top: 45px;
       position: absolute;
       text-align: center;

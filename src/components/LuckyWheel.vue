@@ -30,7 +30,7 @@
           <div class="go-btn"></div>
 <!--          <div class="arrow"></div>-->
         </div>
-        <div class="wife"></div>
+<!--        <div class="wife"></div>-->
       </div>
       <div class="record-btn">
         <div @click="$store.dispatch('openLotteryTicketRecords');">{{ language.module2TicketRecord }}</div>
@@ -364,35 +364,35 @@ export default {
   flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
-  margin-left: 300px;
+  margin-left: -200px;
   margin-top: 70px;
   .container {
     position: relative;
-    width: 755px;
-    height: 802px;
+    width: 1558px;
+    height: 932px;
     background: url("~@/assets/pc/common/3/pp-bg.png") no-repeat;
     background-size: 100% 100%;
     .awards {
       width: 624px;
       height: 624px;
       position: absolute;
-      top: 8%;
-      left: 9%;
+      top: 91px;
+      left: 815px;
       background: url("~@/assets/pc/common/3/pp2.png") no-repeat;
       background-size: 100% 100%;
       //animation: pcPicShine 0.8s infinite;
     }
     .center{
+      position: relative;
       .go-btn{
-        margin-left: 2px;
         position: absolute;
-        top: 50%;
-        left: 50%;
+        top: 395px;
+        left: 1127px;
         transform: translate(-50%, -50%);
         z-index: 9;
         display: block;
-        width: 755px;
-        height: 802px;
+        width: 180px;
+        height: 205px;
         background: url("~@/assets/pc/common/3/roll_circle.png");
         background-size: 100% 100%;
       }
@@ -425,11 +425,11 @@ export default {
       cursor: pointer;
     }
     width: 700px;
-    margin-left: 25px;
-    margin-top: 30px;
-    font-size: 23px;
+    margin-left: 770px;
+    margin-top: 0px;
+    font-size: 26px;
     line-height: 26px;
-    color: #dc9416;
+    color: #7a4820;
     text-decoration: underline;
     font-weight: 500;
     display: flex;
@@ -443,35 +443,39 @@ export default {
   }
   .btns {
     display: flex;
-    margin-left: -300px;
+    margin-left: 200px;
     margin-top: 30px;
     .btn-1 {
       z-index: 1;
       cursor: pointer;
       margin: 23px;
-      width: 289px;
-      height: 101px;
+      width: 318px;
+      height: 147px;
       background: url("~@/assets/pc/common/3/btn.png") no-repeat right;
       background-size: 100% 100%;
       font-size: 36px;
       font-weight: bold;
       color: #fff9d8;
-      text-shadow: #884a1d 2px 0 2px,#884a1d -2px 0 2px,#884a1d 0 -2px 2px,#884a1d 0 2px 2px;
-      line-height: 101px;
+      text-shadow: #ce1701 2px 0 2px,#ce1701 -2px 0 2px,#ce1701 0 -2px 2px,#ce1701 0 2px 2px;
+      line-height: 152px;
+      padding-left: 50px;
+      padding-top: 5px;
     }
     .btn-2 {
       z-index: 1;
       cursor: pointer;
       margin: 23px;
-      width: 289px;
-      height: 101px;
+      width: 318px;
+      height: 147px;
       background: url("~@/assets/pc/common/3/btn1.png") no-repeat right;
       background-size: 100% 100%;
       font-size: 36px;
       font-weight: bold;
       color: #ffecd8;
-      text-shadow: #884a1d 2px 0 2px,#884a1d -2px 0 2px,#884a1d 0 -2px 2px,#884a1d 0 2px 2px;
-      line-height: 101px;
+      text-shadow: #086d7d 2px 0 2px,#086d7d -2px 0 2px,#086d7d 0 -2px 2px,#086d7d 0 2px 2px;
+      line-height: 152px;
+      padding-right: 50px;
+      padding-top: 5px;
     }
   }
 }

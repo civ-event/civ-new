@@ -18,9 +18,9 @@
 <!--          <div class="puzzle-btn" :class="'puzzle-event-btn-' + this.$store.state.lang">{{ language.puzzleEventBtnName }}</div>-->
 <!--        </a>-->
         <a href="#recharge-page">
-          <div class="event1-btn" :class="'recharge-event-btn-' + this.$store.state.lang">{{ language.rechargeButtonName }}</div>
+          <div class="event2-btn" :class="'recharge-event-btn-' + this.$store.state.lang">{{ language.rechargeButtonName }}</div>
         </a>
-        <a href="#page3"><div class="event1-btn">{{ language.module2Title }}</div></a>
+        <a href="#page3"><div class="event3-btn">{{ language.module2Title }}</div></a>
 <!--        <a href="#recharge-lottery-page"><div class="event2-btn">{{ language.rechargeGiftEventBtnName }}</div></a>-->
 <!--        <a href="#thank-you-page"><div class="event2-btn">{{ language.thankYouEventBtnName }}</div></a>-->
       </div>
@@ -96,7 +96,7 @@ export default {
   .tit {
     margin-top: 460px;
     width: auto;
-    height: 262px;
+    height: 275px;
   }
   .btns{
     color: #ffffff;
@@ -108,7 +108,7 @@ export default {
     font-size: 39.29px;
     font-weight: 600;
     a{
-      margin: 0 25px;
+      margin: 0 10px;
       color: #ffffff;
     }
     a:hover{
@@ -186,8 +186,8 @@ export default {
       font-size: 32px;
       text-transform: uppercase;
       cursor: pointer;
-      width: 384px;
-      height: 100px;
+      width: 459px;
+      height: 162px;
       line-height: 32px;
       display: flex;
       flex-direction: row;
@@ -195,10 +195,49 @@ export default {
       align-content: center;
       justify-content: center;
       align-items: center;
-      background: url("~@/assets/pc/common/1/event-btn.png") no-repeat center;
+      background: url("~@/assets/pc/common/1/event1-btn.png") no-repeat center;
       background-size: 100% 100%;
-      text-shadow: none;
+      text-shadow: #537ebe 4px 0 4px,#537ebe -4px 0 4px,#537ebe 0 -4px 4px,#537ebe 0 4px 4px;
       padding: 0 10px;
+      color: #ffffff;
+    }
+    .event2-btn{
+      font-size: 32px;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 497px;
+      height: 135px;
+      line-height: 32px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+      background: url("~@/assets/pc/common/1/event2-btn.png") no-repeat center;
+      background-size: 100% 100%;
+      text-shadow: #009980 4px 0 4px,#009980 -4px 0 4px,#009980 0 -4px 4px,#009980 0 4px 4px;
+      padding: 0 10px 5px 10px;
+      color: #ffffff;
+    }
+    .event3-btn{
+      font-size: 32px;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 431px;
+      height: 128px;
+      line-height: 32px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-content: center;
+      justify-content: center;
+      align-items: center;
+      background: url("~@/assets/pc/common/1/event3-btn.png") no-repeat center;
+      background-size: 100% 100%;
+      text-shadow: #de6049 4px 0 4px,#de6049 -4px 0 4px,#de6049 0 -4px 4px,#de6049 0 4px 4px;
+      padding: 0 10px 10px 10px;
+      color: #ffffff;
     }
     //.event1-btn:hover{
     //  cursor: pointer;
@@ -253,41 +292,41 @@ export default {
       font-size: 38px!important;
       line-height: 34px;
     }
-    .event2-btn{
-      font-size: 35px;
-      word-spacing: -2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      width: 515px;
-      height: 143px;
-      line-height: 32px;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-content: center;
-      justify-content: center;
-      align-items: center;
-      background: url("~@/assets/pc/common/1/event-btn.png") no-repeat center;
-      background-size: 100% 100%;
-      text-shadow: none;
-      //padding: 0 30px;
-    }
-    .event2-btn:hover{
-      cursor: pointer;
-      width: 515px;
-      height: 143px;
-      line-height: 32px;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-content: center;
-      justify-content: center;
-      align-items: center;
-      background: url("~@/assets/pc/common/1/event-btn-hover.png") no-repeat center;
-      background-size: 100% 100%;
-      text-shadow: none;
-      //padding: 0 30px;
-    }
+    //.event2-btn{
+    //  font-size: 35px;
+    //  word-spacing: -2px;
+    //  text-transform: uppercase;
+    //  cursor: pointer;
+    //  width: 515px;
+    //  height: 143px;
+    //  line-height: 32px;
+    //  display: flex;
+    //  flex-direction: row;
+    //  flex-wrap: wrap;
+    //  align-content: center;
+    //  justify-content: center;
+    //  align-items: center;
+    //  background: url("~@/assets/pc/common/1/event-btn.png") no-repeat center;
+    //  background-size: 100% 100%;
+    //  text-shadow: none;
+    //  //padding: 0 30px;
+    //}
+    //.event2-btn:hover{
+    //  cursor: pointer;
+    //  width: 515px;
+    //  height: 143px;
+    //  line-height: 32px;
+    //  display: flex;
+    //  flex-direction: row;
+    //  flex-wrap: wrap;
+    //  align-content: center;
+    //  justify-content: center;
+    //  align-items: center;
+    //  background: url("~@/assets/pc/common/1/event-btn-hover.png") no-repeat center;
+    //  background-size: 100% 100%;
+    //  text-shadow: none;
+    //  //padding: 0 30px;
+    //}
 
   }
 }

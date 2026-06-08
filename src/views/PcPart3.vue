@@ -179,18 +179,18 @@ export default {
     .gradient-text {
       text-transform: uppercase;
       /* 1. 设置渐变背景 */
-      background: linear-gradient(180deg, #644625, #955c1e);
+      background: linear-gradient(180deg, #fedd8c, #fff2b5, #fad57d);
       /* 2. 裁剪背景到文字区域 */
       -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
       background-clip: text;
       /* 3. 设置文字颜色透明 */
       color: transparent;
       /* 或使用 -webkit-text-fill-color: transparent; */
-      font-size: 101px;
+      font-size: 90px;
       font-weight: bold;
       /* 确保元素为块级或内联块级 */
       display: inline-block;
-      //filter: drop-shadow(3px 3px 3px #fbf8ff) drop-shadow(-3px -3px 3px #fbf8ff) drop-shadow(3px -3px 3px #fbf8ff) drop-shadow(-3px 3px 3px #fbf8ff);
+      filter: drop-shadow(3px 3px 3px #572504) drop-shadow(-1px -1px 1px #572504) drop-shadow(1px -1px 1px #572504) drop-shadow(-1px 1px 1px #572504);
     }
 
     //.gradient-text {

@@ -159,14 +159,14 @@ export default {
   .carousel-bg{
     position: relative;
     overflow: hidden;
-    width: 670px;
-    height: 414px;
+    width: 881px;
+    height: 497px;
     background: url("~@/assets/pc/common/2/carousel-bg.png") no-repeat center;
     background-size: 100% 100%;
     .carousel-inner {
-      margin: 11px 11px;
-      width: 646px;
-      height: 388px;
+      margin: 52px 98px;
+      width: 709px;
+      height: 368px;
       position: relative;
       .carousel-track {
         width: 100%;
@@ -217,7 +217,7 @@ export default {
     }
     .carousel-dots {
       position: absolute;
-      bottom: 20px;
+      bottom: 85px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -247,16 +247,16 @@ export default {
     cursor: pointer;
   }
   .carousel-arrow-left {
-    margin-right: -2px;
-    width: 47px;
-    height: 63px;
+    margin-right: -30px;
+    width: 107px;
+    height: 114px;
     background: url("~@/assets/pc/common/2/prev.png") no-repeat center;
     background-size: 100% 100%;
   }
   .carousel-arrow-right {
     margin-left: -2px;
-    width: 47px;
-    height: 63px;
+    width: 107px;
+    height: 114px;
     background: url("~@/assets/pc/common/2/next.png") no-repeat center;
     background-size: 100% 100%;
   }
