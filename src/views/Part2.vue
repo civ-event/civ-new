@@ -80,7 +80,7 @@
           <div class="popup-content">
             <div class="content-row">
               <div class="gift-img1"></div>
-              <div class="gift-text">{{ language.module1SumGift1_1 }}</div>
+              <div class="gift-text">{{ language.module1SumGift7_1 }}</div>
             </div>
           </div>
         </div>
@@ -88,7 +88,7 @@
           <div class="popup-content">
             <div class="content-row">
               <div class="gift-img1"></div>
-              <div class="gift-text">{{ language.module1SumGift2_1 }}</div>
+              <div class="gift-text">{{ language.module1SumGift10_1 }}</div>
             </div>
           </div>
         </div>

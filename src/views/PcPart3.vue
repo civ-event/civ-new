@@ -29,7 +29,7 @@
     </h6>
     <lucky></lucky>
     <div class="rule-box">
-<!--      <div class="rule-box-title"> {{ language.module2WheelRule }}</div>-->
+      <div class="rule-box-title"><div class="gradient-text">{{ language.module2WheelRule }}</div></div>
 <!--      <div class="rule-line"/>-->
       <div class="content">
         <div class="rule-title">
@@ -317,24 +317,48 @@ export default {
   }
   .rule-box{
     //margin-top: 10px;
-    height: 1235px;
+    height: 1350px;
     width: 1767px;
     background: url("~@/assets/pc/common/3/rule-bg.png") no-repeat center;
     background-size: 100% 100%;
-    padding-top: 150px;
+    padding-top: 35px;
     padding-right: 60px;
     .rule-box-title {
       text-transform: uppercase;
       font-size: 22px;
       color: #ffffff;
       font-weight: 500;
-      margin: 0 auto;
-      height: 67px;
-      width: 519px;
-      background: url("~@/assets/pc/common/3/rule-title-bg.png") no-repeat center;
+      margin: 0 auto 30px auto;
+      height: 110px;
+      width: 723px;
+      background: url("~@/assets/pc/common/3/rule-box-title-bg.png") no-repeat center;
       background-size: 100% 100%;
       line-height: 62px;
-      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex-wrap: nowrap;
+      align-items: center;
+      .gradient-text {
+        text-transform: uppercase;
+        /* 1. 设置渐变背景 */
+        background: linear-gradient(180deg, #ffeca8, #fff0b1, #fad57d);
+        /* 2. 裁剪背景到文字区域 */
+        -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+        background-clip: text;
+        /* 3. 设置文字颜色透明 */
+        color: transparent;
+        /* 或使用 -webkit-text-fill-color: transparent; */
+        font-weight: bold;
+        font-size: 44px;
+        /* 确保元素为块级或内联块级 */
+        display: inline-block;
+        /* 4. 使用filter添加阴影 */
+        filter: drop-shadow(3px 3px 3px #572504)
+        drop-shadow(-1px -1px 1px #572504)
+        drop-shadow(1px -1px 1px #572504)
+        drop-shadow(-1px 1px 1px #572504);
+      }
     }
     .rule-line{
       margin: 0 auto;

@@ -463,7 +463,7 @@ export default {
     color: #ffffff;
     .pc-recharge-reward-text{
       color: #b3862d;
-      font-size: 16px;
+      font-size: 15px;
       width: 95%;
       height: 44px;
       margin: 133px auto 0 auto;
