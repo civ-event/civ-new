@@ -29,8 +29,8 @@
     </h6>
     <lucky></lucky>
     <div class="rule-box">
-      <div class="rule-title"> {{ language.module2WheelRule }}</div>
-      <div class="rule-line"/>
+<!--      <div class="rule-box-title"> {{ language.module2WheelRule }}</div>-->
+<!--      <div class="rule-line"/>-->
       <div class="content">
         <div class="rule-title">
           {{ language.module2WheelEventDurationTitle }}
@@ -190,7 +190,7 @@ export default {
       font-weight: bold;
       /* 确保元素为块级或内联块级 */
       display: inline-block;
-      filter: drop-shadow(3px 3px 3px #572504) drop-shadow(-1px -1px 1px #572504) drop-shadow(1px -1px 1px #572504) drop-shadow(-1px 1px 1px #572504);
+      filter: drop-shadow(3px 4px 1px #572504) drop-shadow(-1px -1px 1px #572504) drop-shadow(1px -1px 1px #572504) drop-shadow(-1px 1px 1px #572504);
     }
 
     //.gradient-text {
@@ -302,11 +302,13 @@ export default {
     color: #7c5511;
     font-weight: 500;
     margin-top: 25px;
+    height: 33px;
   }
   .tit-info {
     margin-top: 30px;
     font-size: 30px;
     color: #906137;
+    height: 40px;
     .role-tickets{
       color: #ed8233;
       margin-left: 10px;
@@ -314,13 +316,25 @@ export default {
     }
   }
   .rule-box{
-    margin-top: 10px;
-    .rule-title {
+    //margin-top: 10px;
+    height: 1235px;
+    width: 1767px;
+    background: url("~@/assets/pc/common/3/rule-bg.png") no-repeat center;
+    background-size: 100% 100%;
+    padding-top: 150px;
+    padding-right: 60px;
+    .rule-box-title {
       text-transform: uppercase;
-      font-size: 36px;
-      color: #a66948;
+      font-size: 22px;
+      color: #ffffff;
       font-weight: 500;
       margin: 0 auto;
+      height: 67px;
+      width: 519px;
+      background: url("~@/assets/pc/common/3/rule-title-bg.png") no-repeat center;
+      background-size: 100% 100%;
+      line-height: 62px;
+      text-align: center;
     }
     .rule-line{
       margin: 0 auto;
@@ -338,19 +352,29 @@ export default {
       justify-content: center;
       font-weight: 500;
       .rule-title {
-        background-color: #d19f70;
-        //background: linear-gradient(to right, #e7a530, #eeb747);
-        border-radius: 0.2rem;
+        font-size: 22px;
         color: #ffffff;
-        font-size: 0.22rem;
         font-weight: 500;
-        display: flex;
-        align-items: center;
-        height: 0.4rem;
-        padding: 0 0.2rem;
-        margin-top: 20px;
-        margin-bottom: 0.2rem;
-        //border: 3px solid #693927;
+        margin: 0 auto;
+        height: 67px;
+        width: 519px;
+        background: url("~@/assets/pc/common/3/rule-title-bg.png") no-repeat center;
+        background-size: 100% 100%;
+        line-height: 62px;
+        text-align: center;
+        //background-color: #d19f70;
+        ////background: linear-gradient(to right, #e7a530, #eeb747);
+        //border-radius: 0.2rem;
+        //color: #ffffff;
+        //font-size: 0.22rem;
+        //font-weight: 500;
+        //display: flex;
+        //align-items: center;
+        //height: 0.4rem;
+        //padding: 0 0.2rem;
+        //margin-top: 20px;
+        //margin-bottom: 0.2rem;
+        ////border: 3px solid #693927;
       }
       .rule-duration {
         display: flex;
@@ -375,7 +399,7 @@ export default {
         flex-direction: column;
         flex-wrap: nowrap;
         margin: 0 0.1rem;
-        width: 1250px;
+        width: 1300px;
       }
       .rule-probability{
         width: 1000px;

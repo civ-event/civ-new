@@ -365,7 +365,7 @@ export default {
   justify-content: center;
   align-items: center;
   margin-left: -200px;
-  margin-top: 70px;
+  //margin-top: 70px;
   .container {
     position: relative;
     width: 1558px;
@@ -425,6 +425,7 @@ export default {
       cursor: pointer;
     }
     width: 700px;
+    height: 74px;
     margin-left: 770px;
     margin-top: 0px;
     font-size: 26px;
@@ -438,13 +439,13 @@ export default {
     justify-content: center;
     align-items: center;
     .rewards-record{
-      margin-top: 20px;
+      margin-top: 15px;
     }
   }
   .btns {
     display: flex;
     margin-left: 200px;
-    margin-top: 30px;
+    //margin-top: 10px;
     .btn-1 {
       z-index: 1;
       cursor: pointer;

@@ -1052,19 +1052,19 @@ export default {
     height: 0px;
   }
   .adapt2different-languages-en{
-    height: 0px;
+    height: 90px;
   }
   .adapt2different-languages-de{
-    height: 170px;
+    height: 90px;
   }
   .adapt2different-languages-fr{
-    height: 170px;
+    height: 90px;
   }
   .adapt2different-languages-pt{
-    height: 150px;
+    height: 90px;
   }
   .adapt2different-languages-es{
-    height: 170px;
+    height: 90px;
   }
 }
 </style>

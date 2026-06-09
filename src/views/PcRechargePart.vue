@@ -57,7 +57,7 @@
     <div class="recharged">{{ language.rechargeEventRecharged }}<div class="recharged-total"><i></i>{{ currentTotalRecharge }}</div></div>
     <div class="click-to-recharge"><ExternalLink :href="payUrl" @click.native="$store.dispatch('reportRechargePageButtonClick')">{{ language.rechargeEventClick2Recharge }}</ExternalLink></div>
     <div class="rule-box">
-      <div class="rule-title"> {{ language.rechargeEventRuleTitle }}</div>
+      <div class="rule-title"><span class="gradient-text">{{ language.rechargeEventRuleTitle }}</span></div>
 <!--      <div class="rule-line"/>-->
       <div class="content">
         <div class="rule-introduction" >
@@ -270,7 +270,7 @@ export default {
 }
 
 .recharge-page {
-  margin-top: 90px;
+  //margin-top: 80px;
   display: flex;
   flex-direction: column;
   justify-items: center;
@@ -280,11 +280,12 @@ export default {
   .tit-bg{
     display: flex;
     width: 100%;
-    height: 150px;
+    height: 130px;
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
     flex-direction: row;
+    padding-bottom: 20px;
     //.tit{
     //  width: 1163px;
     //  height: 118px;
@@ -299,7 +300,7 @@ export default {
     .gradient-text {
       text-transform: uppercase;
       /* 1. 设置渐变背景 */
-      background: linear-gradient(180deg, #ffe393, #ece4cd);
+      background: linear-gradient(180deg, #7a4820, #7a4820);
       /* 2. 裁剪背景到文字区域 */
       -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
       background-clip: text;
@@ -307,7 +308,7 @@ export default {
       color: transparent;
       /* 或使用 -webkit-text-fill-color: transparent; */
       font-weight: bold;
-      font-size: 101px;
+      font-size: 60px;
       /* 确保元素为块级或内联块级 */
       display: inline-block;
       /* 4. 使用filter添加阴影 */
@@ -441,9 +442,10 @@ export default {
 
   }
   .tit-info {
+    margin-top: 40px;
     font-size: 24px;
     height: 50px;
-    color: #745134;
+    color: #642404;
     font-weight: 500;
   }
   .recharge-reword-box {
@@ -458,7 +460,7 @@ export default {
     margin: 20px auto 55px auto;
     font-size: 28px;
     font-weight: bold;
-    color: #642404;
+    color: #ffffff;
     .pc-recharge-reward-text{
       color: #b3862d;
       font-size: 16px;
@@ -854,7 +856,7 @@ export default {
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
-      color: #642404;
+      color: #ffffff;
       i{
         margin:0 10px ;
         width: 27px;
@@ -897,19 +899,22 @@ export default {
     height: 0px;
   }
   .adapt2different-languages-en{
-    height: 20px;
+    height: 80px;
   }
   .adapt2different-languages-de{
-    height: 15px;
+    height: 75px;
   }
   .adapt2different-languages-fr{
-    height: 15px;
+    height: 85px;
   }
   .adapt2different-languages-ru{
     height: 15px;
   }
+  .adapt2different-languages-es{
+    height: 90px;
+  }
   .adapt2different-languages-pt{
-    height: 15px;
+    height: 75px;
   }
   .adapt2different-languages-ja{
     height: 15px;
@@ -925,18 +930,45 @@ export default {
   }
   .rule-box{
     .rule-title {
-      text-transform: uppercase;
-      font-size: 36px;
-      color: #fff6d7;
-      font-weight: 500;
-      margin: 10px auto;
+      //text-transform: uppercase;
+      //font-size: 36px;
+      //color: #fff6d7;
+      //font-weight: 500;
+      height: 65px;
+      width: 445px;
+      background: url("~@/assets/pc/common/recharge/rule-title-bg.png") no-repeat center;
+      background-size: 100% 100%;
+      margin: 60px auto 10px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      .gradient-text {
+        text-transform: uppercase;
+        /* 1. 设置渐变背景 */
+        background: linear-gradient(180deg, #fae2af, #fae2af, #fae2af);
+        /* 2. 裁剪背景到文字区域 */
+        -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+        background-clip: text;
+        /* 3. 设置文字颜色透明 */
+        color: transparent;
+        /* 或使用 -webkit-text-fill-color: transparent; */
+        font-weight: bold;
+        font-size: 30px;
+        /* 确保元素为块级或内联块级 */
+        display: inline-block;
+        /* 4. 使用filter添加阴影 */
+        filter: drop-shadow(3px 3px 3px #572504)
+        drop-shadow(-1px -1px 1px #572504)
+        drop-shadow(1px -1px 1px #572504)
+        drop-shadow(-1px 1px 1px #572504);
+      }
     }
     .rule-line{
       margin: 15px auto 15px auto;
       height: 11px;
       width: 257px;
-      background-size: 100% 100%;
       background: url("~@/assets/pc/common/recharge/line.png") no-repeat center;
+      background-size: 100% 100%;
     }
     .content {
       white-space: pre; /* 保留空格 */
@@ -952,6 +984,7 @@ export default {
         flex-wrap: nowrap;
         margin: 10px 30px 30px 30px;
         width: 1250px;
+        height: 260px;
       }
       .defalut-text {
         font-size: 0.22rem;
