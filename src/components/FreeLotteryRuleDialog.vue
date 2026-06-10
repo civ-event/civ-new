@@ -13,11 +13,11 @@
             <div class="rule-title">
               {{ language.module2WheelEventDurationTitle }}
             </div>
-            <div class="rule-duration">
+            <div class="rule-duration-col">
               <div class="defalut-text">{{ language.module2WheelEventDuration1 }}</div>
               <div class="highlight-text">{{ module2ActivityTime }}</div>
             </div>
-            <div class="rule-duration">
+            <div class="rule-duration-col">
               <div class="defalut-text">{{ language.module2WheelEventDuration3 }}</div>
               <div class="highlight-text">{{ couponValidityTime }}</div>
             </div>
@@ -175,6 +175,16 @@ export default {
           justify-content: center;
           align-items: center;
           height: 0.3rem;
+          line-height: 0.39rem;
+        }
+        .rule-duration-col {
+          margin-top: 0.1rem;
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          height: 0.6rem;
           line-height: 0.39rem;
         }
         .rule-condition {

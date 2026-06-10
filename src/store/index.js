@@ -81,8 +81,8 @@ export default new Vuex.Store({
     showAccumulatedLotteryRewardDialog: false, //累计充值抽奖奖励提示
     showRechargeRewardDialog: false, //充值奖励提示
     showLotteryRewardDialog: false, //大转盘中奖提示
-    showLotteryRecordDialog: false, //大转盘抽奖券记录弹窗
-    showTicketsRecordDialog: false, //大转盘抽奖结果弹窗
+    showLotteryRecordDialog: false, //大转盘抽奖结果记录弹窗
+    showTicketsRecordDialog: false, //大转盘抽奖券获得记录弹窗
     showLotteryRuleDialog: false, //抽奖规则弹窗
     showRechargeRuleDialog: false, //抽奖规则弹窗
     showRechargeLotteryRecordDialog: false, //累充抽奖券记录弹窗

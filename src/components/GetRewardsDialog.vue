@@ -15,27 +15,34 @@
       <div class="title">{{ language.popCongratulations }}</div>
       <div class="tips1">{{ language.popReceivedRewards }}</div>
       <div class="sign-rewards" v-if="$store.state.showSignInRewardDialog">
-        <div
-          class="reward-img"
-          :style="{
+        <div class="reward-item">
+          <div
+            class="reward-img"
+            :style="{
                 backgroundImage:
                   'url(' + signInRewardImg($store.state.signInReward) + ')',
               }"
-        ></div>
+          ></div>
+          <div class="reward-text">{{ signInRewardText }}</div>
+        </div>
       </div>
       <div
         class="accumulated-rewards"
         v-if="$store.state.showAccumulatedRewardDialog"
       >
-        <div
-          class="reward-img"
-          v-for="(item, index) in accumulatedRewardImg($store.state.accumulatedReward)"
-          :key="index + 'dialog-accumulated-rewards'"
-          :style="{
+        <div class="reward-item">
+          <div
+            class="reward-img"
+            v-for="(item, index) in accumulatedRewardImg($store.state.accumulatedReward)"
+            :key="index + 'dialog-accumulated-rewards'"
+            :style="{
                 backgroundImage:
                   'url(' + item + ')',
               }"
-        ></div>
+          ></div>
+          <div class="reward-text">{{ accumulatedRewardText }}</div>
+        </div>
+
       </div>
       <div
         class="recharge-cumulative-lottery-rewards"
@@ -55,29 +62,32 @@
         class="recharge-rewards"
         v-if="$store.state.showRechargeRewardDialog"
       >
-        <div
-          class="reward-img"
-          v-for="(item, index) in rechargeRewardImg($store.state.rechargeReward)"
-          :key="index + 'dialog-recharge-rewards'"
-          :style="{
+        <div class="reward-item">
+          <div
+            class="reward-img"
+            v-for="(item, index) in rechargeRewardImg($store.state.rechargeReward)"
+            :key="index + 'dialog-recharge-rewards'"
+            :style="{
                 backgroundImage:
                   'url(' + item + ')',
               }"
-        ></div>
+          ></div>
+          <div class="reward-text">{{ rechargeRewardText }}</div>
+        </div>
       </div>
       <div
         class="lottery-rewards"
         v-if="$store.state.showLotteryRewardDialog"
       >
-        <div
-          class="reward-img"
-          v-for="(item, index) in lotteryRewardImg($store.state.lotteryRewards)"
-          :key="index + 'dialog-free-lottery-rewards'"
-          :style="{
-                backgroundImage:
-                  'url(' + item + ')',
-              }"
-        ></div>
+        <div class="reward-item" v-for="(item, index) in lotteryRewardImg($store.state.lotteryRewards)"
+             :key="index + 'dialog-free-lottery-rewards'">
+          <div
+            class="reward-img"
+            :style="{backgroundImage:'url(' + item.img + ')',}"
+          ></div>
+          <div class="reward-text">{{ getNumText(language[`module2Lotterygift${item.num}`]) }}</div>
+        </div>
+
       </div>
       <div
         class="recharge-lottery-rewards"
@@ -158,8 +168,34 @@ export default {
   },
   computed: {
     ...mapGetters(["language"]),
+    signInRewardText() {
+      const day = this.$store.state.signInReward;
+      const text = this.language[`module1Day${day}Reward`];
+      return this.getNumText(text);
+    },
+    accumulatedRewardText() {
+      const day = this.$store.state.accumulatedReward;
+      const text = this.language[`module1SumGift${day}_1`];
+      return this.getNumText(text);
+    },
+    rechargeRewardText() {
+      const level = this.$store.state.rechargeReward;
+      const text = this.language[`rechargeEventRewardText${level}`];
+      return this.getNumText(text);
+    },
   },
   methods: {
+    getNumText(sourceText) {
+      // 找到最后一个 'x' 或 '*' 的索引
+      const lastXIndex = sourceText.lastIndexOf("x");
+      const lastAsteriskIndex = sourceText.lastIndexOf("*");
+      const lastIndex = Math.max(lastXIndex, lastAsteriskIndex);
+      if (lastIndex !== -1) {
+        return 'x' +sourceText.slice(lastIndex + 1).trim();
+      }
+
+      return "";
+    },
     handleClose() {
       // 通过 $emit 发送事件到父组件
       this.$emit('close');
@@ -229,7 +265,7 @@ export default {
     lotteryRewardImg(arr) {
       let images = [];
       for (const arrKey in arr) {
-        images.push(require(`@/assets/wap/common/pop/rewards/lottery${arr[arrKey]}.png`));
+        images.push({ img: require(`@/assets/wap/common/pop/rewards/lottery${arr[arrKey]}.png`), num: arr[arrKey] });
       }
       return images;
     },
@@ -248,7 +284,7 @@ export default {
 .pc-home{
   .get-rewards-dialog {
     width: 4.5rem;
-    height: 4.57rem;
+    height: 5.22rem;
     background: url("~@/assets/wap/common/pop/rewards/bg.png") no-repeat center;
     background-size: 100% 100%;
     position: relative;
@@ -272,61 +308,100 @@ export default {
       .sign-rewards {
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: column;
         flex-wrap: nowrap;
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          width: 0.8rem;
-          height: 0.8rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .accumulated-rewards {
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          width: 0.6rem;
-          height: 0.6rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .recharge-rewards {
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          width: 0.6rem;
-          height: 0.6rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .recharge-cumulative-lottery-rewards {
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
@@ -344,26 +419,38 @@ export default {
       .lottery-rewards{
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          margin: 0 0.04rem;
-          width: 0.65rem;
-          height: 0.65rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .recharge-lottery-rewards{
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -382,7 +469,7 @@ export default {
       .thank-you-rewards{
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -401,7 +488,7 @@ export default {
       .recharge-lottery-rewards{
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -420,7 +507,7 @@ export default {
       .thank-you-rewards{
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -439,7 +526,7 @@ export default {
       .recharge-lottery-rewards{
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -458,7 +545,7 @@ export default {
       .thank-you-rewards{
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -491,7 +578,7 @@ export default {
         align-items: center;
         color: #ffffff;
         font-size: 22px;
-        margin-top: 20px;
+        margin-top: 10px;
         width: 450px;
         a:hover{
           color: #ffffff;
@@ -536,7 +623,7 @@ export default {
 .mobile-home{
   .get-rewards-dialog {
     width: 4.5rem;
-    height: 4.57rem;
+    height: 5.22rem;
     background: url("~@/assets/wap/common/pop/rewards/bg.png") no-repeat center;
     background-size: 100% 100%;
     position: relative;
@@ -560,61 +647,100 @@ export default {
       .sign-rewards {
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: column;
         flex-wrap: nowrap;
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          width: 0.8rem;
-          height: 0.8rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .accumulated-rewards {
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          width: 0.6rem;
-          height: 0.6rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .recharge-rewards {
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          width: 0.6rem;
-          height: 0.6rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .recharge-cumulative-lottery-rewards {
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
@@ -632,26 +758,38 @@ export default {
       .lottery-rewards{
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          margin: 0 0.04rem;
-          width: 0.65rem;
-          height: 0.65rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .recharge-lottery-rewards{
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -670,7 +808,7 @@ export default {
       .thank-you-rewards {
         background: #f4d8b9;
         width: 4.05rem;
-        height: 1.29rem;
+        height: 2.1rem;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
@@ -704,7 +842,7 @@ export default {
         align-items: center;
         color: #ffffff;
         font-size: 0.22rem;
-        margin-top: 0.2rem;
+        margin-top: 0.1rem;
         width: 4.5rem;
         a:hover{
           color: #ffffff;

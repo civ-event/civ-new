@@ -44,10 +44,10 @@ const languages = {
   module1SumTitle: "Connexion de 10 jours",
   module1SumFirst: "Votre série de connexion :",
   module1SumLast: "jours",
-  module1SumGift1_1: "Argile fine x3",
+  module1SumGift7_1: "Argile fine x3",
   module1SumGift1_2: "",
   module1SumGift1_3: "",
-  module1SumGift2_1: "Pelle de la Genèse x3",
+  module1SumGift10_1: "Pelle de la Genèse x3",
   module1SumGift2_2: "",
   module1SumGift2_3: "",
   module1SumSignin0: "",
@@ -98,7 +98,7 @@ const languages = {
   module2One: "Tirage X 1",
   module2More: "Tirage X ",
   module2More1: "",
-  module2WheelRule: "Règles de la Roue de la Chance",
+  module2WheelRule: "Règles de l'événement",
   module2WheelEventDurationTitle: "Durée de l'événement",
   module2WheelEventDuration1: "Roue de la chance : ",
   module2WheelEventDuration2: "",
@@ -185,7 +185,7 @@ const languages = {
   rechargeEventRewardText1999:"Emoji coffre x1",
   rechargeEventRewardText2999:"Cadre d'avatar x1",
   rechargeEventRewardText4999:"Argile fine x20",
-  rechargeEventRewardText9999:"Coffre de skins du protagoniste",
+  rechargeEventRewardText9999:"Coffre de skins du protagoniste x1",
 
 
   //甜蜜馈赠语言包

@@ -159,14 +159,14 @@ export default {
   .carousel-bg{
     position: relative;
     overflow: hidden;
-    width: 670px;
-    height: 414px;
+    width: 881px;
+    height: 497px;
     background: url("~@/assets/pc/common/2/carousel-bg.png") no-repeat center;
     background-size: 100% 100%;
     .carousel-inner {
-      margin: 11px 11px;
-      width: 646px;
-      height: 388px;
+      margin: 52px 98px;
+      width: 709px;
+      height: 368px;
       position: relative;
       .carousel-track {
         width: 100%;
@@ -217,7 +217,7 @@ export default {
     }
     .carousel-dots {
       position: absolute;
-      bottom: 20px;
+      bottom: 85px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -247,16 +247,16 @@ export default {
     cursor: pointer;
   }
   .carousel-arrow-left {
-    margin-right: -2px;
-    width: 47px;
-    height: 63px;
+    margin-right: -30px;
+    width: 107px;
+    height: 114px;
     background: url("~@/assets/pc/common/2/prev.png") no-repeat center;
     background-size: 100% 100%;
   }
   .carousel-arrow-right {
     margin-left: -2px;
-    width: 47px;
-    height: 63px;
+    width: 107px;
+    height: 114px;
     background: url("~@/assets/pc/common/2/next.png") no-repeat center;
     background-size: 100% 100%;
   }
@@ -272,14 +272,14 @@ export default {
   .carousel-bg{
     position: relative;
     overflow: hidden;
-    width: 5.09rem;
-    height: 3.15rem;
+    height: 3.58rem;
+    width: 6.22rem;
     background: url("~@/assets/wap/common/2/carousel-bg.png") no-repeat center;
     background-size: 100% 100%;
     .carousel-inner {
-      margin: 0.09rem 0.09rem;
-      width: 4.9rem;
-      height: 2.94rem;
+      margin: 0.38rem 0.69rem;
+      width: 5.13rem;
+      height: 2.7rem;
       position: relative;
       .carousel-track {
         width: 100%;
@@ -330,7 +330,7 @@ export default {
     }
     .carousel-dots {
       position: absolute;
-      bottom: 0.2rem;
+      bottom: 0.6rem;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
@@ -360,16 +360,16 @@ export default {
     cursor: pointer;
   }
   .carousel-arrow-left {
-    margin-right: -0.02rem;
-    width: 0.34rem;
-    height: 0.49rem;
+    margin-right: -0.3rem;
+    width: 0.59rem;
+    height: 0.63rem;
     background: url("~@/assets/wap/common/2/prev.png") no-repeat center;
     background-size: 100% 100%;
   }
   .carousel-arrow-right {
-    margin-left: -0.02rem;
-    width: 0.34rem;
-    height: 0.49rem;
+    margin-left: 0rem;
+    width: 0.59rem;
+    height: 0.63rem;
     background: url("~@/assets/wap/common/2/next.png") no-repeat center;
     background-size: 100% 100%;
   }

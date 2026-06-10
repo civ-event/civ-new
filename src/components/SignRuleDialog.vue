@@ -10,7 +10,7 @@
             <div class="rule-title">
               {{ language.module1SigninEventDurationTitle }}
             </div>
-            <div class="rule-duration">
+            <div class="rule-duration-col">
               <div class="defalut-text">{{ language.module1SigninEventDuration1 }}</div>
               <div class="highlight-text">{{ module1ActivityTime }}</div>
             </div>
@@ -137,7 +137,7 @@ export default {
           height: 0.41rem;
           padding: 0 0.2rem;
           margin-top: 0.2rem;
-          margin-bottom: 0.2rem;
+          margin-bottom: 0.1rem;
           //border: 0.05rem solid white;
         }
         .rule-duration {
@@ -147,6 +147,16 @@ export default {
           justify-content: center;
           align-items: center;
           height: 0.3rem;
+          line-height: 0.39rem;
+        }
+        .rule-duration-col {
+          margin-top: 0.1rem;
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          height: 0.6rem;
           line-height: 0.39rem;
         }
         .rule-condition {

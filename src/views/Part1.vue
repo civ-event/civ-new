@@ -22,13 +22,13 @@
             alt=""
         /></a>
       </div>
-<!--     <div class="scroll">-->
-<!--       <img-->
-<!--         :src="require('@/assets/wap/common/1/scroll.png')"-->
-<!--         alt=""-->
-<!--       />-->
+     <div class="scroll">
+       <img
+         :src="scrollImage"
+         alt=""
+       />
 <!--       <span>{{ language.scrollDown }}</span>-->
-<!--     </div>-->
+     </div>
 
       <div class="share-box">
         <img
@@ -92,6 +92,14 @@ export default {
         return require('@/assets/wap/en/1/scroll2topup.png');
       }
     },
+    scrollImage() {
+      const imageLang = this.$store.state.lang;
+      try {
+        return require(`@/assets/wap/${imageLang}/1/scroll.png`);
+      } catch (e) {
+        return require('@/assets/wap/en/1/scroll.png');
+      }
+    },
     googleUrl() {
       let imagePath;
       try {
@@ -115,7 +123,7 @@ export default {
 </script>
 <style scoped lang="scss">
 .page1 {
-  height: 9.3rem;
+  height: 11.3rem;
   width: 7.5rem;
   position: relative;
   .link-right {
@@ -125,6 +133,7 @@ export default {
     display: block;
     cursor: pointer;
     z-index: 10;
+    animation: breathe 2s ease-in-out infinite;
 
     img {
       display: block;
@@ -146,9 +155,9 @@ export default {
     z-index: 2;
   }
   .tit {
-    height: 1.73rem;
+    height: 1.99rem;
     width: auto;
-    margin-top: 6rem;
+    margin-top: 7.4rem;
   }
   .link-btns {
     display: flex;
@@ -189,24 +198,33 @@ export default {
       transform: translateY(-0.2rem);
     }
   }
-  //.scroll {
-  //  // width: 0.75rem;
-  //  margin-top: 0.45rem;
-  //  display: flex;
-  //  flex-direction: column;
-  //  flex-wrap: nowrap;
-  //  justify-content: center;
-  //  align-items: center;
-  //  image{
-  //    height: 0.52rem;
-  //  }
-  //  span{
-  //    color: #ffe0a5;
-  //    font-weight: bold;
-  //    font-size: 0.24rem;
-  //    text-shadow: #633812 0.02rem 0 0.02rem, #633812 -0.02rem 0 0.02rem, #633812 0 -0.02rem 0.02rem, #633812 0 0.02rem 0.02rem;
-  //  }
-  //  animation: scrollAni 2.2s linear infinite;
-  //}
+  .scroll {
+    // width: 0.75rem;
+    margin-top: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    img{
+      height: 1.42rem;
+    }
+    span{
+      color: #ffe0a5;
+      font-weight: bold;
+      font-size: 0.24rem;
+      text-shadow: #633812 0.02rem 0 0.02rem, #633812 -0.02rem 0 0.02rem, #633812 0 -0.02rem 0.02rem, #633812 0 0.02rem 0.02rem;
+    }
+    animation: scrollAni 2.2s linear infinite;
+  }
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
 }
 </style>

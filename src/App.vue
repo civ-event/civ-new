@@ -34,31 +34,31 @@ export default {
   computed: {
     title() {
       switch (this.currentLang) {
-        case 'en': return 'Pop Epoch launch celebration begins!';
-        case 'fr': return "La célébration du lancement de Pop Epoch commence !";
-        case 'de': return 'Pop Epoch Launch-Feier beginnt!';
-        case 'es': return '¡La celebración del lanzamiento de Pop Epoch comienza!';
-        case 'pt': return 'Começou a celebração de lançamento de Pop Epoch!';
+        case 'en': return 'The Pop Epoch summer celebration is now live!';
+        case 'fr': return "La célébration estivale de Pop Epoch a commencé !";
+        case 'de': return 'Die Sommerfeier von Pop Epoch ist jetzt live!';
+        case 'es': return '¡La celebración de verano de Pop Epoch ya empezó!';
+        case 'pt': return 'A celebração de meio de ano do Pop Epoch já começou!';
         default: return window.location.href || this.$route.path;
       }
     },
     keywords() {
       switch (this.currentLang) {
-        case 'en': return 'Simulation, Casual, Eras, Tribes, Civilization, Time Travel, Survival, Building, Launch, Celebration, Rewards, Lucky Wheel, Pop, Epoch, Pop Epoch';
-        case 'fr': return "Simulation, Détente, Ères, Tribus, Civilisation, Voyage dans le temps, Survie, Construction, Lancement, Célébration, Récompenses, Roue de la fortune, Pop, Epoch, Pop Epoch";
-        case 'de': return 'Simulation, Casual, Epochen, Stämme, Zivilisation, Zeitreise, Überleben, Aufbau, Spielstart, Event, Belohnungen, Glücksrad, Pop, Epoch, Pop Epoch';
-        case 'es': return 'Simulación, Casual, Eras, Tribus, Civilización, Viaje en el Tiempo, Supervivencia, Construcción, Lanzamiento, Celebración, Recompensas, Ruleta de la Suerte, Pop, Epoch, Pop Epoch';
-        case 'pt': return 'Simulação, Casual, Eras, Tribos, Civilização, Viagem no Tempo, Sobrevivência, Construção, Lançamento, Celebração, Recompensas, Roleta da Sorte, Pop, Epoch, Pop Epoch';
+        case 'en': return 'Simulation, Casual, Eras, Tribes, Civilization, Time Travel, Survival, Building, Summer, Celebration, Rewards, Lucky Wheel, Pop, Epoch, Pop Epoch';
+        case 'fr': return "Simulation, Casual, Époques, Tribus, Civilisation, Voyage temporel, Survie, Construction, Été, Célébration, Récompenses, Roue de la chance, Pop, Epoch, Pop Epoch";
+        case 'de': return 'Simulation, Casual, Ären, Stämme, Zivilisation, Zeitreise, Survival, Aufbau, Sommer, Feier, Belohnungen, Glücksrad, Pop, Epoch, Pop Epoch';
+        case 'es': return 'Simulación, casual, eras, tribus, civilizaciones, viaje en el tiempo, supervivencia, construcción, verano, celebración, recompensas, ruleta de la suerte, Pop, Epoch, Pop Epoch';
+        case 'pt': return 'Simulação, Casual, Eras, Tribos, Civilização, Viagem no tempo, Sobrevivência, Construção, Meio de ano, Celebração, Recompensas, Roda da sorte, Pop, Época, Pop Época';
         default: return window.location.href || this.$route.path;
       }
     },
     description() {
       switch (this.currentLang) {
-        case 'en': return 'Join the celebration and claim exclusive emotes, avatar frames, and tons of in-game rewards!';
-        case 'fr': return "Rejoignez la célébration et obtenez des émoticônes exclusives, des cadres d'avatar et une multitude de récompenses en jeu !";
-        case 'de': return 'Nimm an der Feier teil und sichere dir exklusive Emojis, Avatarränder und jede Menge In-Game-Belohnungen!';
-        case 'es': return '¡Únete a la celebración y reclama sets de emojis y marcos de avatar exclusivos, además de un montón de recompensas dentro del juego!';
-        case 'pt': return "Participe da celebração e resgate emotes exclusivos, molduras de avatar e muitas recompensas no jogo!";
+        case 'en': return 'Join the summer celebration and claim exclusive emojis, avatar frames, and protagonist skins!';
+        case 'fr': return "Participez à la célébration estivale et récupérez des emojis, des cadres d'avatar et des skins de protagoniste exclusifs !";
+        case 'de': return 'Mach mit bei der Sommerfeier und sichere dir exklusive Emojis, Avatar-Rahmen und Protagonisten-Skins!';
+        case 'es': return '¡Únete a la celebración de verano y gana emojis, marcos de avatar y aspectos de protagonista exclusivos!';
+        case 'pt': return "Junte-se à celebração de meio do ano e ganhe emojis, molduras de avatar e skins de protagonista exclusivos!";
         default: return window.location.href || this.$route.path;
       }
     }
@@ -87,7 +87,7 @@ export default {
 
 body {
   touch-action: pan-x pan-y;
-  background: #e5dfca;
+  background: #2bb6dd;
 }
 @media screen and (max-width: 1889px) {
   body {
