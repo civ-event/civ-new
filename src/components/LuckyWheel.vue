@@ -13,7 +13,7 @@
 <!--          <div class="arrow"></div>-->
         </div>
       </div>
-      <div class="wife"></div>
+<!--      <div class="wife"></div>-->
       <div class="record-btn">
         <div @click="$store.dispatch('openLotteryTicketRecords');">{{ language.module2TicketRecord }}</div>
         <div @click="$store.dispatch('openLotteryRewardRecords');" class="rewards-record">{{ language.module2LotteryRewardsRecord }}</div>
@@ -254,19 +254,18 @@ export default {
   position: relative;
   .container {
     position: relative;
-    width: 5.76rem;
-    height: 6.03rem;
+    width: 7.5rem;
+    height: 7.29rem;
     background: url("~@/assets/wap/common/3/pp-bg.png") no-repeat;
     background-size: cover;
     margin-top: 0.4rem;
-    margin-left: 1.7rem;
     z-index: 1;
     .awards {
       width: 4.65rem;
       height: 4.65rem;
       position: absolute;
-      top: 8%;
-      left: 9.5%;
+      top: 0.75rem;
+      left: 2.2rem;
       background: url("~@/assets/wap/common/3/pp2.png") no-repeat;
       background-size: cover;
       //animation: picShine 0.8s infinite;
@@ -275,13 +274,13 @@ export default {
     .center{
       .go-btn{
         position: absolute;
-        top: 50%;
-        left: 50%;
+        top: 3rem;
+        left: 4.53rem;
         transform: translate(-50%, -50%);
         z-index: 9;
         display: block;
-        width: 5.76rem;
-        height: 6.03rem;
+        width: 1.37rem;
+        height: 1.56rem;
         background: url("~@/assets/wap/common/3/roll_circle.png");
         background-size: cover;
       }
@@ -309,10 +308,10 @@ export default {
   }
   .record-btn {
     width: 5.1rem;
-    margin-top: 0.7rem;
+    //margin-top: 0.7rem;
     margin-left: 2.35rem;
-    font-size: 0.1752rem;
-    color: #dc9416;
+    font-size: 0.19rem;
+    color: #7a4820;
     text-decoration: underline;
     font-weight: 500;
     display: flex;
@@ -326,35 +325,37 @@ export default {
   }
   .btns {
     display: flex;
-    margin-top: 0.4rem;
+    //margin-top: 0.1rem;
     justify-content: center;
     .btn-1 {
       z-index: 1;
       cursor: pointer;
       margin: 0.2rem;
-      width: 2.16rem;
-      height: 0.75rem;
+      width: 2.56rem;
+      padding-left: 0.25rem;
+      height: 1.18rem;
       background: url("~@/assets/wap/common/3/btn.png") no-repeat right;
       background-size: 100% 100%;
       font-size: 0.28rem;
       font-weight: bold;
       color: #fff9d8;
-      text-shadow: #884a1d 0.02rem 0 0.02rem,#884a1d -0.02rem 0 0.02rem,#884a1d 0 -0.02rem 0.02rem,#884a1d 0 0.02rem 0.02rem;
-      line-height: 0.75rem;
+      text-shadow: #c93d2b 0.02rem 0 0.02rem,#c93d2b -0.02rem 0 0.02rem,#c93d2b 0 -0.02rem 0.02rem,#c93d2b 0 0.02rem 0.02rem;
+      line-height: 1.25rem;
     }
     .btn-2 {
       z-index: 1;
       cursor: pointer;
       margin: 0.2rem;
-      width: 2.16rem;
-      height: 0.75rem;
+      width: 2.56rem;
+      padding-right: 0.25rem;
+      height: 1.18rem;
       background: url("~@/assets/wap/common/3/btn1.png") no-repeat right;
       background-size: 100% 100%;
       font-size: 0.28rem;
       font-weight: bold;
       color: #ffecd8;
-      text-shadow: #884a1d 0.02rem 0 0.02rem,#884a1d -0.02rem 0 0.02rem,#884a1d 0 -0.02rem 0.02rem,#884a1d 0 0.02rem 0.02rem;
-      line-height: 0.75rem;
+      text-shadow: #086d7d 0.02rem 0 0.02rem,#086d7d -0.02rem 0 0.02rem,#086d7d 0 -0.02rem 0.02rem,#086d7d 0 0.02rem 0.02rem;
+      line-height: 1.25rem;
     }
   }
 }
