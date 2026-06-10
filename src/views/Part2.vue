@@ -639,16 +639,16 @@ export default {
       cursor: pointer;
     }
     .gift1-opened {
-      filter: grayscale(50%);
+      //filter: grayscale(50%);
       cursor: default;
-      //background: url("~@/assets/wap/common/2/gift1-open.png") no-repeat center;
-      //background-size: 100% 100%;
+      background: url("~@/assets/wap/common/2/gift1-open.png") no-repeat center;
+      background-size: 100% 100%;
     }
     .gift2-opened {
-      filter: grayscale(50%);
+      //filter: grayscale(50%);
       cursor: default;
-      //background: url("~@/assets/wap/common/2/gift2-open.png") no-repeat center;
-      //background-size: 100% 100%;
+      background: url("~@/assets/wap/common/2/gift2-open.png") no-repeat center;
+      background-size: 100% 100%;
     }
     .popup1{
       font-size: 13.77rem;

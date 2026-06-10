@@ -62,15 +62,18 @@
         class="recharge-rewards"
         v-if="$store.state.showRechargeRewardDialog"
       >
-        <div
-          class="reward-img"
-          v-for="(item, index) in rechargeRewardImg($store.state.rechargeReward)"
-          :key="index + 'dialog-recharge-rewards'"
-          :style="{
+        <div class="reward-item">
+          <div
+            class="reward-img"
+            v-for="(item, index) in rechargeRewardImg($store.state.rechargeReward)"
+            :key="index + 'dialog-recharge-rewards'"
+            :style="{
                 backgroundImage:
                   'url(' + item + ')',
               }"
-        ></div>
+          ></div>
+          <div class="reward-text">{{ rechargeRewardText }}</div>
+        </div>
       </div>
       <div
         class="lottery-rewards"
@@ -173,6 +176,11 @@ export default {
     accumulatedRewardText() {
       const day = this.$store.state.accumulatedReward;
       const text = this.language[`module1SumGift${day}_1`];
+      return this.getNumText(text);
+    },
+    rechargeRewardText() {
+      const level = this.$store.state.rechargeReward;
+      const text = this.language[`rechargeEventRewardText${level}`];
       return this.getNumText(text);
     },
   },
@@ -321,6 +329,7 @@ export default {
             background-position: 100% 100%;
           }
           .reward-text{
+            font-weight: bold;
             color: #875b3d;
             text-align: center;
             font-size: 0.16rem;
@@ -351,6 +360,7 @@ export default {
             background-position: 100% 100%;
           }
           .reward-text{
+            font-weight: bold;
             color: #875b3d;
             text-align: center;
             font-size: 0.16rem;
@@ -367,12 +377,25 @@ export default {
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          width: 0.6rem;
-          height: 0.6rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .recharge-cumulative-lottery-rewards {
@@ -417,6 +440,7 @@ export default {
             background-position: 100% 100%;
           }
           .reward-text{
+            font-weight: bold;
             color: #875b3d;
             text-align: center;
             font-size: 0.16rem;
@@ -630,12 +654,25 @@ export default {
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          width: 0.8rem;
-          height: 0.8rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .accumulated-rewards {
@@ -648,12 +685,25 @@ export default {
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          width: 0.6rem;
-          height: 0.6rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .recharge-rewards {
@@ -666,12 +716,25 @@ export default {
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          width: 0.6rem;
-          height: 0.6rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .recharge-cumulative-lottery-rewards {
@@ -702,13 +765,25 @@ export default {
         justify-content: center;
         align-items: center;
         margin: 0 auto;
-        .reward-img {
-          margin: 0 0.04rem;
-          width: 0.65rem;
-          height: 0.65rem;
-          background-repeat: no-repeat;
-          background-size: cover;
-          background-position: 100% 100%;
+        .reward-item{
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          .reward-img {
+            width: 0.8rem;
+            height: 0.8rem;
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: 100% 100%;
+          }
+          .reward-text{
+            font-weight: bold;
+            color: #875b3d;
+            text-align: center;
+            font-size: 0.16rem;
+          }
         }
       }
       .recharge-lottery-rewards{
