@@ -266,7 +266,7 @@ export default {
       background-size: 100% 100%;
       margin: 0.24rem 0 0 0.2rem;
       float: left;
-      font-size: 0.2rem;
+      font-size: 0.18rem;
       line-height: 0.55rem;
       color: #b07a28;
       font-weight: bold;

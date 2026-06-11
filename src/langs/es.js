@@ -185,7 +185,7 @@ const languages = {
   rechargeEventRewardText1999:"Cofre de emojis x1",
   rechargeEventRewardText2999:"Marco de avatar x1",
   rechargeEventRewardText4999:"Arcilla fina x20",
-  rechargeEventRewardText9999:"Cofre de aspecto de protagonista x1",
+  rechargeEventRewardText9999:"Cofre de Selección de Aspecto x1",
 
 
   //甜蜜馈赠语言包

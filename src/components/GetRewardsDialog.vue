@@ -844,6 +844,9 @@ export default {
         font-size: 0.22rem;
         margin-top: 0.1rem;
         width: 4.5rem;
+        a{
+          color: #ffffff;
+        }
         a:hover{
           color: #ffffff;
         }

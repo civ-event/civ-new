@@ -421,9 +421,9 @@ export default {
   }
   .gifts {
     position: relative;
-    height: 1.5rem;
+    height: 1.6rem;
     width: 7.2rem;
-    margin: 0.15rem auto 0 auto;
+    margin: 0.05rem auto 0 auto;
     font-size: 0.15rem;
     font-weight: bold;
     color: #ffffe4;
@@ -447,10 +447,11 @@ export default {
 
     .wap-recharge-reward-text{
       color: #b3862d;
-      font-size: 0.09rem;
+      font-size: 0.1rem;
       width: 95%;
-      height: 0.26rem;
+      height: 0.35rem;
       line-height: 0.12rem;
+      letter-spacing: -0.01rem;
       margin: 0.81rem auto 0 auto;
       display: flex;
       flex-direction: row;
@@ -469,7 +470,7 @@ export default {
       left: 1.3rem;
       .gift499-1 {
         width: 0.86rem;
-        height: 1.23rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift499-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -480,7 +481,7 @@ export default {
       left: 2.27rem;
       .gift999-1 {
         width: 0.86rem;
-        height: 1.23rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -491,7 +492,7 @@ export default {
       left: 3.23rem;
       .gift1999-1 {
         width: 0.86rem;
-        height: 1.23rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift1999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -502,7 +503,7 @@ export default {
       left: 4.19rem;
       .gift2999-1 {
         width: 0.86rem;
-        height: 1.23rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift2999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -513,7 +514,7 @@ export default {
       left: 5.11rem;
       .gift4999-1 {
         width: 0.86rem;
-        height: 1.23rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift4999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
@@ -524,7 +525,7 @@ export default {
       left: 6rem;
       .gift9999-1 {
         width: 0.86rem;
-        height: 1.23rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift9999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);

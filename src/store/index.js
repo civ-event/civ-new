@@ -1040,7 +1040,10 @@ export default new Vuex.Store({
         commit("CHANGE_SWEET_POINTS", 0);
         commit("CHANGE_IS_RECEIVED_499REWARD", false);
         commit("CHANGE_IS_RECEIVED_999REWARD", false);
-        commit("CHANGE_IS_RECEIVED_1499REWARD", false);
+        commit("CHANGE_IS_RECEIVED_1999REWARD", false);
+        commit("CHANGE_IS_RECEIVED_2999REWARD", false);
+        commit("CHANGE_IS_RECEIVED_4999REWARD", false);
+        commit("CHANGE_IS_RECEIVED_9999REWARD", false);
         commit("CHANGE_IS_RECEIVED_CUMULATIVE_10REWARD", false);
         commit("CHANGE_IS_RECEIVED_CUMULATIVE_15REWARD", false);
         commit("CHANGE_IS_RECEIVED_CUMULATIVE_20REWARD", false);

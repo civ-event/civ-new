@@ -185,7 +185,7 @@ const languages = {
   rechargeEventRewardText1999:"Emoji Chest x1",
   rechargeEventRewardText2999:"Avatar Frame x1",
   rechargeEventRewardText4999:"Fine Clay x20",
-  rechargeEventRewardText9999:"Protagonist Skin Chest x1",
+  rechargeEventRewardText9999:"Skin Choice Chest*1",
 
 
   //甜蜜馈赠语言包
