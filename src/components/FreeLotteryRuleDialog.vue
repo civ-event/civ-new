@@ -13,11 +13,11 @@
             <div class="rule-title">
               {{ language.module2WheelEventDurationTitle }}
             </div>
-            <div class="rule-duration">
+            <div class="rule-duration-col">
               <div class="defalut-text">{{ language.module2WheelEventDuration1 }}</div>
               <div class="highlight-text">{{ module2ActivityTime }}</div>
             </div>
-            <div class="rule-duration">
+            <div class="rule-duration-col">
               <div class="defalut-text">{{ language.module2WheelEventDuration3 }}</div>
               <div class="highlight-text">{{ couponValidityTime }}</div>
             </div>
@@ -47,7 +47,7 @@
               {{ language.module2ProbabilityTitle }}
             </div>
             <div
-              class="rule-introduction"
+              class="rule-introduction-probabilities"
               v-for="(item, index) in language.module2Probability"
               :key="index + 'wheelProbability'"
             >
@@ -177,6 +177,16 @@ export default {
           height: 0.3rem;
           line-height: 0.39rem;
         }
+        .rule-duration-col {
+          margin-top: 0.1rem;
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          justify-content: center;
+          align-items: center;
+          height: 0.6rem;
+          line-height: 0.39rem;
+        }
         .rule-condition {
           display: flex;
           flex-direction: row;
@@ -192,6 +202,14 @@ export default {
           flex-wrap: nowrap;
           margin: 0 0.1rem;
 
+        }
+        .rule-introduction-probabilities {
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          margin-left: 0.2rem;
+          width: 100%;
+          text-align: left;
         }
         .defalut-text {
           font-size: 0.21rem;

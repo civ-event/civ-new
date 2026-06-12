@@ -65,6 +65,7 @@ export default {
     margin: 0 auto;
   }
   .tit-bg{
+    margin-top: 0.8rem;
     position: relative;
     padding-top: 0.9rem;
     width: 7.5rem;
@@ -94,7 +95,7 @@ export default {
     .gradient-text {
       text-transform: uppercase;
       /* 1. 设置渐变背景 */
-      background: linear-gradient(180deg, #644625, #955c1e);
+      background: linear-gradient(180deg, #fedd8c, #fff2b5, #fad57d);
       /* 2. 裁剪背景到文字区域 */
       -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
       background-clip: text;
@@ -102,14 +103,11 @@ export default {
       color: transparent;
       /* 或使用 -webkit-text-fill-color: transparent; */
       font-weight: bold;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       /* 确保元素为块级或内联块级 */
       display: inline-block;
       /* 4. 使用filter添加阴影 */
-      //filter: drop-shadow(2px 2px 2px #ffffff)
-      //drop-shadow(-2px -2px 2px #ffffff)
-      //drop-shadow(2px -2px 2px #ffffff)
-      //drop-shadow(-2px 2px 2px #ffffff);
+      filter: drop-shadow(3px 4px 1px #572504) drop-shadow(-1px -1px 1px #572504) drop-shadow(1px -1px 1px #572504) drop-shadow(-1px 1px 1px #572504);;
     }
     .gradient-text-es {
       font-size: 0.58rem!important;
@@ -126,7 +124,7 @@ export default {
   }
   .tit-time{
     margin-top: 0.3rem;
-    font-size: 0.18rem;
+    font-size: 0.19rem;
     color: #7c5511;
   }
   .tit-info {
@@ -141,18 +139,18 @@ export default {
     }
   }
   .wheel-rule-btn {
-    width: 6.8rem;
-    height: 0.78rem;
-    background: url("~@/assets/wap/common/2/rule-bg.png") no-repeat right;
+    width: 6.88rem;
+    height: 0.9rem;
+    background: url("~@/assets/wap/common/recharge/rule-bg.png") no-repeat right;
     background-size: 100% 100%;
     text-transform: uppercase;
     color: #ffffff;
     font-size: 0.3rem;
     font-weight: bold;
-    text-shadow: #9a6837 0.02rem 0 0.02rem, #9a6837 -0.02rem 0 0.02rem, #9a6837 0 -0.02rem 0.02rem, #9a6837 0 0.02rem 0.02rem;
+    text-shadow: #00675e 0.02rem 0 0.02rem, #00675e -0.02rem 0 0.02rem, #00675e 0 -0.02rem 0.02rem, #00675e 0 0.02rem 0.02rem;
     text-align: center;
-    line-height: 0.78rem;
-    margin: 0.6rem auto 0.6rem auto;
+    line-height: 0.85rem;
+    margin: 0.1rem auto 0.6rem auto;
   }
 }
 </style>

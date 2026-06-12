@@ -31,7 +31,7 @@ export default {
   bottom: 0;
   //background: #000000;
   width: 100%;
-  height: 305px;
+  height: 205px;
   display: flex;
   color: #efcfad;
   font-size: 0.1676rem;

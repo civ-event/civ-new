@@ -2,7 +2,8 @@
   <div class="page1">
     <!-- 右侧链接按钮（固定在 Part1 区域内） -->
     <a href="#recharge" class="link-right">
-      <img :src="floatLinkImage" alt="" />
+      <div class="link-right-anim"></div>
+      <div class="link-right-img" :style="{ backgroundImage: `url(${floatLinkImage})` }"></div>
     </a>
     <div class="part1-cont">
       <img
@@ -22,13 +23,13 @@
             alt=""
         /></a>
       </div>
-<!--     <div class="scroll">-->
-<!--       <img-->
-<!--         :src="require('@/assets/wap/common/1/scroll.png')"-->
-<!--         alt=""-->
-<!--       />-->
+     <div class="scroll">
+       <img
+         :src="scrollImage"
+         alt=""
+       />
 <!--       <span>{{ language.scrollDown }}</span>-->
-<!--     </div>-->
+     </div>
 
       <div class="share-box">
         <img
@@ -87,9 +88,17 @@ export default {
     floatLinkImage() {
       const imageLang = this.$store.state.lang;
       try {
-        return require(`@/assets/wap/${imageLang}/1/scroll2topup.png`);
+        return require(`@/assets/wap/${imageLang}/1/scroll2topup-text.png`);
       } catch (e) {
-        return require('@/assets/wap/en/1/scroll2topup.png');
+        return require('@/assets/wap/en/1/scroll2topup-text.png');
+      }
+    },
+    scrollImage() {
+      const imageLang = this.$store.state.lang;
+      try {
+        return require(`@/assets/wap/${imageLang}/1/scroll.png`);
+      } catch (e) {
+        return require('@/assets/wap/en/1/scroll.png');
       }
     },
     googleUrl() {
@@ -114,22 +123,52 @@ export default {
 };
 </script>
 <style scoped lang="scss">
+@keyframes link-right-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
 .page1 {
-  height: 9.3rem;
+  height: 11.3rem;
   width: 7.5rem;
   position: relative;
   .link-right {
     position: absolute;
+    width: 1.51rem;
+    height: 1.48rem;
     right: 0.1rem;
     top: 2rem;
     display: block;
     cursor: pointer;
-    z-index: 10;
-
-    img {
+    z-index: 3;
+    background: url("~@/assets/wap/common/1/scroll2topup.png") no-repeat center;
+    background-size: cover;
+    .link-right-anim {
+      position: absolute;
+      top: -0.02rem;
+      left: -0.01rem;
       display: block;
-      width: 1.02rem;
-      height: auto;
+      width: 1.51rem;
+      height: 1.48rem;
+      background: url("~@/assets/wap/common/1/scroll-hover.png") no-repeat center;
+      background-size: cover;
+      pointer-events: none;
+      animation: link-right-rotate 1s linear infinite;
+    }
+    .link-right-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: block;
+      width: 1.51rem;
+      height: 1.48rem;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+      background-position: center top;
+      pointer-events: none;
     }
   }
   .part1-cont {
@@ -146,9 +185,9 @@ export default {
     z-index: 2;
   }
   .tit {
-    height: 1.73rem;
+    height: 1.99rem;
     width: auto;
-    margin-top: 6rem;
+    margin-top: 7.4rem;
   }
   .link-btns {
     display: flex;
@@ -189,24 +228,25 @@ export default {
       transform: translateY(-0.2rem);
     }
   }
-  //.scroll {
-  //  // width: 0.75rem;
-  //  margin-top: 0.45rem;
-  //  display: flex;
-  //  flex-direction: column;
-  //  flex-wrap: nowrap;
-  //  justify-content: center;
-  //  align-items: center;
-  //  image{
-  //    height: 0.52rem;
-  //  }
-  //  span{
-  //    color: #ffe0a5;
-  //    font-weight: bold;
-  //    font-size: 0.24rem;
-  //    text-shadow: #633812 0.02rem 0 0.02rem, #633812 -0.02rem 0 0.02rem, #633812 0 -0.02rem 0.02rem, #633812 0 0.02rem 0.02rem;
-  //  }
-  //  animation: scrollAni 2.2s linear infinite;
-  //}
+  .scroll {
+    // width: 0.75rem;
+    margin-top: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    img{
+      height: 1.42rem;
+    }
+    span{
+      color: #ffe0a5;
+      font-weight: bold;
+      font-size: 0.24rem;
+      text-shadow: #633812 0.02rem 0 0.02rem, #633812 -0.02rem 0 0.02rem, #633812 0 -0.02rem 0.02rem, #633812 0 0.02rem 0.02rem;
+    }
+    animation: scrollAni 2.2s linear infinite;
+  }
 }
+
 </style>

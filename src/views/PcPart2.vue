@@ -23,6 +23,7 @@
       {{ language.module1ActivityTime}}{{module1ActivityTime}}
     </h6>
     <div class="pic" id="pic">
+      <div class="pic-border"></div>
       <image-carousel
         :images="carouselImages"
         :interval="5000"
@@ -31,9 +32,9 @@
     </div>
     <h6 class="record" @click="$store.dispatch('openSignRocord');">{{ language.module1Record }}</h6>
     <div class="reward-title">
-      <div class="reward-title-left"></div>
-      <div class="reward-title-bg">{{ language.module1RewardTitle}}</div>
-      <div class="reward-title-right"></div>
+<!--      <div class="reward-title-left"></div>-->
+      <div class="reward-title-bg"><span class="gradient-text">{{ language.module1RewardTitle}}</span></div>
+<!--      <div class="reward-title-right"></div>-->
     </div>
     <div class="daily-sign-in-box">
       <div class="daily-sign-in-area">
@@ -56,12 +57,13 @@
     </div>
     <div class="accumulated-reword-box">
       <div class="accumulated-reword-title">
-        <div class="accumulated-reword-title-left"></div>
+<!--        <div class="accumulated-reword-title-left"></div>-->
         <div class="accumulated-reword-title-bg">
-          <div class="accumulated-reword-title-text">{{ language.module1SumTitle }}</div>
-          <div class="accumulated-reword-title-count">{{ language.module1SumFirst }} <span style="text-decoration: underline">{{ $store.state.checkInTotal }}</span> {{ language.module1SumLast }}</div>
+<!--          <div class="accumulated-reword-title-text">{{ language.module1SumTitle }}</div>-->
+          <span class="gradient-text">{{ language.module1SumTitle }}</span>
+<!--          <div class="accumulated-reword-title-count">{{ language.module1SumFirst }} <span style="text-decoration: underline">{{ $store.state.checkInTotal }}</span> {{ language.module1SumLast }}</div>-->
         </div>
-        <div class="accumulated-reword-title-right"></div>
+<!--        <div class="accumulated-reword-title-right"></div>-->
       </div>
       <div class="gifts">
         <div
@@ -86,7 +88,7 @@
           <div class="popup-content">
             <div class="content-row">
               <div class="gift-img1"></div>
-              <div class="gift-text">{{ language.module1SumGift1_1 }}</div>
+              <div class="gift-text">{{ language.module1SumGift7_1 }}</div>
             </div>
           </div>
         </div>
@@ -94,7 +96,7 @@
           <div class="popup-content">
             <div class="content-row">
               <div class="gift-img1"></div>
-              <div class="gift-text">{{ language.module1SumGift2_1 }}</div>
+              <div class="gift-text">{{ language.module1SumGift10_1 }}</div>
             </div>
           </div>
         </div>
@@ -115,7 +117,7 @@
       </div>
     </div>
     <div class="rule-box">
-      <div class="rule-title"> {{ language.module1SigninRule }}</div>
+      <div class="rule-box-title"> {{ language.module1SigninRule }}</div>
       <div class="rule-line"/>
       <div class="content">
         <div class="rule-title">
@@ -301,21 +303,26 @@ export default {
   }
 }
 .page2 {
-  margin-top: 120px;
+  margin-top: 100px;
   display: flex;
   flex-direction: column;
   justify-items: center;
   justify-content: center;
   flex-wrap: nowrap;
-  align-items: stretch;
+  align-items: center;
   .tit-bg{
     display: flex;
-    width: 100%;
-    height: 100px;
+    //width: 100%;
+    //height: 100px;
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
     flex-direction: row;
+    width: 871px;
+    height: 167px;
+    padding-left: 50px;
+    background: url("~@/assets/pc/common/2/tit-bg.png") no-repeat center;
+    background-size: 100% 100%;
     //.tit {
     //  width: 821px;
     //  height: 118px;
@@ -330,7 +337,7 @@ export default {
     .gradient-text {
       text-transform: uppercase;
       /* 1. 设置渐变背景 */
-      background: linear-gradient(180deg, #644625, #955c1e);
+      background: linear-gradient(180deg, #fedd8c, #fff2b5, #fad57d);
       /* 2. 裁剪背景到文字区域 */
       -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
       background-clip: text;
@@ -338,14 +345,14 @@ export default {
       color: transparent;
       /* 或使用 -webkit-text-fill-color: transparent; */
       font-weight: bold;
-      font-size: 101px;
+      font-size: 50px;
       /* 确保元素为块级或内联块级 */
       display: inline-block;
       /* 4. 使用filter添加阴影 */
-      // filter: drop-shadow(1px 1px 1px #ffffff)
-      // drop-shadow(-1px -1px 1px #ffffff)
-      // drop-shadow(1px -1px 1px #ffffff)
-      // drop-shadow(-1px 1px 1px #ffffff);
+       filter: drop-shadow(3px 3px 3px #572504)
+       drop-shadow(-1px -1px 1px #572504)
+       drop-shadow(1px -1px 1px #572504)
+       drop-shadow(-1px 1px 1px #572504);
     }
     .tit-right{
       //margin-left: 20px;
@@ -443,43 +450,55 @@ export default {
   }
 
   .tit-info {
+    margin-top: 5px;
     font-size: 24px;
-    height: 50px;
-    color: #8d5b31;
+    height: 35px;
+    color: #7c5511;
     font-weight: 500;
   }
 
   .pic {
-    margin-top: 20px;
+    //margin-top: 20px;
     margin-left: auto;
     margin-right: auto;
-    height: 484px;
-    width: 750px;
-    background: url("~@/assets/pc/common/2/pic-bg.png") no-repeat center;
-    background-size: 100% 100%;
-    padding-top: 12px;
+    height: 497px;
+    width: 881px;
+    //background: url("~@/assets/pc/common/2/pic-bg.png") no-repeat center;
+    //background-size: 100% 100%;
+    //padding-top: 12px;
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
     justify-content: flex-start;
     align-items: center;
+    position: relative;
+    .pic-border{
+      position: absolute;
+      height: 497px;
+      width: 881px;
+      background: url("~@/assets/pc/common/2/pic-bg.png") no-repeat center;
+      background-size: 100% 100%;
+      z-index: 2;
+    }
     .current-time{
-      margin-top: 15px;
+      position: absolute;
+      margin-top: 440px;
       font-size: 24px;
       color: #f6e9d3;
       font-weight: 500;
+      z-index: 2;
     }
   }
 
   .record {
     text-transform: uppercase;
     cursor: pointer;
-    margin-top: 30px;
-    color: #de5c47;
+    margin-top: 15px;
+    color: #ffffff;
     text-decoration: underline;
     text-align: left;
     font-size: 23px;
-    margin-left: 1130px;
+    margin-left: 530px;
     font-weight: 500;
     height: 30px;
   }
@@ -489,7 +508,7 @@ export default {
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    margin-top: 80px;
+    //margin-top: 80px;
     .reward-title-left {
       width: 55px;
       height: 81px;
@@ -498,17 +517,42 @@ export default {
       background-size: 100% 100%;
     }
     .reward-title-bg {
-      display: inline-block;
-      width: fit-content;
-      text-transform: uppercase;
-      font-size: 36px;
-      color: #a66948;
-      font-weight: 500;
-      height: 81px;
-      line-height: 73px;
-      background: url("~@/assets/pc/common/2/reward-title-bg.png")
-      repeat-x;
+      //display: inline-block;
+      //width: fit-content;
+      //text-transform: uppercase;
+      //font-size: 36px;
+      //color: #a66948;
+      //font-weight: 500;
+      //height: 81px;
+      //line-height: 73px;
+      //background: url("~@/assets/pc/common/2/reward-title-bg.png")
+      //repeat-x;
+      padding-left: 50px;
+      width: 871px;
+      height: 167px;
+      background: url("~@/assets/pc/common/2/reward-title-bg.png") no-repeat;
       background-size: 100% 100%;
+      .gradient-text {
+        text-transform: uppercase;
+        /* 1. 设置渐变背景 */
+        background: linear-gradient(180deg, #fedd8c, #fff2b5, #fad57d);
+        /* 2. 裁剪背景到文字区域 */
+        -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+        background-clip: text;
+        /* 3. 设置文字颜色透明 */
+        color: transparent;
+        /* 或使用 -webkit-text-fill-color: transparent; */
+        font-weight: bold;
+        font-size: 50px;
+        margin-top: 65px;
+        /* 确保元素为块级或内联块级 */
+        display: inline-block;
+        /* 4. 使用filter添加阴影 */
+        filter: drop-shadow(3px 3px 3px #572504)
+        drop-shadow(-1px -1px 1px #572504)
+        drop-shadow(1px -1px 1px #572504)
+        drop-shadow(-1px 1px 1px #572504);
+      }
     }
     .reward-title-right {
       width: 55px;
@@ -519,7 +563,7 @@ export default {
     }
   }
   .daily-sign-in-box {
-    margin: 40px auto 0 auto;
+    margin: 20px auto 0 auto;
     width: 1920px;
     height: 286px;
     //background: url("~@/assets/pc/common/2/sign-in-bg.png") no-repeat center;
@@ -607,7 +651,7 @@ export default {
     }
   }
   .accumulated-reword-box {
-    margin: 30px 0 100px 0;
+    margin: 30px 0 60px 0;
     color: #682f12;
   }
   .accumulated-reword-title {
@@ -631,15 +675,42 @@ export default {
       flex-wrap: nowrap;
       justify-content: flex-start;
       align-items: center;
-      width: fit-content;
+      //width: fit-content;
       text-transform: uppercase;
-      font-size: 28px;
-      color: #a66948;
-      font-weight: 500;
-      height: 104px;
-      line-height: 73px;
-      background: url("~@/assets/pc/common/2/accumulated-reword-title-bg.png")repeat-x;
+      //font-size: 28px;
+      //color: #a66948;
+      //font-weight: 500;
+      //height: 104px;
+      //line-height: 73px;
+      //background: url("~@/assets/pc/common/2/accumulated-reword-title-bg.png")repeat-x;
+      //background-size: 100% 100%;
+      margin-top: 30px;
+      padding-left: 50px;
+      width: 871px;
+      height: 167px;
+      background: url("~@/assets/pc/common/2/reward-title-bg.png") no-repeat;
       background-size: 100% 100%;
+      .gradient-text {
+        text-transform: uppercase;
+        /* 1. 设置渐变背景 */
+        background: linear-gradient(180deg, #fedd8c, #fff2b5, #fad57d);
+        /* 2. 裁剪背景到文字区域 */
+        -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+        background-clip: text;
+        /* 3. 设置文字颜色透明 */
+        color: transparent;
+        /* 或使用 -webkit-text-fill-color: transparent; */
+        font-weight: bold;
+        font-size: 50px;
+        margin-top: 65px;
+        /* 确保元素为块级或内联块级 */
+        display: inline-block;
+        /* 4. 使用filter添加阴影 */
+        filter: drop-shadow(3px 3px 3px #572504)
+        drop-shadow(-1px -1px 1px #572504)
+        drop-shadow(1px -1px 1px #572504)
+        drop-shadow(-1px 1px 1px #572504);
+      }
       .accumulated-reword-title-text{
         font-weight: bold;
         height: 50px;
@@ -691,16 +762,16 @@ export default {
       cursor: pointer;
     }
     .gift1-opened {
-      filter: grayscale(50%);
+      //filter: grayscale(50%);
       cursor: default;
-      //background: url("~@/assets/pc/common/2/gift1-open.png") no-repeat center;
-      //background-size: 100% 100%;
+      background: url("~@/assets/pc/common/2/gift1-open.png") no-repeat center;
+      background-size: 100% 100%;
     }
     .gift2-opened {
-      filter: grayscale(50%);
+      //filter: grayscale(50%);
       cursor: default;
-      //background: url("~@/assets/pc/common/2/gift2-open.png") no-repeat center;
-      //background-size: 100% 100%;
+      background: url("~@/assets/pc/common/2/gift2-open.png") no-repeat center;
+      background-size: 100% 100%;
     }
     .popup1{
       font-size: 14px;
@@ -859,8 +930,9 @@ export default {
       background-size: 100% 100%;
     }
     .point-text {
+      height: 35px;
       font-size: 28px;
-      color: #682f12;
+      color: #ffedc6;
       top: 45px;
       position: absolute;
       text-align: center;
@@ -895,12 +967,16 @@ export default {
 
   }
   .rule-box{
-    .rule-title {
+    height: 781px;
+    width: 1327px;
+    background-size: 100% 100%;
+    background: url("~@/assets/pc/common/2/rule-bg.png") no-repeat center;
+    .rule-box-title {
       text-transform: uppercase;
       font-size: 36px;
-      color: #a66948;
-      font-weight: 500;
-      margin: 10px auto 0 auto;
+      color: #7a4820;
+      font-weight: 800;
+      margin: 95px auto 0 auto;
     }
     .rule-line{
       margin: 0 auto;
@@ -918,6 +994,7 @@ export default {
       justify-content: center;
       font-weight: 500;
       .rule-title {
+        margin-top: 10px;
         background-color: #d19f70;
         //background: linear-gradient(to right, #e7a530, #eeb747);
         border-radius: 0.2rem;
@@ -928,7 +1005,6 @@ export default {
         align-items: center;
         height: 0.4rem;
         padding: 0 0.2rem;
-        margin-top: 0.3rem;
         margin-bottom: 0.1rem;
         //border: 3px solid #693927; /* 添加白色边框 */
       }
@@ -955,7 +1031,7 @@ export default {
         flex-direction: column;
         flex-wrap: nowrap;
         margin: 0 0.1rem;
-        width: 1250px;
+        width: 1160px;
       }
       .defalut-text {
         font-size: 0.22rem;
@@ -976,19 +1052,19 @@ export default {
     height: 0px;
   }
   .adapt2different-languages-en{
-    height: 180px;
+    height: 90px;
   }
   .adapt2different-languages-de{
-    height: 170px;
+    height: 90px;
   }
   .adapt2different-languages-fr{
-    height: 170px;
+    height: 90px;
   }
   .adapt2different-languages-pt{
-    height: 150px;
+    height: 90px;
   }
   .adapt2different-languages-es{
-    height: 170px;
+    height: 90px;
   }
 }
 </style>

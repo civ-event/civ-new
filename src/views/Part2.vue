@@ -15,6 +15,7 @@
       {{ language.module1ActivityTime}}{{module1ActivityTime}}
     </h6>
     <div class="pic" id="pic">
+      <div class="pic-border"></div>
       <image-carousel
         :images="carouselImages"
         :interval="5000"
@@ -23,9 +24,9 @@
     </div>
     <h6 class="record" @click="$store.dispatch('openSignRocord');">{{ language.module1Record }}</h6>
     <div class="reward-title">
-      <div class="reward-title-left"></div>
-      <div class="reward-title-bg">{{ language.module1RewardTitle}}</div>
-      <div class="reward-title-right"></div>
+<!--      <div class="reward-title-left"></div>-->
+      <div class="reward-title-bg"><span class="gradient-text">{{ language.module1RewardTitle}}</span></div>
+<!--      <div class="reward-title-right"></div>-->
     </div>
 <!--    <div class="reward-line"/>-->
     <div class="daily-sign-in-box">
@@ -49,13 +50,13 @@
     </div>
     <div class="accumulated-reword-box">
       <div class="accumulated-reword-title">
-        <div class="accumulated-reword-title-left"></div>
+<!--        <div class="accumulated-reword-title-left"></div>-->
         <div class="accumulated-reword-title-bg">
           <div class="accumulated-reword-title-text">{{ language.module1SumTitle }}</div>
-          <div class="accumulated-reword-title-count">{{ language.module1SumFirst }} <span style="text-decoration: underline">{{ $store.state.checkInTotal }}</span> {{ language.module1SumLast }}</div>
         </div>
-        <div class="accumulated-reword-title-right"></div>
+<!--        <div class="accumulated-reword-title-right"></div>-->
       </div>
+      <div class="accumulated-reword-title-count">{{ language.module1SumFirst }} <span style="text-decoration: underline">{{ $store.state.checkInTotal }}</span> {{ language.module1SumLast }}</div>
 <!--      <div class="accumulated-line"></div>-->
       <div class="gifts">
         <div
@@ -80,7 +81,7 @@
           <div class="popup-content">
             <div class="content-row">
               <div class="gift-img1"></div>
-              <div class="gift-text">{{ language.module1SumGift1_1 }}</div>
+              <div class="gift-text">{{ language.module1SumGift7_1 }}</div>
             </div>
           </div>
         </div>
@@ -88,7 +89,7 @@
           <div class="popup-content">
             <div class="content-row">
               <div class="gift-img1"></div>
-              <div class="gift-text">{{ language.module1SumGift2_1 }}</div>
+              <div class="gift-text">{{ language.module1SumGift10_1 }}</div>
             </div>
           </div>
         </div>
@@ -260,23 +261,25 @@ export default {
   }
 }
 .page2 {
-  margin-top: -0.5rem;
+  margin-top: 0.2rem;
   display: flex;
   flex-direction: column;
   justify-items: center;
   justify-content: center;
   flex-wrap: nowrap;
-  align-items: stretch;
+  align-items: center;
   .tit-bg{
     position: relative;
-    margin-top: 1.1rem;
-    width: 7.5rem;
-    height: 0.8rem;
+    margin-top: 1rem;
     display: flex;
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
     flex-direction: row;
+    width: 6.18rem;
+    height: 1.17rem;
+    background: url("~@/assets/wap/common/2/tit-bg.png") no-repeat center;
+    background-size: cover;
     .tit{
       width: 5.2rem;
       height: 0.75rem;
@@ -290,20 +293,24 @@ export default {
     }
     .gradient-text {
       text-transform: uppercase;
-    //  background: linear-gradient(180deg, #f1c0d2 0%, #ec2d6c 50%, #cc084f 100%);
-      background: linear-gradient(180deg, #644625, #955c1e);
-     -webkit-background-clip: text;
-     background-clip: text;
-    //  -webkit-text-fill-color: transparent;
-    //  -webkit-text-stroke: 0.02rem #ffffff;
-     color: transparent;
-     font-weight: bold;
-     font-size: 0.62rem;
-     height: 0.8rem;
-     display: block;
-     padding: 0 0.4rem;
-     line-height: 0.8rem;
-     //filter: drop-shadow(0.02rem 0.02rem 0.02rem #ffffff) drop-shadow(-0.02rem -0.02rem 0.02rem #ffffff) drop-shadow(0.02rem -0.02rem 0.02rem #ffffff) drop-shadow(-2px 2px 2px #ffffff);
+      background: linear-gradient(180deg, #fedd8c, #fff2b5, #fad57d);
+      /* 2. 裁剪背景到文字区域 */
+      -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+      background-clip: text;
+      /* 3. 设置文字颜色透明 */
+      color: transparent;
+      /* 或使用 -webkit-text-fill-color: transparent; */
+      font-weight: bold;
+      font-size: 0.32rem;
+      line-height: 1.4rem;
+      /* 确保元素为块级或内联块级 */
+      display: inline-block;
+      /* 4. 使用filter添加阴影 */
+      /* 4. 使用filter添加阴影 */
+      filter: drop-shadow(0.02rem 0.02rem 0.02rem #572504)
+      drop-shadow(-0.01rem -0.01rem 0.01rem #572504)
+      drop-shadow(0.01rem -0.01rem 0.01rem #572504)
+      drop-shadow(-0.01rem 0.01rem 0.01rem #572504);
     }
     
     .tit-right{
@@ -329,41 +336,53 @@ export default {
   .tit-info {
     margin-top: 0.1rem;
     font-size: 0.18rem;
-    color: #7c5511;
+    color: #ffffff;
     font-weight: 500;
     height: 0.25rem;
     // text-shadow: #fff9f0 0.02rem 0 0.02rem, #fff9f0 -0.02rem 0 0.02rem, #fff9f0 0 -0.02rem 0.02rem, #fff9f0 0 0.02rem 0.02rem;
   }
 
   .pic {
-    margin-top: 0.2rem;
+    //margin-top: 0.2rem;
     margin-left: auto;
     margin-right: auto;
-    height: 3.67rem;
-    width: 5.25rem;
-    background: url("~@/assets/wap/common/2/pic-bg.png") no-repeat center;
-    background-size: 100% 100%;
-    padding-top: 0.1rem;
+    height: 3.58rem;
+    width: 6.22rem;
+    //padding-right: 0.06rem;
+    //background: url("~@/assets/wap/common/2/pic-bg.png") no-repeat center;
+    //background-size: 100% 100%;
+    //padding-top: 0.1rem;
     display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
     justify-content: flex-start;
     align-items: center;
+    position: relative;
+    .pic-border{
+      position: absolute;
+      height: 3.58rem;
+      width: 6.22rem;
+      background: url("~@/assets/wap/common/2/pic-bg.png") no-repeat center;
+      background-size: 100% 100%;
+      z-index: 2;
+    }
     .current-time{
-      margin-top: 0.1rem;
+      position: absolute;
+      margin-top: 3.16rem;
       font-size: 0.18rem;
       color: #f6e9d3;
       font-weight: 500;
+      z-index: 2;
     }
   }
   .record {
     text-transform: uppercase;
-    color: #de5c47;
+    color: #ffffff;
     text-decoration: underline;
     text-align: right;
-    font-size: 0.175rem;
-    margin-right: 1.1rem;
-    margin-top: 0.25rem;
+    font-size: 0.17rem;
+    margin-left: 3rem;
+    margin-top: 0.2rem;
     font-weight: 500;
   }
   .reward-title {
@@ -372,7 +391,7 @@ export default {
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    margin-top: 0.25rem;
+    margin-top: 0.1rem;
     .reward-title-left {
       width: 0.47rem;
       height: 0.71rem;
@@ -381,17 +400,38 @@ export default {
       background-size: cover;
     }
     .reward-title-bg {
-      display: inline-block;
-      width: fit-content;
       text-transform: uppercase;
-      font-size: 0.27rem;
-      color: #a66948;
-      font-weight: 500;
-      height: 0.71rem;
-      line-height: 0.65rem;
-      background: url("~@/assets/wap/common/2/reward-title-bg.png")
-      repeat-x;
-      background-size: 100% 100%;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      flex-direction: row;
+      width: 6.18rem;
+      height: 1.17rem;
+      background: url("~@/assets/wap/common/2/tit-bg.png") no-repeat center;
+      background-size: cover;
+      .gradient-text {
+        margin-top: 0.2rem;
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #fedd8c, #fff2b5, #fad57d);
+        /* 2. 裁剪背景到文字区域 */
+        -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+        background-clip: text;
+        /* 3. 设置文字颜色透明 */
+        color: transparent;
+        /* 或使用 -webkit-text-fill-color: transparent; */
+        font-weight: bold;
+        font-size: 0.32rem;
+        line-height: 1.4rem;
+        /* 确保元素为块级或内联块级 */
+        display: inline-block;
+        /* 4. 使用filter添加阴影 */
+        /* 4. 使用filter添加阴影 */
+        filter: drop-shadow(0.02rem 0.02rem 0.02rem #572504)
+        drop-shadow(-0.01rem -0.01rem 0.01rem #572504)
+        drop-shadow(0.01rem -0.01rem 0.01rem #572504)
+        drop-shadow(-0.01rem 0.01rem 0.01rem #572504);
+      }
     }
     .reward-title-right {
       width: 0.47rem;
@@ -403,15 +443,15 @@ export default {
   }
 
   .daily-sign-in-box {
-    margin: 0.2rem auto 0 auto;
+    margin: 0rem auto 0 auto;
     width: 7.5rem;
     height: 3.9rem;
     //background: url("~@/assets/wap/common/2/sign-in-bg.png") no-repeat center;
     background-size: 100% 100%;
     overflow: hidden;
     .daily-sign-in-area{
-      margin: 0.1rem auto 0 auto;
-      width: 6.6rem;
+      margin: 0rem auto 0 auto;
+      width: 5.7rem;
       height: 3.6rem;
       display: flex;
       flex-direction: row;
@@ -420,7 +460,7 @@ export default {
       justify-content: space-between;
       align-items: center;
       .sign-in-bg{
-        margin: 0.1rem 0.1rem;
+        margin: 0.1rem 0rem;
         width: 1.09rem;
         height: 1.54rem;
         background-size: 100% 100%;
@@ -429,10 +469,10 @@ export default {
         position: relative;
         .sign-hover{
           position: absolute;
-          top: -0.03rem;
+          top: -0.05rem;
           left: -0.04rem;
-          width: 1.16rem;
-          height: 1.63rem;
+          width: 1.18rem;
+          height: 1.65rem;
           animation: signInHover 1.5s infinite;
           background: url("~@/assets/wap/common/2/sign-in-hover.png") no-repeat center;
           background-size: 100% 100%;
@@ -506,32 +546,55 @@ export default {
       background-size: cover;
     }
     .accumulated-reword-title-bg {
-      display: flex;
-      flex-direction: column;
-      flex-wrap: nowrap;
-      justify-content: flex-start;
-      align-items: center;
-      width: fit-content;
+      //display: flex;
+      //flex-direction: column;
+      //flex-wrap: nowrap;
+      //justify-content: flex-start;
+      //align-items: center;
+      //width: fit-content;
+      //text-transform: uppercase;
+      //color: #a66948;
+      //font-weight: 500;
+      //height: 0.82rem;
+      //line-height: 0.6rem;
+      //background: url("~@/assets/wap/common/2/accumulated-reword-title-bg.png")repeat-x;
+      //background-size: 100% 100%;
       text-transform: uppercase;
-      color: #a66948;
-      font-weight: 500;
-      height: 0.82rem;
-      line-height: 0.6rem;
-      background: url("~@/assets/wap/common/2/accumulated-reword-title-bg.png")repeat-x;
-      background-size: 100% 100%;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      flex-direction: row;
+      width: 6.18rem;
+      height: 1.17rem;
+      background: url("~@/assets/wap/common/2/tit-bg.png") no-repeat center;
+      background-size: cover;
       .accumulated-reword-title-text{
+        margin-top: 0.2rem;
+        text-transform: uppercase;
+        background: linear-gradient(180deg, #fedd8c, #fff2b5, #fad57d);
+        /* 2. 裁剪背景到文字区域 */
+        -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+        background-clip: text;
+        /* 3. 设置文字颜色透明 */
+        color: transparent;
+        /* 或使用 -webkit-text-fill-color: transparent; */
         font-weight: bold;
-        height: 0.35rem;
-        line-height: 0.5rem;
-        font-size: 0.28rem;
-        color: #a66948;
-      }
-      .accumulated-reword-title-count{
-        font-weight: bold;
-        font-size: 0.21rem;
-        height: 0.4rem;
-        line-height: 0.4rem;
-        color: #a66948;
+        font-size: 0.32rem;
+        line-height: 1.4rem;
+        /* 确保元素为块级或内联块级 */
+        display: inline-block;
+        /* 4. 使用filter添加阴影 */
+        /* 4. 使用filter添加阴影 */
+        filter: drop-shadow(0.02rem 0.02rem 0.02rem #572504)
+        drop-shadow(-0.01rem -0.01rem 0.01rem #572504)
+        drop-shadow(0.01rem -0.01rem 0.01rem #572504)
+        drop-shadow(-0.01rem 0.01rem 0.01rem #572504);
+        //font-weight: bold;
+        //height: 0.35rem;
+        //line-height: 0.5rem;
+        //font-size: 0.28rem;
+        //color: #a66948;
       }
     }
     .accumulated-reword-title-right {
@@ -542,8 +605,15 @@ export default {
       background-size: cover;
     }
   }
+  .accumulated-reword-title-count{
+    font-weight: bold;
+    font-size: 0.21rem;
+    height: 0.4rem;
+    line-height: 0.4rem;
+    color: #ffffff;
+  }
   .gifts {
-    margin-top: 1.05rem;
+    margin-top: 0.1rem;
     position: relative;
     height: 0.85rem;
     width: 7.5rem;
@@ -569,16 +639,16 @@ export default {
       cursor: pointer;
     }
     .gift1-opened {
-      filter: grayscale(50%);
+      //filter: grayscale(50%);
       cursor: default;
-      //background: url("~@/assets/wap/common/2/gift1-open.png") no-repeat center;
-      //background-size: 100% 100%;
+      background: url("~@/assets/wap/common/2/gift1-open.png") no-repeat center;
+      background-size: 100% 100%;
     }
     .gift2-opened {
-      filter: grayscale(50%);
+      //filter: grayscale(50%);
       cursor: default;
-      //background: url("~@/assets/wap/common/2/gift2-open.png") no-repeat center;
-      //background-size: 100% 100%;
+      background: url("~@/assets/wap/common/2/gift2-open.png") no-repeat center;
+      background-size: 100% 100%;
     }
     .popup1{
       font-size: 13.77rem;
@@ -702,7 +772,7 @@ export default {
     }
     .point-text {
       font-size: 0.2rem;
-      color: #682f12;
+      color: #ffffff;
       top: 0.35rem;
       position: absolute;
       text-align: center;
@@ -726,7 +796,7 @@ export default {
       .pro-red {
         position: absolute;
         top: 0.07rem;
-        left: 0.16rem;
+        left: 0.17rem;
         height: 0.1rem;
         width: 6.33rem;
         background: url("~@/assets/wap/common/2/achieved.png");
@@ -737,18 +807,18 @@ export default {
 
   }
   .sign-rule-btn {
-    width: 6.8rem;
-    height: 0.78rem;
+    width: 6.88rem;
+    height: 0.9rem;
     background: url("~@/assets/wap/common/2/rule-bg.png") no-repeat right;
     background-size: 100% 100%;
     text-transform: uppercase;
     color: #ffffff;
     font-size: 0.3rem;
     font-weight: bold;
-    text-shadow: #9a6837 0.02rem 0 0.02rem, #9a6837 -0.02rem 0 0.02rem, #9a6837 0 -0.02rem 0.02rem, #9a6837 0 0.02rem 0.02rem;
+    text-shadow: #ad0900 0.02rem 0 0.02rem, #ad0900 -0.02rem 0 0.02rem, #ad0900 0 -0.02rem 0.02rem, #ad0900 0 0.02rem 0.02rem;
     text-align: center;
-    line-height: 0.78rem;
-    margin: 0.85rem auto 0.6rem auto;
+    line-height: 0.85rem;
+    margin: 0.75rem auto 0.6rem auto;
   }
 }
 </style>

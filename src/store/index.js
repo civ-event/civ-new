@@ -81,8 +81,8 @@ export default new Vuex.Store({
     showAccumulatedLotteryRewardDialog: false, //累计充值抽奖奖励提示
     showRechargeRewardDialog: false, //充值奖励提示
     showLotteryRewardDialog: false, //大转盘中奖提示
-    showLotteryRecordDialog: false, //大转盘抽奖券记录弹窗
-    showTicketsRecordDialog: false, //大转盘抽奖结果弹窗
+    showLotteryRecordDialog: false, //大转盘抽奖结果记录弹窗
+    showTicketsRecordDialog: false, //大转盘抽奖券获得记录弹窗
     showLotteryRuleDialog: false, //抽奖规则弹窗
     showRechargeRuleDialog: false, //抽奖规则弹窗
     showRechargeLotteryRecordDialog: false, //累充抽奖券记录弹窗
@@ -1040,7 +1040,10 @@ export default new Vuex.Store({
         commit("CHANGE_SWEET_POINTS", 0);
         commit("CHANGE_IS_RECEIVED_499REWARD", false);
         commit("CHANGE_IS_RECEIVED_999REWARD", false);
-        commit("CHANGE_IS_RECEIVED_1499REWARD", false);
+        commit("CHANGE_IS_RECEIVED_1999REWARD", false);
+        commit("CHANGE_IS_RECEIVED_2999REWARD", false);
+        commit("CHANGE_IS_RECEIVED_4999REWARD", false);
+        commit("CHANGE_IS_RECEIVED_9999REWARD", false);
         commit("CHANGE_IS_RECEIVED_CUMULATIVE_10REWARD", false);
         commit("CHANGE_IS_RECEIVED_CUMULATIVE_15REWARD", false);
         commit("CHANGE_IS_RECEIVED_CUMULATIVE_20REWARD", false);

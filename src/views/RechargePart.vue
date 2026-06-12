@@ -20,7 +20,7 @@
     <div class="recharge-reword-box">
       <div class="gifts">
         <div v-for="item in rechargeConfig" :key="'wap-recharge-reword' + item.price"
-             :class="`recharge-reword${item.price}`" @click="getAccumRechargeGift(item.price)">
+             :class="`recharge-reword recharge-reword${item.price}`" @click="getAccumRechargeGift(item.price)">
           <div
             :class="[`gift${item.price}-1`,
             {
@@ -30,7 +30,7 @@
           >
             <div class="wap-recharge-reward-text" :style="$store.state['isReceived' + item.price + 'Reward'] ? 'filter: grayscale(50%)' : ''">{{ language["rechargeEventRewardText" + item.price]}}</div>
           </div>
-          <span :class="`gift${item.price}-cup-text`"><i></i>{{item.price}}</span>
+          <span :class="`gift-cup-text`"><i class="gitf-vouchers"></i>{{item.price}}</span>
         </div>
       </div>
       <div class="progress">
@@ -290,9 +290,9 @@ export default {
   justify-items: center;
   justify-content: center;
   flex-wrap: nowrap;
-  align-items: stretch;
+  align-items: center;
   scroll-margin-top: 1.5rem;
-  margin-top: 2rem;
+  //margin-top: 1rem;
   .underline{
     width: 3rem;
     height: 0.05rem;
@@ -303,12 +303,12 @@ export default {
   .tit-bg{
     display: flex;
     width: 100%;
-    height: 1rem;
+    height: 0.9rem;
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
     flex-direction: row;
-    margin-top: -0.7rem;
+    margin-top: -0.4rem;
     .tit {
       width: 7.08rem;
       height: 0.73rem;
@@ -329,7 +329,7 @@ export default {
     .gradient-text {
       text-transform: uppercase;
       /* 1. 设置渐变背景 */
-      background: linear-gradient(180deg, #ffe393, #ece4cd);
+      background: linear-gradient(180deg, #642404, #642404);
       /* 2. 裁剪背景到文字区域 */
       -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
       background-clip: text;
@@ -337,7 +337,7 @@ export default {
       color: transparent;
       /* 或使用 -webkit-text-fill-color: transparent; */
       font-weight: bold;
-      font-size: 0.68rem;
+      font-size: 0.24rem;
       /* 确保元素为块级或内联块级 */
       display: inline-block;
       /* 4. 使用filter添加阴影 */
@@ -354,14 +354,14 @@ export default {
     //.gradient-text-de {
     //  font-size: 0.38rem;
     //}
-    .gradient-text-pt {
-      font-size: 0.5rem!important;
-      line-height: 0.5rem;
-    }
-    .gradient-text-es {
-      font-size: 0.5rem!important;
-      line-height: 0.5rem;
-    }
+    //.gradient-text-pt {
+    //  font-size: 0.5rem!important;
+    //  line-height: 0.5rem;
+    //}
+    //.gradient-text-es {
+    //  font-size: 0.5rem!important;
+    //  line-height: 0.5rem;
+    //}
     //.gradient-text-fr {
     //  font-size: 0.38rem;
     //  line-height: 0.7rem;
@@ -409,238 +409,127 @@ export default {
 
   }
   .tit-info {
-    font-size: 0.24rem;
-    height: 0.5rem;
-    color: #fadca7;
+    font-size: 0.16rem;
+    height: 0.3rem;
+    color: #642404;
     font-weight: 500;
   }
   .recharge-reword-box {
-    margin: 0 0 0.2rem 0;
+    margin: 0 0 0.1rem 0;
     color: #5a7431;
 
   }
   .gifts {
     position: relative;
-    height: 1.7rem;
+    height: 1.6rem;
     width: 7.2rem;
-    margin: 0.2rem auto 0 auto;
-    font-size: 0.19rem;
+    margin: 0.05rem auto 0 auto;
+    font-size: 0.15rem;
     font-weight: bold;
     color: #ffffe4;
+    .gift-cup-text{
+      height: 0.4rem;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      .gitf-vouchers {
+        width: 0.15rem;
+        height: 0.18rem;
+        background-image: url("~@/assets/wap/common/recharge/vouchers.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: inline-block;
+      }
+    }
+
     .wap-recharge-reward-text{
       color: #b3862d;
       font-size: 0.1rem;
       width: 95%;
-      height: 0.26rem;
-      line-height: 0.13rem;
-      margin: 0.84rem auto 0 auto;
+      height: 0.35rem;
+      line-height: 0.12rem;
+      letter-spacing: -0.01rem;
+      margin: 0.81rem auto 0 auto;
       display: flex;
       flex-direction: row;
       justify-content: center;
       align-items: center;
     }
-    .recharge-reword499{
+    .recharge-reword{
       display: flex;
       position: absolute;
-      left: 1.2rem;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
       flex-direction: column;
+    }
+    .recharge-reword499{
+      left: 1.3rem;
       .gift499-1 {
-        width: 0.89rem;
-        height: 1.26rem;
+        width: 0.86rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift499-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
         cursor: default;
       }
-      .gift499-cup-text{
-        height: 0.4rem;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        i{
-          width: 0.2rem;
-          height: 0.26rem;
-          background-image: url("~@/assets/wap/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
-      }
     }
     .recharge-reword999{
-      display: flex;
-      position: absolute;
-      left: 2.15rem;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
+      left: 2.27rem;
       .gift999-1 {
-        width: 0.89rem;
-        height: 1.26rem;
+        width: 0.86rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
         cursor: default;
       }
-      .gift999-cup-text{
-        height: 0.4rem;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        i{
-          width: 0.2rem;
-          height: 0.26rem;
-          background-image: url("~@/assets/wap/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
-      }
     }
     .recharge-reword1999{
-      display: flex;
-      position: absolute;
-      left: 3.1rem;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
+      left: 3.23rem;
       .gift1999-1 {
-        width: 0.89rem;
-        height: 1.26rem;
+        width: 0.86rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift1999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
         cursor: default;
       }
-      .gift1999-cup-text{
-        height: 0.4rem;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        i{
-          width: 0.2rem;
-          height: 0.26rem;
-          background-image: url("~@/assets/wap/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
-      }
     }
     .recharge-reword2999{
-      display: flex;
-      position: absolute;
-      left: 4.15rem;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
+      left: 4.19rem;
       .gift2999-1 {
-        width: 0.89rem;
-        height: 1.26rem;
+        width: 0.86rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift2999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
         cursor: default;
       }
-      .gift2999-cup-text{
-        height: 0.4rem;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        i{
-          width: 0.2rem;
-          height: 0.26rem;
-          background-image: url("~@/assets/wap/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
-      }
     }
     .recharge-reword4999{
-      display: flex;
-      position: absolute;
-      left: 5.15rem;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
+      left: 5.11rem;
       .gift4999-1 {
-        width: 0.89rem;
-        height: 1.26rem;
+        width: 0.86rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift4999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
         cursor: default;
       }
-      .gift4999-cup-text{
-        height: 0.4rem;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        i{
-          width: 0.2rem;
-          height: 0.26rem;
-          background-image: url("~@/assets/wap/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
-      }
     }
     .recharge-reword9999{
-      display: flex;
-      position: absolute;
-      left: 6.15rem;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
+      left: 6rem;
       .gift9999-1 {
-        width: 0.89rem;
-        height: 1.26rem;
+        width: 0.86rem;
+        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift9999-1.png") no-repeat center;
         background-size: 100% 100%;
         filter: grayscale(50%);
         cursor: default;
-      }
-      .gift9999-cup-text{
-        height: 0.4rem;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        i{
-          width: 0.2rem;
-          height: 0.26rem;
-          background-image: url("~@/assets/wap/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
       }
     }
     .gift-shake {
@@ -686,7 +575,7 @@ export default {
     }
   }
   .progress {
-    width: 5.84rem;
+    width: 5.61rem;
     margin: 0.15rem auto 0 auto;
     position: relative;
     .cup {
@@ -698,17 +587,17 @@ export default {
       background-size: 100% 100%;
     }
     .cup-0 {
-      left: -0.2rem;
+      left: -0.15rem;
       background: url("~@/assets/wap/common/recharge/cup0.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-499 {
-      left: 0.8rem;
+      left: 0.75rem;
       background: url("~@/assets/wap/common/recharge/cup499.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-999 {
-      left: 1.7rem;
+      left: 1.75rem;
       background: url("~@/assets/wap/common/recharge/cup999.png") no-repeat;
       background-size: 100% 100%;
     }
@@ -718,33 +607,32 @@ export default {
       background-size: 100% 100%;
     }
     .cup-2999 {
-      left: 3.7rem;
+      left: 3.65rem;
       background: url("~@/assets/wap/common/recharge/cup2999.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-4999 {
-      left: 4.7rem;
+      left: 4.55rem;
       background: url("~@/assets/wap/common/recharge/cup4999.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-9999 {
-      left: 5.7rem;
+      left: 5.45rem;
       background: url("~@/assets/wap/common/recharge/cup9999.png") no-repeat;
       background-size: 100% 100%;
     }
     .pro-gray {
-      width: 5.84rem;
-      height: 0.21rem;
+      width: 5.61rem;
+      height: 0.2rem;
       background: url("~@/assets/wap/common/recharge/pro.png") no-repeat center;
       background-size: 100% 100%;
       position: relative;
       .pro-red {
         position: absolute;
-        top: 0;
+        top: 0.02rem;
         left: 0;
-        height: 0.21rem;
-        width: 5.84rem;
-
+        height: 0.15rem;
+        width: 5.61rem;
         background: url("~@/assets/wap/common/recharge/achieved.png");
         background-size: 0% 100%;
         background-repeat: no-repeat; /* 不重复显示背景图像 */
@@ -804,13 +692,12 @@ export default {
     justify-content: center;
     align-items: center;
     font-weight: bold;
-    font-size: 0.18rem;
-    color: #feffbc;
-    margin-left: -4.5rem;
-    margin-top: 0.15rem;
+    font-size: 0.2rem;
+    color: #642404;
+    //margin-top: 0.15rem;
     text-transform: uppercase;
     .recharged-total{
-      height: 0.4rem;
+      height: 0.3rem;
       display: flex;
       flex-direction: row;
       flex-wrap: nowrap;
@@ -819,9 +706,9 @@ export default {
       color: #ffffe4;
       i{
         margin: 0 0.05rem;
-        width: 0.2rem;
-        height: 0.26rem;
-        background-image: url("~@/assets/wap/common/recharge/vouchers.png");
+        width: 0.19rem;
+        height: 0.23rem;
+        background-image: url("~@/assets/wap/common/recharge/total-vouchers.png");
         background-position: 50%;
         background-size: cover;
         background-repeat: no-repeat;
@@ -836,39 +723,39 @@ export default {
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    font-size: 0.16rem;
+    font-size: 0.14rem;
     font-weight: 500;
     text-transform: uppercase;
     white-space: pre-wrap;
-    margin-top: 0.2rem;
-    color: #feffbc;
+    //margin-top: 0.2rem;
+    color: #642404;
     a{
       text-decoration: underline;
-      color: #feffbc;
+      color: #642404;
     }
     a:hover{
-      color: #feffbc;
+      color: #642404;
     }
     a:visited{
-      color: #feffbc;
+      color: #642404;
     }
     a:link{
-      color: #feffbc;
+      color: #642404;
     }
   }
   .recharge-rule-btn {
-    width: 6.8rem;
-    height: 0.78rem;
+    width: 6.88rem;
+    height: 0.9rem;
     background: url("~@/assets/wap/common/recharge/rule-bg.png") no-repeat right;
     background-size: 100% 100%;
     text-transform: uppercase;
     font-size: 0.3rem;
-    color: #ad7f36;
+    color: #ffffff;
     text-align: center;
-    line-height: 0.78rem;
-    margin: 0.4rem auto 0.6rem auto;
+    line-height: 0.85rem;
+    margin: 0.9rem auto 0.6rem auto;
     font-weight: bold;
-    text-shadow: #ffecb5 0.02rem 0 0.02rem, #ffecb5 -0.02rem 0 0.02rem, #ffecb5 0 -0.02rem 0.02rem, #ffecb5 0 0.02rem 0.02rem;
+    text-shadow: #00675e 0.02rem 0 0.02rem, #00675e -0.02rem 0 0.02rem, #00675e 0 -0.02rem 0.02rem, #00675e 0 0.02rem 0.02rem;
   }
   .expression-tip-bg{
     width: 100%;
@@ -891,7 +778,7 @@ export default {
       flex-direction: column;
       align-items: center;
       .expression-img{
-        width: 5.18rem;
+        width: 5.14rem;
         height: auto;
       }
       .skin-img{
