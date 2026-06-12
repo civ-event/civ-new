@@ -469,10 +469,10 @@ export default {
         position: relative;
         .sign-hover{
           position: absolute;
-          top: -0.03rem;
+          top: -0.05rem;
           left: -0.04rem;
-          width: 1.16rem;
-          height: 1.63rem;
+          width: 1.18rem;
+          height: 1.65rem;
           animation: signInHover 1.5s infinite;
           background: url("~@/assets/wap/common/2/sign-in-hover.png") no-repeat center;
           background-size: 100% 100%;
@@ -796,7 +796,7 @@ export default {
       .pro-red {
         position: absolute;
         top: 0.07rem;
-        left: 0.16rem;
+        left: 0.17rem;
         height: 0.1rem;
         width: 6.33rem;
         background: url("~@/assets/wap/common/2/achieved.png");

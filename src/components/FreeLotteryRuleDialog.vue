@@ -47,7 +47,7 @@
               {{ language.module2ProbabilityTitle }}
             </div>
             <div
-              class="rule-introduction"
+              class="rule-introduction-probabilities"
               v-for="(item, index) in language.module2Probability"
               :key="index + 'wheelProbability'"
             >
@@ -202,6 +202,14 @@ export default {
           flex-wrap: nowrap;
           margin: 0 0.1rem;
 
+        }
+        .rule-introduction-probabilities {
+          display: flex;
+          flex-direction: column;
+          flex-wrap: nowrap;
+          margin-left: 0.2rem;
+          width: 100%;
+          text-align: left;
         }
         .defalut-text {
           font-size: 0.21rem;
