@@ -93,6 +93,7 @@ import PuzzleSuccessRewardDialog from "@/components/PuzzleSuccessRewardDialog.vu
 import PuzzleRuleDialog from "@/components/PuzzleRuleDialog.vue";
 import { reinitFacebookSDK } from "@/utils/facebook";
 import { BridgeMethod, callBridgeReady } from "@/utils/jsBridge";
+import { setCookie } from "@/utils/jsonp";
 export default {
   name: "Home",
   // metaInfo () {
@@ -345,6 +346,11 @@ export default {
   },
   mounted() {
     this.$store.dispatch("reportPageVisit");
+    // 页面加载完成后，判断 URL 是否带有 fbclid 参数，若有则设置 source=fb 的 cookie
+    const fbclid = new URLSearchParams(window.location.search).get("fbclid");
+    if (fbclid) {
+      setCookie("source", "fb");
+    }
     this.$store.dispatch("SAVE_URL_PARAMS");
     this.$store.dispatch("fetchTimeConfig");
     const vm = this;
