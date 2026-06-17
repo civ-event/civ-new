@@ -17,9 +17,10 @@ import {
   completeTask,
   placePiece,
   claimPuzzleMilestone as claimPuzzleMilestoneApi,
-  getTimeConfig
+  getTimeConfig,
+  reportInfo
 } from "@/api";
-import { reportMdata } from "@/utils/jsonp";
+import { reportMdata, getCookie } from "@/utils/jsonp";
 import { initFacebookSDK } from "@/utils/facebook";
 let curentLang = window.location.href.split("/").slice(-1)[0].substring(0, 2);
 const languages = ["en", "pt", "de", "fr", "es"];
@@ -592,6 +593,37 @@ export default new Vuex.Store({
     reportPageVisit() {
       reportMdata({event: "page_visit", activity_id: process.env.VUE_APP_SOURCE,}, null, null, true);
     },
+    // 上报用户 Facebook 信息（用于首次付费事件服务端上报）
+    reportInfoAction() {
+      try {
+        const fbp = getCookie("_fbp");
+        // 从已初始化的 Meta Pixel 动态读取 pixel_id，避免硬编码
+        let pixelId = "";
+        if (window.fbq && typeof window.fbq.getState === "function") {
+          const pixels = window.fbq.getState().pixels || [];
+          if (pixels.length > 0) {
+            pixelId = pixels[0].id;
+          }
+        }
+        // fbp 与 pixel_id 为必填，缺失则不上报
+        if (!fbp || !pixelId) return;
+        const params = {
+          fbp,
+          pixel_id: pixelId,
+          event_source_url: window.location.href,
+        };
+        const fbc = getCookie("_fbc");
+        if (fbc) {
+          params.fbc = fbc;
+        }
+        reportInfo(params).catch((error) => {
+          console.error("reportInfoAction error:", error);
+        });
+      } catch (e) {
+        // 上报逻辑出错不应影响主流程
+        console.error("reportInfoAction error:", e);
+      }
+    },
     reportEvent({ state }, eventName) {
       reportMdata(
         {
@@ -899,6 +931,25 @@ export default new Vuex.Store({
         commit("CHANGE_USER_NAME", res.data.user_info.username);
         commit("CHANGE_PLAYERID", res.data.user_info.player_id);
         commit("CHANGE_LOGIN_DIALOG", false);
+        // 重新初始化 Pixel，带上 external_id（明文即可，Pixel SDK 会自动 SHA256）
+        // 仅当用户来自 FB（cookie source=fb）时才执行 FB 相关上报
+        try {
+          if (getCookie("source") === "fb") {
+            if (window.fbq && typeof window.fbq.getState === "function") {
+              const pixels = window.fbq.getState().pixels || [];
+              if (pixels.length > 0 && pixels[0].id) {
+                window.fbq("init", pixels[0].id, {
+                  external_id: res.data.user_info.player_id,
+                });
+                window.fbq('trackCustom', 'Login');
+              }
+            }
+            dispatch("reportInfoAction");
+          }
+        } catch (e) {
+          // FB 信息上报相关逻辑出错不应影响登录流程
+          console.error("fb report info error:", e);
+        }
         if (res.data.roles.length > 0) {
           dispatch("updateRoleInfo", res.data.roles[0]);
           commit("CHANGE_BINDED_ROLES", res.data.roles);

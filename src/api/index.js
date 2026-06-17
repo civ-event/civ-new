@@ -66,3 +66,6 @@ export const claimPuzzleMilestone = (params) =>
 export const getTimeConfig = () =>
   get("/api/activities/time-config", { gamecode: process.env.VUE_APP_GAME, activity_id: process.env.VUE_APP_SOURCE });
 
+export const reportInfo = (params) =>
+  post("/api/user/fb/report-info", { ...params, source: process.env.VUE_APP_SOURCE });
+
