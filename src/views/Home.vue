@@ -415,7 +415,7 @@ export default {
 .mobile-home {
   width: 7.5rem;
   margin: 0 auto;
-  height: 53.19rem;
+  height: 48.53rem;
   background: url("~@/assets/wap/common/bg.png") no-repeat center;
   background-size: 100% 100%;
   //animation: wapBgShine 2.5s infinite;

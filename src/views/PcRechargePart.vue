@@ -472,23 +472,20 @@ export default {
       justify-content: center;
       align-items: center;
     }
-    .recharge-reword499{
+    [class*="recharge-reword"] {
       display: flex;
       position: absolute;
-      left: 137px;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
       flex-direction: column;
-      .gift499-1 {
+      [class*="gift"][class*="-1"] {
         width: 171px;
         height: 249px;
-        background: url("~@/assets/pc/common/recharge/gift499-1.png") no-repeat center;
         background-size: 100% 100%;
-        //filter: grayscale(50%);
         cursor: default;
       }
-      .gift499-cup-text{
+      [class*="cup-text"] {
         height: 42px;
         display: flex;
         flex-direction: row;
@@ -506,181 +503,43 @@ export default {
           display: inline-block;
         }
       }
-
+    }
+    .recharge-reword499{
+      left: 137px;
+      .gift499-1 {
+        background: url("~@/assets/pc/common/recharge/gift499-1.png") no-repeat center;
+      }
     }
     .recharge-reword999 {
-      display: flex;
-      position: absolute;
       left: 360px;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
       .gift999-1 {
-        width: 171px;
-        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        //filter: grayscale(50%);
-        cursor: default;
-      }
-      .gift999-cup-text{
-        height: 42px;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        margin-top: 5px;
-        i{
-          width: 25px;
-          height: 29px;
-          background-image: url("~@/assets/pc/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
       }
     }
     .recharge-reword1999 {
-      display: flex;
-      position: absolute;
       left: 582px;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
       .gift1999-1 {
-        width: 171px;
-        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift1999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        //filter: grayscale(50%);
         cursor: pointer;
-      }
-      .gift1999-cup-text{
-        height: 42px;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        margin-top: 5px;
-        i{
-          width: 25px;
-          height: 29px;
-          background-image: url("~@/assets/pc/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
       }
     }
     .recharge-reword2999 {
-      display: flex;
-      position: absolute;
       left: 806px;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
       .gift2999-1 {
-        width: 171px;
-        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift2999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        //filter: grayscale(50%);
-        cursor: default;
-      }
-      .gift2999-cup-text{
-        height: 42px;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        margin-top: 5px;
-        i{
-          width: 25px;
-          height: 29px;
-          background-image: url("~@/assets/pc/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
       }
     }
     .recharge-reword4999 {
-      display: flex;
-      position: absolute;
       left: 1014px;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
       .gift4999-1 {
-        width: 171px;
-        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift4999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        //filter: grayscale(50%);
-        cursor: default;
-      }
-      .gift4999-cup-text{
-        height: 42px;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        margin-top: 5px;
-        i{
-          width: 25px;
-          height: 29px;
-          background-image: url("~@/assets/pc/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
       }
     }
     .recharge-reword9999 {
-      display: flex;
-      position: absolute;
       left: 1208px;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
       .gift9999-1 {
-        width: 171px;
-        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift9999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        //filter: grayscale(50%);
         cursor: pointer;
-      }
-      .gift9999-cup-text{
-        height: 42px;
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        margin-top: 5px;
-        i{
-          width: 25px;
-          height: 29px;
-          background-image: url("~@/assets/pc/common/recharge/vouchers.png");
-          background-position: 50%;
-          background-size: cover;
-          background-repeat: no-repeat;
-          display: inline-block;
-        }
       }
     }
     .gift-shake {

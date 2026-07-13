@@ -41,9 +41,9 @@
     </div>
     <Part1 id="part1" @shareFB="shareFB" @shareDiscord="shareDiscord" @openAppleStore="openAppleStore" @openGoogleStore="openGoogleStore"></Part1>
     <Part2 id="part2"></Part2>
-<!--    <PuzzlePart id="puzzle-page"></PuzzlePart>-->
     <RechargePart :payUrl="payUrl" id="recharge" :rechargeConfig="rechargeConfig"></RechargePart>
-    <Part3 id="part3"></Part3>
+<!--    <Part3 id="part3"></Part3>-->
+    <PuzzlePart id="puzzle-page"></PuzzlePart>
 <!--    <RechargeLotteryPart id="recharge-lottery-page" :payUrl="payUrl"></RechargeLotteryPart>-->
 <!--    <ThankYouPart id="thank-you-page" ></ThankYouPart>-->
      <Part4 id="part4"></Part4>

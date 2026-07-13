@@ -443,16 +443,18 @@ export default {
     }
   }
   .puzzle-rule-btn {
-    width: 7.21rem;
-    height: 1.09rem;
+    width: 5.97rem;
+    height: 0.71rem;
     background: url("~@/assets/wap/common/2/rule-bg.png") no-repeat right;
     background-size: 100% 100%;
     text-transform: uppercase;
-    color: #fffff4;
-    font-size: 0.3rem;
+    color: #ffffff;
+    font-size: 0.26rem;
+    font-weight: bold;
+    text-shadow: #9a6837 0.02rem 0 0.02rem, #9a6837 -0.02rem 0 0.02rem, #9a6837 0 -0.02rem 0.02rem, #9a6837 0 0.02rem 0.02rem;
     text-align: center;
-    line-height: 1.05rem;
-    margin: 1rem auto 1rem auto;
+    line-height: 0.75rem;
+    margin: 0.75rem auto 0.6rem auto;
   }
   .adapt2different-languages{
     width: 100%;

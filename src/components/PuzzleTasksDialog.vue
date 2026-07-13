@@ -89,9 +89,9 @@ export default {
     },
     isTaskClicked(idx) {
       if (idx === 0) return this.clickedCheckIn;
-      if (idx === 1) return this.clickedFBGroups;
-      if (idx === 2) return this.clickedVisitRecharge;
-      if (idx === 3) return this.clickedShareEvent;
+      // if (idx === 1) return this.clickedFBGroups;
+      if (idx === 1) return this.clickedVisitRecharge;
+      if (idx === 2) return this.clickedShareEvent;
       return false;
     },
     handleTaskClick(idx) {
@@ -110,18 +110,18 @@ export default {
           this.$store.commit('CHANGE_SCROLL_TO_ELEMENT_ID', 'pic');
           this.handleClose();
         }
+      // } else if (idx === 1) {
+      //   if(!this.clickedFBGroups) {
+      //     window.open(process.env.VUE_APP_FB_GROUPS, '_blank');
+      //     this.clickedFBGroups = true;
+      //   }
       } else if (idx === 1) {
-        if(!this.clickedFBGroups) {
-          window.open(process.env.VUE_APP_FB_GROUPS, '_blank');
-          this.clickedFBGroups = true;
-        }
-      } else if (idx === 2) {
         if (!this.clickedVisitRecharge && this.payUrl) {
           this.$store.dispatch('reportEvent', 'go_recharge_click');
           window.open(this.payUrl, '_blank');
           this.clickedVisitRecharge = true;
         }
-      } else if (idx === 3) {
+      } else if (idx === 2) {
         if(!this.clickedShareEvent) {
           //另一种分享方案
           // const href = encodeURIComponent(window.location.href);

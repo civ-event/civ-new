@@ -108,7 +108,7 @@ export default new Vuex.Store({
     isReceivedAccumulated7Reward: null, // 累计签到7天奖励是否已领取
     isReceivedAccumulated10Reward: null, // 累计签到10天奖励是否已领取
     rechargeReward: null, // 充值奖励弹窗要展示的奖励 499、999、1499
-    rechargeTotal: 0, // 累计充值金额
+    rechargeTotal: 499, // 累计充值金额
     isReceived499Reward: null, // 累计充值499奖励是否已领取
     isReceived999Reward: null, // 累计充值999奖励是否已领取
     isReceived1999Reward: null, // 累计充值1999奖励是否已领取
@@ -1346,7 +1346,8 @@ export default new Vuex.Store({
       if (state.prohibitedOperation) {
         return;
       }
-      const taskIds = ['daily_checkin', 'share_fb_group', 'visit_recharge', 'share_activity'];
+      // const taskIds = ['daily_checkin', 'share_fb_group', 'visit_recharge', 'share_activity'];
+      const taskIds = ['daily_checkin', 'visit_recharge', 'share_activity'];
       const params = {
         server_id: state.serverId,
         role_id: state.roleId,
