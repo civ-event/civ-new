@@ -44,6 +44,15 @@
           @click="getPuzzleMilestoneReward(3)"
           id="puzzle-3"
         ></div>
+        <div
+          class="puzzle"
+          :class="[
+            isReceivedPuzzleMilestone4Reward ? 'puzzle-4-achieved' : 'puzzle-4',
+            levelsCompletedCount >= 4 && !isReceivedPuzzleMilestone4Reward  ? 'gift-shake' : 'gift-disabled'
+          ]"
+          @click="getPuzzleMilestoneReward(4)"
+          id="puzzle-4"
+        ></div>
         <div class="puzzle-popup popup-1" v-show="puzzleTip1" ref="puzzlePopup1">
           <div class="popup-content">
             <div class="content-row">
@@ -68,10 +77,18 @@
             </div>
           </div>
         </div>
+        <div class="puzzle-popup popup-4" v-show="puzzleTip4" ref="puzzlePopup4">
+          <div class="popup-content">
+            <div class="content-row">
+              <div class="gift-img4"></div>
+              <div class="gift-text">{{ language.puzzleEventMilestoneReward4 }}</div>
+            </div>
+          </div>
+        </div>
         <div class="puzzle-pro-gray">
           <div
             class="puzzle-pro-red"
-            :style="{ backgroundSize: ((levelsCompletedCount / 3) * 100).toFixed(2) + '% 100%' }"
+            :style="{ backgroundSize: ((levelsCompletedCount / 4) * 100).toFixed(2) + '% 100%' }"
           ></div>
         </div>
         <div class="puzzle-progress-texts">
@@ -79,6 +96,7 @@
           <div class="puzzle-text puzzle-text-1">{{ language.puzzleEventMilestone1 }}</div>
           <div class="puzzle-text puzzle-text-2">{{ language.puzzleEventMilestone2 }}</div>
           <div class="puzzle-text puzzle-text-3">{{ language.puzzleEventMilestone3 }}</div>
+          <div class="puzzle-text puzzle-text-4">{{ language.puzzleEventMilestone4 }}</div>
         </div>
       </div>
     </div>
@@ -99,11 +117,12 @@ export default {
       puzzleTip1: false,
       puzzleTip2: false,
       puzzleTip3: false,
+      puzzleTip4: false,
     }
   },
   computed: {
     ...mapGetters(["language"]),
-    ...mapState(["placed", "isReceivedPuzzleMilestone1Reward", "isReceivedPuzzleMilestone2Reward", "isReceivedPuzzleMilestone3Reward"]),
+    ...mapState(["placed", "isReceivedPuzzleMilestone1Reward", "isReceivedPuzzleMilestone2Reward", "isReceivedPuzzleMilestone3Reward", "isReceivedPuzzleMilestone4Reward"]),
     puzzleActivityTime() {
       return this.$store.state.puzzleTime;
     },
@@ -113,37 +132,45 @@ export default {
   },
   methods: {
     getPuzzleMilestoneReward(stage) {
-      if (this.$store.state.isLogin) {
-        this.showPuzzleTip(stage);
-        if(this.levelsCompletedCount >= stage){
-          if(stage ===1 && this.$store.state.isReceivedPuzzleMilestone1Reward){
-            return;
-          }
-          if(stage ===2 && this.$store.state.isReceivedPuzzleMilestone2Reward){
-            return;
-          }
-          if(stage ===3 && this.$store.state.isReceivedPuzzleMilestone3Reward){
-            return;
-          }
-          this.$store.dispatch('claimPuzzleMilestone', stage);
+      if (!this.$store.state.isLogin) {
+        this.$store.commit('CHANGE_LOGIN_DIALOG', true);
+        return;
+      }
+      this.showPuzzleTip(stage);
+      if(this.levelsCompletedCount >= stage){
+        if(stage ===1 && this.$store.state.isReceivedPuzzleMilestone1Reward){
+          return;
         }
+        if(stage ===2 && this.$store.state.isReceivedPuzzleMilestone2Reward){
+          return;
+        }
+        if(stage ===3 && this.$store.state.isReceivedPuzzleMilestone3Reward){
+          return;
+        }
+        if(stage ===4 && this.$store.state.isReceivedPuzzleMilestone4Reward){
+          return;
+        }
+        this.$store.dispatch('claimPuzzleMilestone', stage);
       }
     },
     showPuzzleTip(stage) {
       if (stage === 1) this.puzzleTip1 = true;
       if (stage === 2) this.puzzleTip2 = true;
       if (stage === 3) this.puzzleTip3 = true;
+      if (stage === 4) this.puzzleTip4 = true;
     },
     hidePuzzleTip(stage) {
       if (!stage) {
         this.puzzleTip1 = false;
         this.puzzleTip2 = false;
         this.puzzleTip3 = false;
+        this.puzzleTip4 = false;
         return;
       }
       if (stage === 1) this.puzzleTip1 = false;
       if (stage === 2) this.puzzleTip2 = false;
       if (stage === 3) this.puzzleTip3 = false;
+      if (stage === 4) this.puzzleTip4 = false;
     },
     handleClickOutside(event) {
       if (this.$refs.puzzlePopup1 && !this.$refs.puzzlePopup1.contains(event.target) && event.target.id !== 'puzzle-1') {
@@ -154,6 +181,9 @@ export default {
       }
       if (this.$refs.puzzlePopup3 && !this.$refs.puzzlePopup3.contains(event.target) && event.target.id !== 'puzzle-3') {
         this.hidePuzzleTip(3);
+      }
+      if (this.$refs.puzzlePopup4 && !this.$refs.puzzlePopup4.contains(event.target) && event.target.id !== 'puzzle-4') {
+        this.hidePuzzleTip(4);
       }
     },
   },
@@ -275,31 +305,41 @@ export default {
         opacity: 0.7;
       }
       .puzzle-1-achieved {
-        left: 1.45rem;
+        left: 1.0rem;
         background: url("~@/assets/wap/common/puzzle/puzzle-box.png") no-repeat;
         background-size: cover;
       }
       .puzzle-2-achieved {
-        left: 3.4rem;
+        left: 2.4rem;
         background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
         background-size: cover;
       }
       .puzzle-3-achieved {
-        right: -0.5rem;
+        left: 3.8rem;
         background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
         background-size: cover;
       }
       .puzzle-1 {
-        left: 1.45rem;
+        left: 1.0rem;
         background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
         background-size: cover;
       }
       .puzzle-2 {
-        left: 3.4rem;
+        left: 2.4rem;
         background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
         background-size: cover;
       }
       .puzzle-3 {
+        left: 3.8rem;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        background-size: cover;
+      }
+      .puzzle-4-achieved {
+        right: -0.5rem;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        background-size: cover;
+      }
+      .puzzle-4 {
         right: -0.5rem;
         background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
         background-size: cover;
@@ -333,9 +373,10 @@ export default {
         font-weight: 700;
         text-align: center;
       }
-      .puzzle-text-1 { left: 1.55rem; transform: translateX(-0.1rem); }
-      .puzzle-text-2 { left: 3.45rem; transform: translateX(-0.1rem); }
-      .puzzle-text-3 { right: -0.3rem; }
+      .puzzle-text-1 { left: 1.1rem; transform: translateX(-0.1rem); }
+      .puzzle-text-2 { left: 2.5rem; transform: translateX(-0.1rem); }
+      .puzzle-text-3 { left: 3.9rem; transform: translateX(-0.1rem); }
+      .puzzle-text-4 { right: -0.3rem; }
       .puzzle-popup {
         position: absolute;
         top: -0.15rem;
@@ -373,6 +414,12 @@ export default {
               background: url("~@/assets/wap/common/puzzle/puzzle-completed-reward3.png") no-repeat center;
               background-size: cover;
             }
+            .gift-img4{
+              width: 0.32rem;
+              height: 0.32rem;
+              background: url("~@/assets/wap/common/puzzle/puzzle-completed-reward3.png") no-repeat center;
+              background-size: cover;
+            }
             .gift-text{
               margin-left: 0.05rem;
               display: flex;
@@ -389,9 +436,10 @@ export default {
           }
         }
       }
-      .popup-1 { left: 1rem; }
-      .popup-2 { left: 3rem; }
-      .popup-3 { right: -0.8rem; }
+      .popup-1 { left: 0.6rem; }
+      .popup-2 { left: 2rem; }
+      .popup-3 { left: 3.4rem; }
+      .popup-4 { right: -0.8rem; }
     }
   }
   .puzzle-rule-btn {

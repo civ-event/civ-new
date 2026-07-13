@@ -1,13 +1,18 @@
 <template>
   <div class="puzzle-page" id="puzzle-page">
     <div class="tit-bg">
-      <div class="tit-left"></div>
-      <div>
-        <span class="gradient-text">{{ language.puzzleEventBtnName }}</span>
-      </div>
-      <div class="tit-right"></div>
+      <img
+        class="tit"
+        :src="titleUrl"
+        alt=""
+      />
+<!--      <div class="tit-left"></div>-->
+<!--      <div>-->
+<!--        <span class="gradient-text">{{ language.puzzleEventBtnName }}</span>-->
+<!--      </div>-->
+<!--      <div class="tit-right"></div>-->
     </div>
-    <div class="title-line"></div>
+<!--    <div class="title-line"></div>-->
     <div class="title-duration">{{ language.puzzleEventDurationTitle }}: {{ puzzleActivityTime }}</div>
     <Puzzle />
     <div class="milestone-box">
@@ -44,6 +49,15 @@
           @click="getPuzzleMilestoneReward(3)"
           id="puzzle-3"
         ></div>
+        <div
+          class="puzzle"
+          :class="[
+            isReceivedPuzzleMilestone4Reward ? 'puzzle-4-achieved' : 'puzzle-4',
+            levelsCompletedCount >= 4 && !isReceivedPuzzleMilestone4Reward  ? 'gift-shake' : 'gift-disabled'
+          ]"
+          @click="getPuzzleMilestoneReward(4)"
+          id="puzzle-4"
+        ></div>
         <div class="puzzle-popup popup-1" v-show="puzzleTip1" ref="puzzlePopup1">
           <div class="popup-content">
             <div class="content-row">
@@ -68,10 +82,18 @@
             </div>
           </div>
         </div>
+        <div class="puzzle-popup popup-4" v-show="puzzleTip4" ref="puzzlePopup4">
+          <div class="popup-content">
+            <div class="content-row">
+              <div class="gift-img4"></div>
+              <div class="gift-text">{{ language.puzzleEventMilestoneReward4 }}</div>
+            </div>
+          </div>
+        </div>
         <div class="puzzle-pro-gray">
           <div
             class="puzzle-pro-red"
-            :style="{ backgroundSize: ((levelsCompletedCount / 3) * 100).toFixed(2) + '% 100%' }"
+            :style="{ backgroundSize: ((levelsCompletedCount / 4) * 100).toFixed(2) + '% 100%' }"
           ></div>
         </div>
         <div class="puzzle-progress-texts">
@@ -79,6 +101,7 @@
           <div class="puzzle-text puzzle-text-1">{{ language.puzzleEventMilestone1 }}</div>
           <div class="puzzle-text puzzle-text-2">{{ language.puzzleEventMilestone2 }}</div>
           <div class="puzzle-text puzzle-text-3">{{ language.puzzleEventMilestone3 }}</div>
+          <div class="puzzle-text puzzle-text-4">{{ language.puzzleEventMilestone4 }}</div>
         </div>
       </div>
     </div>
@@ -114,7 +137,7 @@
           <div class="defalut-text">{{ language.puzzleEventGameplay4 }}</div>
           <div class="defalut-text">{{ language.puzzleEventGameplay5 }}</div>
         </div>
-        <div class="rule-title">
+        <div class="rule-probability-title">
           {{ language.puzzleEventProbabilityTitle }}
         </div>
         <div class="rule-probability">
@@ -165,11 +188,21 @@ export default {
       puzzleTip1: false,
       puzzleTip2: false,
       puzzleTip3: false,
+      puzzleTip4: false,
     }
   },
   computed: {
     ...mapGetters(["language"]),
-    ...mapState(["placed", "isReceivedPuzzleMilestone1Reward", "isReceivedPuzzleMilestone2Reward", "isReceivedPuzzleMilestone3Reward"]),
+    ...mapState(["placed", "isReceivedPuzzleMilestone1Reward", "isReceivedPuzzleMilestone2Reward", "isReceivedPuzzleMilestone3Reward", "isReceivedPuzzleMilestone4Reward"]),
+    titleUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/pc/" + this.$store.state.lang + "/puzzle/tit.png");
+      } catch (error) {
+        imagePath = require("@/assets/pc/en/puzzle/tit.png");
+      }
+      return imagePath;
+    },
     puzzleActivityTime() {
       return this.$store.state.puzzleTime;
     },
@@ -179,37 +212,45 @@ export default {
   },
   methods: {
     getPuzzleMilestoneReward(stage) {
-      if (this.$store.state.isLogin) {
-        this.showPuzzleTip(stage);
-        if(this.levelsCompletedCount >= stage){
-          if(stage ===1 && this.$store.state.isReceivedPuzzleMilestone1Reward){
-            return;
-          }
-          if(stage ===2 && this.$store.state.isReceivedPuzzleMilestone2Reward){
-            return;
-          }
-          if(stage ===3 && this.$store.state.isReceivedPuzzleMilestone3Reward){
-            return;
-          }
-          this.$store.dispatch('claimPuzzleMilestone', stage);
+      if (!this.$store.state.isLogin) {
+        this.$store.commit('CHANGE_LOGIN_DIALOG', true);
+        return;
+      }
+      this.showPuzzleTip(stage);
+      if(this.levelsCompletedCount >= stage){
+        if(stage ===1 && this.$store.state.isReceivedPuzzleMilestone1Reward){
+          return;
         }
+        if(stage ===2 && this.$store.state.isReceivedPuzzleMilestone2Reward){
+          return;
+        }
+        if(stage ===3 && this.$store.state.isReceivedPuzzleMilestone3Reward){
+          return;
+        }
+        if(stage ===4 && this.$store.state.isReceivedPuzzleMilestone4Reward){
+          return;
+        }
+        this.$store.dispatch('claimPuzzleMilestone', stage);
       }
     },
     showPuzzleTip(stage) {
       if (stage === 1) this.puzzleTip1 = true;
       if (stage === 2) this.puzzleTip2 = true;
       if (stage === 3) this.puzzleTip3 = true;
+      if (stage === 4) this.puzzleTip4 = true;
     },
     hidePuzzleTip(stage) {
       if (!stage) {
         this.puzzleTip1 = false;
         this.puzzleTip2 = false;
         this.puzzleTip3 = false;
+        this.puzzleTip4 = false;
         return;
       }
       if (stage === 1) this.puzzleTip1 = false;
       if (stage === 2) this.puzzleTip2 = false;
       if (stage === 3) this.puzzleTip3 = false;
+      if (stage === 4) this.puzzleTip4 = false;
     },
     handleClickOutside(event) {
       if (this.$refs.puzzlePopup1 && !this.$refs.puzzlePopup1.contains(event.target) && event.target.id !== 'puzzle-1') {
@@ -220,6 +261,9 @@ export default {
       }
       if (this.$refs.puzzlePopup3 && !this.$refs.puzzlePopup3.contains(event.target) && event.target.id !== 'puzzle-3') {
         this.hidePuzzleTip(3);
+      }
+      if (this.$refs.puzzlePopup4 && !this.$refs.puzzlePopup4.contains(event.target) && event.target.id !== 'puzzle-4') {
+        this.hidePuzzleTip(4);
       }
     },
   },
@@ -276,7 +320,7 @@ export default {
       background: url("~@/assets/pc/common/2/line1.png") no-repeat center;
     }
     .title-duration{
-      margin: 20px auto 20px auto;
+      margin: -50px auto 120px auto;
       font-size: 32px;
       color: #60350b;
       font-weight: 500;
@@ -328,8 +372,8 @@ export default {
         position: absolute;
         top: 55px;
         display: block;
-        width: 150px;
-        height: 127px;
+        width: 146px;
+        height: 140px;
         background-size: 100% 100%;
       }
       .gift-shake {
@@ -340,38 +384,48 @@ export default {
         opacity: 0.7;
       }
       .puzzle-1-achieved {
-        left: 257px;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        left: 195px;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box-achieved1.png") no-repeat;
         background-size: 100% 100%;
       }
       .puzzle-2-achieved {
-        left: 570px;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        left: 455px;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box-achieved2.png") no-repeat;
         background-size: 100% 100%;
       }
       .puzzle-3-achieved {
-        right: -75px;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        left: 715px;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box-achieved3.png") no-repeat;
+        background-size: 100% 100%;
+      }
+      .puzzle-4-achieved {
+        right: -165px;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box-achieved4.png") no-repeat;
         background-size: 100% 100%;
       }
       .puzzle-1 {
-        left: 257px;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        left: 195px;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box1.png") no-repeat;
         background-size: 100% 100%;
       }
       .puzzle-2 {
-        left: 570px;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        left: 455px;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box2.png") no-repeat;
         background-size: 100% 100%;
       }
       .puzzle-3 {
-        right: -75px;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        left: 715px;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box3.png") no-repeat;
+        background-size: 100% 100%;
+      }
+      .puzzle-4 {
+        right: -165px;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box4.png") no-repeat;
         background-size: 100% 100%;
       }
       .puzzle-pro-gray {
         margin-top: 200px;
-        width: 952px;
+        width: 1042px;
         height: 29px;
         background: url("~@/assets/pc/common/puzzle/pro.png") no-repeat center;
         background-size: 100% 100%;
@@ -380,7 +434,7 @@ export default {
           position: absolute;
           top: 0;
           left: 0;
-          width: 952px;
+          width: 1042px;
           height: 29px;
           background: url("~@/assets/pc/common/puzzle/achieved.png");
           background-size: 0% 100%;
@@ -398,9 +452,10 @@ export default {
         font-weight: 700;
         text-align: center;
       }
-      .puzzle-text-1 { left: 285px; transform: translateX(-10px); }
-      .puzzle-text-2 { left: 600px; transform: translateX(-10px); }
-      .puzzle-text-3 { right: -30px; }
+      .puzzle-text-1 { left: 230px; transform: translateX(-10px); }
+      .puzzle-text-2 { left: 485px; transform: translateX(-10px); }
+      .puzzle-text-3 { left: 750px; transform: translateX(-10px); }
+      .puzzle-text-4 { right: -133px; }
       .puzzle-popup {
         position: absolute;
         top: -30px;
@@ -438,6 +493,12 @@ export default {
               background: url("~@/assets/pc/common/puzzle/puzzle-completed-reward3.png") no-repeat center;
               background-size: 100% 100%;
             }
+            .gift-img4{
+              width: 50px;
+              height: 52px;
+              background: url("~@/assets/pc/common/puzzle/puzzle-completed-reward4.png") no-repeat center;
+              background-size: 100% 100%;
+            }
             .gift-text{
               margin-left: 5px;
               display: flex;
@@ -454,9 +515,10 @@ export default {
           }
         }
       }
-      .popup-1 { left: 180px; }
-      .popup-2 { left: 480px; }
-      .popup-3 { right: -110px; }
+      .popup-1 { left: 135px; }
+      .popup-2 { left: 390px; }
+      .popup-3 { left: 635px; }
+      .popup-4 { right: -200px; }
     }
     .rule-box{
       margin-top: 10px;
@@ -483,17 +545,38 @@ export default {
         justify-content: center;
         font-weight: 500;
         .rule-title {
-          background-color: #833d33;
-          border-radius: 0.2rem;
-          color: #ffffff;
-          font-size: 0.22rem;
-          font-weight: 500;
+          //background-color: #833d33;
+          //border-radius: 0.2rem;
+          color: #683706;
+          font-size: 0.3rem;
+          font-weight: bold;
           display: flex;
           align-items: center;
-          height: 0.4rem;
-          padding: 0 0.2rem;
+          justify-content: center;
+          padding: 0 235px;
           margin-top: 20px;
           margin-bottom: 20px;
+          height: 59px;
+          width: 453px;
+          background-size: 100% 100%;
+          background: url("~@/assets/pc/common/puzzle/rule-title-bg.png") no-repeat center;
+        }
+        .rule-probability-title {
+          //background-color: #833d33;
+          //border-radius: 0.2rem;
+          color: #683706;
+          font-size: 0.3rem;
+          font-weight: bold;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 0 235px;
+          margin-top: 20px;
+          margin-bottom: 20px;
+          height: 59px;
+          width: 809px;
+          background-size: 100% 100%;
+          background: url("~@/assets/pc/common/puzzle/rule-probability-title-bg.png") no-repeat center;
         }
         .rule-duration {
           display: flex;
@@ -575,7 +658,7 @@ export default {
         .highlight-text {
           font-size: 0.22rem;
           line-height: 0.39rem;
-          color: #a90024;
+          color: #87571d;
         }
       }
     }

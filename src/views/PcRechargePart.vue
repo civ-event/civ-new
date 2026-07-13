@@ -44,7 +44,7 @@
       </div>
       <div class="progress">
         <div class="pro-gray">
-          <div class="pro-red" :style="{ backgroundSize: progressBar + '% 100%' }"></div>
+          <div class="pro-red" :style="{ clipPath: 'inset(0 ' + (100 - progressBar) + '% 0 0)' }"></div>
         </div>
         <div class="cup cup-0"></div>
         <div v-for="item in rechargeConfig" :key="'pc-cup' + item.price"
@@ -58,7 +58,7 @@
     <div class="click-to-recharge"><ExternalLink :href="payUrl" @click.native="$store.dispatch('reportRechargePageButtonClick')">{{ language.rechargeEventClick2Recharge }}</ExternalLink></div>
     <div class="rule-box">
       <div class="rule-title"><span class="gradient-text">{{ language.rechargeEventRuleTitle }}</span></div>
-<!--      <div class="rule-line"/>-->
+      <div class="rule-line"/>
       <div class="content">
         <div class="rule-introduction" >
           <div class="defalut-text">{{ language.rechargeEventRule1_1 }}<ExternalLink :href="payUrl" @click.native="$store.dispatch('reportRechargePageButtonClick')">{{ language.rechargeEventRule1_2 }}</ExternalLink>{{ language.rechargeEventRule1_3 }}</div>
@@ -455,18 +455,18 @@ export default {
   }
   .gifts {
     position: relative;
-    height: 200px;
-    width: 937px;
+    height: 280px;
+    width: 1312px;
     margin: 20px auto 55px auto;
     font-size: 28px;
     font-weight: bold;
-    color: #ffffff;
+    color: #47230c;
     .pc-recharge-reward-text{
-      color: #b3862d;
+      color: #130200;
       font-size: 15px;
       width: 95%;
-      height: 44px;
-      margin: 133px auto 0 auto;
+      height: 52px;
+      margin: 162px auto 0 auto;
       display: flex;
       flex-direction: row;
       justify-content: center;
@@ -475,14 +475,14 @@ export default {
     .recharge-reword499{
       display: flex;
       position: absolute;
-      left: 90px;
+      left: 137px;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
       flex-direction: column;
       .gift499-1 {
-        width: 141px;
-        height: 202px;
+        width: 171px;
+        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift499-1.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
@@ -511,14 +511,14 @@ export default {
     .recharge-reword999 {
       display: flex;
       position: absolute;
-      left: 250px;
+      left: 360px;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
       flex-direction: column;
       .gift999-1 {
-        width: 141px;
-        height: 202px;
+        width: 171px;
+        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift999-1.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
@@ -546,14 +546,14 @@ export default {
     .recharge-reword1999 {
       display: flex;
       position: absolute;
-      left: 410px;
+      left: 582px;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
       flex-direction: column;
       .gift1999-1 {
-        width: 141px;
-        height: 202px;
+        width: 171px;
+        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift1999-1.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
@@ -581,14 +581,14 @@ export default {
     .recharge-reword2999 {
       display: flex;
       position: absolute;
-      left: 568px;
+      left: 806px;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
       flex-direction: column;
       .gift2999-1 {
-        width: 141px;
-        height: 202px;
+        width: 171px;
+        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift2999-1.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
@@ -616,14 +616,14 @@ export default {
     .recharge-reword4999 {
       display: flex;
       position: absolute;
-      left: 720px;
+      left: 1014px;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
       flex-direction: column;
       .gift4999-1 {
-        width: 141px;
-        height: 202px;
+        width: 171px;
+        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift4999-1.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
@@ -651,14 +651,14 @@ export default {
     .recharge-reword9999 {
       display: flex;
       position: absolute;
-      left: 868px;
+      left: 1208px;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
       flex-direction: column;
       .gift9999-1 {
-        width: 141px;
-        height: 202px;
+        width: 171px;
+        height: 249px;
         background: url("~@/assets/pc/common/recharge/gift9999-1.png") no-repeat center;
         background-size: 100% 100%;
         //filter: grayscale(50%);
@@ -750,67 +750,66 @@ export default {
     }
   }
   .progress {
-    width: 937px;
+    width: 1312px;
     margin: 20px auto 0 auto;
     position: relative;
     .cup {
       position: absolute;
-      top: -15px;
+      top: -6px;
       display: block;
       width: 60px;
       height: 60px;
       background-size: 100% 100%;
     }
     .cup-0 {
-      left: -30px;
+      left: 20px;
       background: url("~@/assets/pc/common/recharge/cup0.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-499 {
-      left: 130px;
+      left: 193px;
       background: url("~@/assets/pc/common/recharge/cup499.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-999 {
-      left: 290px;
+      left: 414px;
       background: url("~@/assets/pc/common/recharge/cup999.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-1999 {
-      left: 450px;
+      left: 640px;
       background: url("~@/assets/pc/common/recharge/cup1999.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-2999 {
-      left: 610px;
+      left: 860px;
       background: url("~@/assets/pc/common/recharge/cup2999.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-4999 {
-      left: 760px;
+      left: 1070px;
       background: url("~@/assets/pc/common/recharge/cup4999.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-9999 {
-      right: -30px;
+      right: -10px;
       background: url("~@/assets/pc/common/recharge/cup9999.png") no-repeat;
       background-size: 100% 100%;
     }
     .pro-gray {
-      width: 937px;
-      height: 38px;
+      width: 1312px;
+      height: 53px;
       background: url("~@/assets/pc/common/recharge/pro.png") no-repeat center;
       background-size: 100% 100%;
       position: relative;
       .pro-red {
         position: absolute;
-        top: 8px;
+        top: 1px;
         left: 0;
-        height: 21px;
-        width: 937px;
-        background: url("~@/assets/pc/common/recharge/achieved.png");
-        background-size: 0% 100%;
-        background-repeat: no-repeat; /* 不重复显示背景图像 */
+        width: 1312px;
+        height: 53px;
+        background: url("~@/assets/pc/common/recharge/achieved.png") no-repeat left top;
+        background-size: 1312px 53px;
       }
     }
     .recharge-tip-btn{
@@ -845,18 +844,21 @@ export default {
     font-weight: bold;
     font-size: 32px;
     color: #642404;
-    margin-left: auto;
-    margin-right: auto;
-    margin-top: 10px;
+    margin-left: 1100px;
+    //margin-right: auto;
+    margin-top: 30px;
     text-transform: uppercase;
     .recharged-total{
-      height: 42px;
+      margin-left: 20px;
       display: flex;
       flex-direction: row;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
-      color: #ffffff;
+      color: #624130;
+      width: 316px;
+      height: 133px;
+      background-image: url("~@/assets/pc/common/recharge/recharged-bg.png");
       i{
         margin:0 10px ;
         width: 27px;
@@ -875,23 +877,27 @@ export default {
     flex-direction: row;
     flex-wrap: nowrap;
     justify-content: center;
-    align-items: center;
-    font-size: 18px;
-    font-weight: 500;
+    //align-items: center;
+    font-size: 28px;
+    line-height: 94px;
     text-transform: uppercase;
-    margin: 20px 0;
+    margin: 30px auto;
+    width: 904px;
+    height: 98px;
+    background-image: url("~@/assets/pc/common/recharge/topup-link-bg.png");
+    font-weight: bold;
     a{
-      color: #642404;
+      color: #4d2905;
       text-decoration: underline;
     }
     a:hover{
-      color: #642404;
+      color: #4d2905;
     }
     a:link{
-      color: #642404;
+      color: #4d2905;
     }
     a:visited{
-      color: #642404;
+      color: #4d2905;
     }
   }
   .adapt2different-languages{
@@ -899,22 +905,22 @@ export default {
     height: 0px;
   }
   .adapt2different-languages-en{
-    height: 80px;
+    height: 20px;
   }
   .adapt2different-languages-de{
-    height: 75px;
+    height: 20px;
   }
   .adapt2different-languages-fr{
-    height: 85px;
+    height: 30px;
   }
   .adapt2different-languages-ru{
-    height: 15px;
+    height: 20px;
   }
   .adapt2different-languages-es{
-    height: 90px;
+    height: 20px;
   }
   .adapt2different-languages-pt{
-    height: 75px;
+    height: 20px;
   }
   .adapt2different-languages-ja{
     height: 15px;
@@ -934,10 +940,10 @@ export default {
       //font-size: 36px;
       //color: #fff6d7;
       //font-weight: 500;
-      height: 65px;
-      width: 445px;
-      background: url("~@/assets/pc/common/recharge/rule-title-bg.png") no-repeat center;
-      background-size: 100% 100%;
+      //height: 65px;
+      //width: 445px;
+      //background: url("~@/assets/pc/common/recharge/rule-title-bg.png") no-repeat center;
+      //background-size: 100% 100%;
       margin: 60px auto 10px auto;
       display: flex;
       align-items: center;
@@ -945,7 +951,7 @@ export default {
       .gradient-text {
         text-transform: uppercase;
         /* 1. 设置渐变背景 */
-        background: linear-gradient(180deg, #fae2af, #fae2af, #fae2af);
+        background: linear-gradient(180deg, #624130, #624130, #624130);
         /* 2. 裁剪背景到文字区域 */
         -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
         background-clip: text;
@@ -953,20 +959,20 @@ export default {
         color: transparent;
         /* 或使用 -webkit-text-fill-color: transparent; */
         font-weight: bold;
-        font-size: 30px;
+        font-size: 48px;
         /* 确保元素为块级或内联块级 */
         display: inline-block;
         /* 4. 使用filter添加阴影 */
-        filter: drop-shadow(3px 3px 3px #572504)
-        drop-shadow(-1px -1px 1px #572504)
-        drop-shadow(1px -1px 1px #572504)
-        drop-shadow(-1px 1px 1px #572504);
+        //filter: drop-shadow(3px 3px 3px #572504)
+        //drop-shadow(-1px -1px 1px #572504)
+        //drop-shadow(1px -1px 1px #572504)
+        //drop-shadow(-1px 1px 1px #572504);
       }
     }
     .rule-line{
-      margin: 15px auto 15px auto;
-      height: 11px;
-      width: 257px;
+      margin: 8px auto 7px auto;
+      height: 24px;
+      width: 434px;
       background: url("~@/assets/pc/common/recharge/line.png") no-repeat center;
       background-size: 100% 100%;
     }
@@ -990,20 +996,20 @@ export default {
         font-size: 0.22rem;
         line-height: 0.39rem;
         white-space: pre-wrap;
-        color: #745134;
+        color: #624130;
         text-align: left;
         a{
           text-decoration: underline;
-          color: #745134;
+          color: #624130;
         }
         a:hover{
-          color: #745134;
+          color: #624130;
         }
         a:visited{
-          color: #745134;
+          color: #624130;
         }
         a:link{
-          color: #745134;
+          color: #624130;
         }
       }
     }
@@ -1025,11 +1031,11 @@ export default {
       flex-direction: column;
       align-items: center;
       .expression-img{
-        width: 949px;
+        width: 947px;
         height: auto;
       }
       .skin-img{
-        width: 949px;
+        width: 935px;
         height: auto;
       }
       .reward-preview-close{

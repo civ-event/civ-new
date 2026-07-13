@@ -479,7 +479,7 @@ export default {
   .pc-content {
     width: 1920px;
     margin: 0 auto;
-    height: 8318px;
+    height: 10066px;
     background: url("~@/assets/pc/common/bg.png") no-repeat center;
     background-size: 100% 100%;
     //animation: pcBgShine 2.5s infinite;

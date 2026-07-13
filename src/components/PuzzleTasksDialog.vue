@@ -7,7 +7,7 @@
       <div class="cont-title">{{ language.puzzleEventTasks }}</div>
       <div class="body">
         <div class="table-content">
-          <div class="task-bg" v-for="(task, idx) in tasks" :key="'task-'+idx">
+          <div :class="task.status ? 'task-bg' : 'task-bg-completed'" v-for="(task, idx) in tasks" :key="'task-'+idx">
             <div class="tip"></div>
             <div class="desc">{{ task.desc}}</div>
             <div class="task-btn" :class="task.status ? 'task-btn-action' : 'task-btn-completed'" @click="handleTaskClick(idx)">
@@ -16,6 +16,7 @@
           </div>
         </div>
       </div>
+      <div class="footer-tip">{{ language.puzzleEventTasksTip }}</div>
     </div>
     <img
       class="close"
@@ -58,7 +59,7 @@ export default {
       const s = this.$store.state.puzzleTasksStatus;
       return [
         { desc: this.language.puzzleEventDailyCheckin, action: this.language.puzzleEventGo, claim: this.language.puzzleEventClaim, status: s.checkIn },
-        { desc: this.language.puzzleEventGoToFBGroups, action: this.language.puzzleEventGo, claim: this.language.puzzleEventClaim, status: s.shareFBGroup },
+        // { desc: this.language.puzzleEventGoToFBGroups, action: this.language.puzzleEventGo, claim: this.language.puzzleEventClaim, status: s.shareFBGroup },
         { desc: this.language.puzzleEventDailyVisitRecharge, action: this.language.puzzleEventGo, claim: this.language.puzzleEventClaim, status: s.visitRecharge },
         { desc: this.language.puzzleEventShareWebEvent, action: this.language.puzzleEventShare, claim: this.language.puzzleEventClaim, status: s.shareEvent },
       ];
@@ -141,8 +142,8 @@ export default {
 <style scoped lang="scss">
 .pc-home{
   .puzzle-tasks-dialog {
-    width: 1389px;
-    height: 771px;
+    width: 1633px;
+    height: 867px;
     background: url("~@/assets/pc/common/puzzle/pop/dialog-bg.png") no-repeat center;
     background-size: 100% 100%;
     position: relative;
@@ -150,9 +151,10 @@ export default {
       .cont-title {
         color: #402915;
         font-size: 42px;
+        height: 50px;
         font-weight: 500;
         text-align: center;
-        margin-top: 40px;
+        margin-top: 160px;
       }
       .body {
         .table-content {
@@ -165,11 +167,23 @@ export default {
           flex-wrap: nowrap;
           justify-content: center;
           .task-bg{
-            margin-top: 10px;
+            margin-top: 30px;
             display: flex;
-            width: 1135px;
-            height: 139px;
+            width: 1202px;
+            height: 124px;
             background: url("~@/assets/pc/common/puzzle/pop/task-bg.png") no-repeat center;
+            background-size: 100% 100%;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: flex-start;
+          }
+          .task-bg-completed{
+            margin-top: 30px;
+            display: flex;
+            width: 1202px;
+            height: 124px;
+            background: url("~@/assets/pc/common/puzzle/pop/task-bg-completed.png") no-repeat center;
             background-size: 100% 100%;
             flex-direction: row;
             flex-wrap: nowrap;
@@ -180,25 +194,26 @@ export default {
             margin-left: 25px;
             width: 48px;
             height: 49px;
-            background: url("~@/assets/pc/common/puzzle/pop/tip.png") no-repeat center;
-            background-size: 100% 100%;
+            //background: url("~@/assets/pc/common/puzzle/pop/tip.png") no-repeat center;
+            //background-size: 100% 100%;
           }
           .desc{
             display: flex;
-            margin-left: 25px;
-            width: 700px;
+            margin-left: 55px;
+            width: 770px;
             flex-direction: row;
             flex-wrap: nowrap;
             justify-content: flex-start;
             align-items: center;
-            font-size: 30px;
-            color: #ffedd9;
+            font-size: 28px;
+            font-weight: 500;
+            color: #76450a;
             text-align: left;
           }
           .task-btn{
             margin-left: 25px;
-            width: 241px;
-            height: 88px;
+            width: 247px;
+            height: 83px;
             font-size: 39px;
             font-weight: bold;
             border: none;
@@ -213,10 +228,10 @@ export default {
             color: #ffedd9;
           }
           .task-btn-completed {
-            text-shadow: #b0aba6 2px 0 2px,#b0aba6 -2px 0 2px,#b0aba6 0 -2px 2px,#b0aba6 0 2px 2px;
-            background: url("~@/assets/pc/common/puzzle/pop/completed-button-bg.png") no-repeat center;
-            background-size: 100% 100%;
-            color: #ffedd9;
+            text-shadow: #f0d0a5 2px 0 2px,#f0d0a5 -2px 0 2px,#f0d0a5 0 -2px 2px,#f0d0a5 0 2px 2px;
+            //background: url("~@/assets/pc/common/puzzle/pop/completed-button-bg.png") no-repeat center;
+            //background-size: 100% 100%;
+            color: #8a6242;
             cursor: default!important;
           }
         }
@@ -224,12 +239,17 @@ export default {
           padding-right: 0rem !important;
         }
       }
+      .footer-tip{
+        margin-top: 20px;
+        font-size: 27px;
+        color: #76450a;
+      }
     }
     .close {
-      width: 67px;
-      height: 67px;
+      width: 79px;
+      height: 99px;
       position: absolute;
-      bottom: -80px;
+      bottom: -60px;
       left: 50%;
       transform: translateX(-50%);
     }

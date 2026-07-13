@@ -14,13 +14,13 @@
         <!--预加载高亮效果-->
         <img style="display: none" src="~@/assets/pc/common/1/event-btn-hover.png">
         <a href="#page2"><div class="event1-btn">{{ language.module1Title }}</div></a>
-<!--        <a href="#puzzle-page">-->
-<!--          <div class="puzzle-btn" :class="'puzzle-event-btn-' + this.$store.state.lang">{{ language.puzzleEventBtnName }}</div>-->
-<!--        </a>-->
         <a href="#recharge-page">
           <div class="event2-btn" :class="'recharge-event-btn-' + this.$store.state.lang">{{ language.rechargeButtonName }}</div>
         </a>
-        <a href="#page3"><div class="event3-btn">{{ language.module2Title }}</div></a>
+        <a href="#puzzle-page">
+          <div class="event3-btn" :class="'puzzle-event-btn-' + this.$store.state.lang">{{ language.puzzleEventBtnName }}</div>
+        </a>
+<!--        <a href="#page3"><div class="event3-btn">{{ language.module2Title }}</div></a>-->
 <!--        <a href="#recharge-lottery-page"><div class="event2-btn">{{ language.rechargeGiftEventBtnName }}</div></a>-->
 <!--        <a href="#thank-you-page"><div class="event2-btn">{{ language.thankYouEventBtnName }}</div></a>-->
       </div>
@@ -64,7 +64,7 @@ export default {
 <style scoped lang="scss">
 .page1 {
   position: relative;
-  height: 920px;
+  height: 1020px;
   width: 1920px;
   display: flex;
   flex-direction: column;
@@ -80,7 +80,7 @@ export default {
 
     img {
       display: block;
-      width: 160px;
+      width: 159px;
       height: auto;
     }
   }
@@ -94,9 +94,9 @@ export default {
     align-items: center;
   }
   .tit {
-    margin-top: 495px;
+    margin-top: 560px;
     width: auto;
-    height: 275px;
+    height: 314px;
   }
   .btns{
     color: #ffffff;
@@ -183,11 +183,11 @@ export default {
       line-height: 30px;
     }
     .event1-btn{
-      font-size: 32px;
+      font-size: 30px;
       text-transform: uppercase;
       cursor: pointer;
-      width: 459px;
-      height: 162px;
+      width: 432px;
+      height: 120px;
       line-height: 32px;
       display: flex;
       flex-direction: row;
@@ -197,16 +197,16 @@ export default {
       align-items: center;
       background: url("~@/assets/pc/common/1/event1-btn.png") no-repeat center;
       background-size: 100% 100%;
-      text-shadow: #537ebe 4px 0 4px,#537ebe -4px 0 4px,#537ebe 0 -4px 4px,#537ebe 0 4px 4px;
+      //text-shadow: #537ebe 4px 0 4px,#537ebe -4px 0 4px,#537ebe 0 -4px 4px,#537ebe 0 4px 4px;
       padding: 0 10px;
-      color: #ffffff;
+      color: #582e09;
     }
     .event2-btn{
       font-size: 32px;
       text-transform: uppercase;
       cursor: pointer;
-      width: 497px;
-      height: 135px;
+      width: 407px;
+      height: 127px;
       line-height: 32px;
       display: flex;
       flex-direction: row;
@@ -216,16 +216,16 @@ export default {
       align-items: center;
       background: url("~@/assets/pc/common/1/event2-btn.png") no-repeat center;
       background-size: 100% 100%;
-      text-shadow: #009980 4px 0 4px,#009980 -4px 0 4px,#009980 0 -4px 4px,#009980 0 4px 4px;
+      //text-shadow: #009980 4px 0 4px,#009980 -4px 0 4px,#009980 0 -4px 4px,#009980 0 4px 4px;
       padding: 0 10px 5px 10px;
-      color: #ffffff;
+      color: #582e09;
     }
     .event3-btn{
       font-size: 32px;
       text-transform: uppercase;
       cursor: pointer;
-      width: 431px;
-      height: 128px;
+      width: 399px;
+      height: 120px;
       line-height: 32px;
       display: flex;
       flex-direction: row;
@@ -235,9 +235,9 @@ export default {
       align-items: center;
       background: url("~@/assets/pc/common/1/event3-btn.png") no-repeat center;
       background-size: 100% 100%;
-      text-shadow: #de6049 4px 0 4px,#de6049 -4px 0 4px,#de6049 0 -4px 4px,#de6049 0 4px 4px;
+      //text-shadow: #de6049 4px 0 4px,#de6049 -4px 0 4px,#de6049 0 -4px 4px,#de6049 0 4px 4px;
       padding: 0 10px 10px 10px;
-      color: #ffffff;
+      color: #582e09;
     }
     //.event1-btn:hover{
     //  cursor: pointer;

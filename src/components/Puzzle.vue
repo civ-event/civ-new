@@ -76,7 +76,7 @@ export default {
     Notification
   },
   props: {
-    boardPx: { type: Number, default: 584 }, // PC 棋盘尺寸（px）
+    boardPx: { type: Number, default: 539 }, // PC 棋盘尺寸（px）
     boardRem: { type: Number, default: 2.62 }, // WAP 棋盘尺寸（rem），默认 2.62rem（一般 1rem=100px 对应 262px）
     fragmentsPx: { type: Number, default: 180 }, // 背包碎片尺寸（px）
     fragmentsRem: { type: Number, default: 0.75 }, // 背包碎片尺寸（rem）
@@ -130,12 +130,14 @@ export default {
           require('@/assets/wap/common/puzzle/pp1.png'),
           require('@/assets/wap/common/puzzle/pp2.png'),
           require('@/assets/wap/common/puzzle/pp3.png'),
+          require('@/assets/wap/common/puzzle/pp4.png'),
         ]
       }
       return [
         require('@/assets/pc/common/puzzle/pp1.png'),
         require('@/assets/pc/common/puzzle/pp2.png'),
         require('@/assets/pc/common/puzzle/pp3.png'),
+        require('@/assets/pc/common/puzzle/pp4.png'),
       ]
     },
     //完成关卡后的图片
@@ -145,12 +147,14 @@ export default {
           require('@/assets/wap/common/puzzle/pp1_all.png'),
           require('@/assets/wap/common/puzzle/pp2_all.png'),
           require('@/assets/wap/common/puzzle/pp3_all.png'),
+          require('@/assets/wap/common/puzzle/pp4_all.png'),
         ]
       }
       return [
         require('@/assets/pc/common/puzzle/pp1_all.png'),
         require('@/assets/pc/common/puzzle/pp2_all.png'),
         require('@/assets/pc/common/puzzle/pp3_all.png'),
+        require('@/assets/pc/common/puzzle/pp4_all.png'),
       ]
     },
     /**
@@ -330,7 +334,8 @@ export default {
      * @returns {boolean} 是否已放满 3x3
      */
     levelCompleted(level) {
-      return this.placed[level].length === GRID * GRID
+      const arr = this.placed[level]
+      return Array.isArray(arr) && arr.length === GRID * GRID
     },
     /**
      * 判断某格子是否已被成功放置
@@ -339,14 +344,15 @@ export default {
      * @returns {boolean}
      */
     isPlaced(level, idx) {
-      return this.placed[level].includes(idx)
+      const arr = this.placed[level]
+      return Array.isArray(arr) && arr.includes(idx)
     },
     /**
      * 发放一个未拥有且未放置的随机拼图块到背包
      */
     awardPiece() {
       const candidates = []
-      for (let l = 0; l < 3; l++) {
+      for (let l = 0; l < 4; l++) {
         for (let i = 0; i < GRID * GRID; i++) {
           const key = `${l}-${i}`
           if (!this.owned.includes(key) && !this.placed[l].includes(i)) {
@@ -503,17 +509,18 @@ export default {
     justify-content: flex-start;
     .puzzle-bg{
       margin-left: -40px;
-      width: 1476px;
-      height: 778px;
+      margin-bottom: 10px;
+      width: 1530px;
+      height: 801px;
       background: url("~@/assets/pc/common/puzzle/puzzle-bg.png") no-repeat center;
       background-size: 100% 100%;
       position: relative;
       .puzzle-stage {
         position: absolute;
-        top: 66px;
-        left: 22px;
+        top: 90px;
+        left: 9px;
         color: #744114;
-        width: 251px;
+        width: 265px;
         height: 55px;
         font-size: 53px;
         font-weight: bold;
@@ -530,8 +537,8 @@ export default {
         flex-wrap: nowrap;
         justify-content: center;
         align-items: center;
-        margin-left: 40px;
-        margin-top: 40px;
+        margin-left: 86px;
+        margin-top: 42px;
         .puzzle-pre{
           cursor: pointer;
           width: 132px;
@@ -540,7 +547,7 @@ export default {
           background-size: 100% 100%;
         }
         .content {
-          margin: 0 55px;
+          margin: 83px 55px;
           max-width: 7.5rem;
           display: flex;
           gap: 20px;
@@ -548,13 +555,13 @@ export default {
           flex-direction: column;
           align-items: center;
           .board-wrap {
-            width: 680px;
-            height: 680px;
+            width: 690px;
+            height: 539px;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: url("~@/assets/pc/common/puzzle/board-wrap.png") no-repeat center;
-            background-size: 100% 100%;
+            //background: url("~@/assets/pc/common/puzzle/board-wrap.png") no-repeat center;
+            //background-size: 100% 100%;
           }
           .board {
             position: relative;
@@ -632,29 +639,29 @@ export default {
       }
     }
     .puzzle-btn-area{
-      margin-top: -100px;
+      //margin-top: 0px;
       display: flex;
       flex-direction: row;
       align-items: flex-start;
       justify-content: center;
-      width: 1801px;
-      height: 346px;
+      width: 1868px;
+      height: 323px;
       background: url("~@/assets/pc/common/puzzle/puzzle-btn-area.png") no-repeat center;
       background-size: 100% 100%;
       .puzzle-btn{
-        margin-top: 135px;
+        margin: 65px 80px 0 80px;
         color: #402019;
         font-size: 30px;
         display: flex;
-        align-items: center;
+        //align-items: center;
         justify-content: center;
-        line-height: 32px;
+        line-height: 115px;
         font-weight: bold;
         text-transform: uppercase;
         padding-bottom: 10px;
         cursor: pointer;
-        width: 478px;
-        height: 109px;
+        width: 457px;
+        height: 98px;
         background-size: 100% 100%;
         background: url("~@/assets/pc/common/puzzle/puzzle-btn.png") no-repeat center;
         background-size: 100% 100%;
