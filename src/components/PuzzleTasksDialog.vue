@@ -219,7 +219,7 @@ export default {
             border: none;
             cursor: pointer;
             text-align: center;
-            line-height: 88px;
+            line-height: 83px;
           }
           .task-btn-action {
             text-shadow: #e58514 2px 0 2px,#e58514 -2px 0 2px,#e58514 0 -2px 2px,#e58514 0 2px 2px;
@@ -257,24 +257,23 @@ export default {
 }
 .mobile-home{
   .puzzle-tasks-dialog {
-    width: 7.21rem;
-    min-height: 4.34rem;
+    width: 6.87rem;
+    min-height: 3.65rem;
     background: url("~@/assets/wap/common/puzzle/pop/dialog-bg.png") no-repeat center;
     background-size: 100% 100%;
     position: relative;
     .cont {
-      width: 5.5rem;
-      margin: 0 auto;
       .cont-title {
-        margin-top: 0.1rem;
-        color: #875b3d;
-        font-size: 0.4rem;
-        font-weight: 500;
+        color: #76450a;
+        font-size: 0.18rem;
+        height: 0.25rem;
+        font-weight: bold;
         text-align: center;
-        height: 0.55rem;
+        margin-top: 0.65rem;
       }
       .body {
         .table-content {
+          //margin-top: 0.1rem;
           width: auto;
           display: flex;
           align-items: center;
@@ -283,10 +282,10 @@ export default {
           flex-wrap: nowrap;
           justify-content: center;
           .task-bg{
-            margin-top: 0.03rem;
+            margin-top: 0.1rem;
             display: flex;
-            width: 6.35rem;
-            height: 0.86rem;
+            width: 5.06rem;
+            height: 0.53rem;
             background: url("~@/assets/wap/common/puzzle/pop/task-bg.png") no-repeat center;
             background-size: 100% 100%;
             flex-direction: row;
@@ -294,35 +293,48 @@ export default {
             align-items: center;
             justify-content: flex-start;
           }
+          .task-bg-completed{
+            margin-top: 0.15rem;
+            display: flex;
+            width: 5.06rem;
+            height: 0.53rem;
+            background: url("~@/assets/wap/common/puzzle/pop/task-bg-completed.png") no-repeat center;
+            background-size: 100% 100%;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            align-items: center;
+            justify-content: flex-start;
+          }
           .tip{
-            margin-left: 0.25rem;
+            margin-left: 0.15rem;
             width: 0.24rem;
             height: 0.25rem;
-            background: url("~@/assets/wap/common/puzzle/pop/tip.png") no-repeat center;
-            background-size: 100% 100%;
+            //background: url("~@/assets/wap/common/puzzle/pop/tip.png") no-repeat center;
+            //background-size: 100% 100%;
           }
           .desc{
             display: flex;
-            margin-left: 0.1rem;
-            width: 4.1rem;
+            margin-left: 0.15rem;
+            width: 3.2rem;
             flex-direction: row;
             flex-wrap: nowrap;
             justify-content: flex-start;
             align-items: center;
             font-size: 0.12rem;
-            color: #ffedd9;
+            font-weight: 500;
+            color: #76450a;
             text-align: left;
           }
           .task-btn{
-            margin-left: 0.1rem;
-            width: 1.32rem;
-            height: 0.52rem;
+            margin-left: 0.15rem;
+            width: 1.04rem;
+            height: 0.35rem;
             font-size: 0.16rem;
             font-weight: bold;
             border: none;
             cursor: pointer;
             text-align: center;
-            line-height: 0.52rem;
+            line-height: 0.35rem;
           }
           .task-btn-action {
             text-shadow: #e58514 0.02rem 0 0.02rem,#e58514 -0.02rem 0 0.02rem,#e58514 0 -0.02rem 0.02rem,#e58514 0 0.02rem 0.02rem;
@@ -331,22 +343,26 @@ export default {
             color: #ffedd9;
           }
           .task-btn-completed {
-            text-shadow: #b0aba6 0.02rem 0 0.02rem,#b0aba6 -0.02rem 0 0.02rem,#b0aba6 0 -0.02rem 0.02rem,#b0aba6 0 0.02rem 0.02rem;
-            background: url("~@/assets/wap/common/puzzle/pop/completed-button-bg.png") no-repeat center;
-            background-size: 100% 100%;
-            color: #ffedd9;
+            text-shadow: #f0d0a5 0.02rem 0 0.02rem,#f0d0a5 -0.02rem 0 0.02rem,#f0d0a5 0 -0.02rem 0.02rem,#f0d0a5 0 0.02rem 0.02rem;
+            color: #8a6242;
+            cursor: default!important;
           }
         }
         & .scrollbox {
           padding-right: 0rem !important;
         }
       }
+      .footer-tip{
+        margin-top: 0.15rem;
+        font-size: 0.14rem;
+        color: #76450a;
+      }
     }
     .close {
-      width: 0.44rem;
-      height: 0.43rem;
+      width: 0.79rem;
+      height: 0.99rem;
       position: absolute;
-      top: 110%;
+      bottom: -1rem;
       left: 50%;
       transform: translateX(-50%);
     }

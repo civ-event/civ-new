@@ -738,7 +738,7 @@ export default {
     text-shadow: #9a6837 0.02rem 0 0.02rem, #9a6837 -0.02rem 0 0.02rem, #9a6837 0 -0.02rem 0.02rem, #9a6837 0 0.02rem 0.02rem;
     text-align: center;
     line-height: 0.75rem;
-    margin: 0.1rem auto 0.6rem auto;
+    margin: 0.1rem auto 0.3rem auto;
   }
   .expression-tip-bg{
     width: 100%;

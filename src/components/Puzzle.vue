@@ -77,9 +77,9 @@ export default {
   },
   props: {
     boardPx: { type: Number, default: 539 }, // PC 棋盘尺寸（px）
-    boardRem: { type: Number, default: 2.62 }, // WAP 棋盘尺寸（rem），默认 2.62rem（一般 1rem=100px 对应 262px）
+    boardRem: { type: Number, default: 2.3 }, // WAP 棋盘尺寸（rem），默认 2.62rem（一般 1rem=100px 对应 262px）
     fragmentsPx: { type: Number, default: 180 }, // 背包碎片尺寸（px）
-    fragmentsRem: { type: Number, default: 0.75 }, // 背包碎片尺寸（rem）
+    fragmentsRem: { type: Number, default: 1 }, // 背包碎片尺寸（rem）
   },
   data() {
     return {
@@ -685,18 +685,19 @@ export default {
     align-items: center;
     justify-content: flex-start;
     .puzzle-bg{
+      margin-top: 0.1rem;
       margin-left: -0.4rem;
-      width: 6.63rem;
-      height: 3.63rem;
+      width: 6.5rem;
+      height: 3.38rem;
       background: url("~@/assets/wap/common/puzzle/puzzle-bg.png") no-repeat center;
       background-size: 100% 100%;
       position: relative;
       .puzzle-stage {
         position: absolute;
-        top: 0.32rem;
+        top: 0.39rem;
         left: 0.1rem;
         color: #744114;
-        width: 1rem;
+        width: 1.05rem;
         height: 0.22rem;
         font-size: 0.2rem;
         font-weight: bold;
@@ -713,17 +714,17 @@ export default {
         flex-wrap: nowrap;
         justify-content: center;
         align-items: center;
-        margin-left: 0.14rem;
-        margin-top: 0.28rem;
+        margin-left: 0.4rem;
+        margin-top: 0.53rem;
         .puzzle-pre{
           cursor: pointer;
-          width: 0.57rem;
-          height: 0.57rem;
+          width: 0.69rem;
+          height: 0.69rem;
           background: url("~@/assets/wap/common/puzzle/pre.png") no-repeat center;
           background-size: 100% 100%;
         }
         .content {
-          margin: 0 0.3rem;
+          margin: 0 0.5rem;
           max-width: 7.5rem;
           display: flex;
           gap: 0.2rem;
@@ -731,13 +732,13 @@ export default {
           flex-direction: column;
           align-items: center;
           .board-wrap {
-            width: 2.99rem;
-            height: 3.01rem;
+            //width: 2.32rem;
+            //height: 2.32rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: url("~@/assets/wap/common/puzzle/board-wrap.png") no-repeat center;
-            background-size: 100% 100%;
+            //background: url("~@/assets/wap/common/puzzle/board-wrap.png") no-repeat center;
+            //background-size: 100% 100%;
           }
           .board {
             position: relative;
@@ -772,18 +773,19 @@ export default {
         }
         .puzzle-next{
           cursor: pointer;
-          width: 0.57rem;
-          height: 0.57rem;
+          width: 0.69rem;
+          height: 0.69rem;
           background: url("~@/assets/wap/common/puzzle/next.png") no-repeat center;
           background-size: 100% 100%;
         }
       }
     }
     .puzzle-bag {
+      margin-top: 0.05rem;
       display: flex;
       flex-direction: column;
       width: 6.1rem;
-      height: 0.75rem;
+      height: 1.05rem;
       .bag-list {
         width: 100%;
         position: relative;
@@ -810,17 +812,17 @@ export default {
       }
     }
     .puzzle-btn-area{
-      margin-top: -0.3rem;
+      //margin-top: -0.3rem;
       display: flex;
       flex-direction: row;
       align-items: flex-start;
       justify-content: center;
-      width: 7.05rem;
-      height: 1.36rem;
+      width: 6.46rem;
+      height: 1.12rem;
       background: url("~@/assets/wap/common/puzzle/puzzle-btn-area.png") no-repeat center;
       background-size: 100% 100%;
       .puzzle-btn{
-        margin-top: 0.52rem;
+        margin: 0.25rem 0.3rem 0 0.3rem;
         color: #402019;
         font-size: 0.12rem;
         display: flex;
@@ -831,8 +833,8 @@ export default {
         text-transform: uppercase;
         padding-bottom: 0.02rem;
         cursor: pointer;
-        width: 1.88rem;
-        height: 0.46rem;
+        width: 1.58rem;
+        height: 0.34rem;
         background-size: 100% 100%;
         background: url("~@/assets/wap/common/puzzle/puzzle-btn.png") no-repeat center;
         background-size: 100% 100%;

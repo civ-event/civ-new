@@ -1,13 +1,14 @@
 <template>
   <div class="puzzle-page" id="puzzle-page">
     <div class="tit-bg">
-      <div class="tit-left"></div>
-      <div>
-        <span class="gradient-text">{{ language.puzzleEventBtnName }}</span>
-      </div>
-      <div class="tit-right"></div>
+      <img class="tit" :src="titleUrl" alt="" />
+<!--      <div class="tit-left"></div>-->
+<!--      <div>-->
+<!--        <span class="gradient-text">{{ language.puzzleEventBtnName }}</span>-->
+<!--      </div>-->
+<!--      <div class="tit-right"></div>-->
     </div>
-    <div class="title-line"></div>
+<!--    <div class="title-line"></div>-->
     <div class="title-duration">{{ language.puzzleEventDurationTitle }}: {{ puzzleActivityTime }}</div>
     <Puzzle />
     <div class="milestone-box">
@@ -126,6 +127,15 @@ export default {
     puzzleActivityTime() {
       return this.$store.state.puzzleTime;
     },
+    titleUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/wap/" + this.$store.state.lang + "/puzzle/tit.png");
+      } catch (error) {
+        imagePath = require("@/assets/wap/en/puzzle/tit.png");
+      }
+      return imagePath;
+    },
     levelsCompletedCount() {
       return this.placed.filter(arr => Array.isArray(arr) && arr.length === 9).length;
     },
@@ -198,7 +208,7 @@ export default {
 <style scoped lang="scss">
 .mobile-home{
   .puzzle-page {
-    padding-top: 0.9rem;
+    padding-top: 0.1rem;
     .tit-bg{
       display: flex;
       width: 100%;
@@ -207,6 +217,10 @@ export default {
       justify-content: center;
       align-items: center;
       flex-direction: row;
+      .tit {
+        width: 5.01rem;
+        height: 0.76rem;
+      }
       .tit-left{
         width: 1.06rem;
         height: 0.37rem;
@@ -242,7 +256,7 @@ export default {
     }
     .title-duration{
       margin: 0.1rem auto 0 auto;
-      font-size: 0.12rem;
+      font-size: 0.13rem;
       color: #60350b;
       font-weight: 500;
     }
