@@ -671,16 +671,22 @@ export default {
     font-weight: bold;
     font-size: 0.2rem;
     color: #642404;
+    margin-left: 2.8rem;
     //margin-top: 0.15rem;
     text-transform: uppercase;
     .recharged-total{
-      height: 0.3rem;
+      margin-left: 0.15rem;
       display: flex;
       flex-direction: row;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
-      color: #ffffe4;
+      color: #624130;
+      width: 1.41rem;
+      height: 0.59rem;
+      background-image: url("~@/assets/wap/common/recharge/recharged-bg.png");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
       i{
         margin: 0 0.05rem;
         width: 0.19rem;
@@ -704,7 +710,7 @@ export default {
     font-weight: 500;
     text-transform: uppercase;
     white-space: pre-wrap;
-    //margin-top: 0.2rem;
+    margin-top: 0.25rem;
     color: #642404;
     a{
       text-decoration: underline;
@@ -755,11 +761,11 @@ export default {
       flex-direction: column;
       align-items: center;
       .expression-img{
-        width: 5.14rem;
+        width: 4.71rem;
         height: auto;
       }
       .skin-img{
-        width: 4.82rem;
+        width: 7.5rem;
         height: auto;
       }
       .expression-close{

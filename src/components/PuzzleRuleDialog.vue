@@ -1,6 +1,5 @@
 <template>
   <div class="puzzle-rule-dialog" v-if="$store.state.showPuzzleRuleDialog">
-    <div class="dialog-border"></div>
     <div class="cont">
       <div class="cont-title">{{ language.puzzleEventInstructionsTitle }}</div>
       <div class="cont-line"></div>
@@ -11,7 +10,7 @@
               {{ language.module1SigninEventDurationTitle }}
             </div>
             <div class="rule-duration">
-              <div class="defalut-text">{{ language.puzzleEventDuration1 }}</div>
+<!--              <div class="defalut-text">{{ language.puzzleEventDuration1 }}</div>-->
               <div class="highlight-text">{{ puzzleActivityTime }}</div>
             </div>
             <div class="rule-title">{{ language.puzzleEventConditionTitle }}</div>
@@ -51,7 +50,7 @@
     </div>
     <img
       class="close"
-      :src="require('@/assets/wap/common/pop/menu/close.png')"
+      :src="require('@/assets/wap/common/pop/rule/close.png')"
       alt=""
       @click="handleClose"
     />
@@ -96,18 +95,11 @@ export default {
 <style scoped lang="scss">
 .puzzle-rule-dialog {
   position: relative;
-  width: 7.17rem;
-  height: 8.4rem;
-  padding-bottom: 1rem;
-  border: 0.02rem solid #7e5504;
-  background: #f5e5d2;
-  .dialog-border{
-    margin: 0.07rem;
-    position: absolute;
-    width: 6.99rem;
-    height: 9.2rem;
-    border: 0.02rem solid #7a5c23;
-  }
+  width: 6.19rem;
+  height: 8.25rem;
+  background: url("~@/assets/wap/common/pop/rule/rule-dailog-bg.png") no-repeat center;
+  background-size: cover;
+  padding: 0.25rem;
   .cont {
     white-space: pre-line;
     display: flex;
@@ -116,21 +108,21 @@ export default {
     justify-content: center;
     align-items: center;
     .cont-title {
-      font-weight: bold;
-      margin-top: 0.64rem;
-      font-size: 0.4rem;
-      color: #682f12;
       text-transform: uppercase;
+      font-weight: bold;
+      margin-top: 0.4rem;
+      font-size: 0.38rem;
+      color: #a66948;
     }
     .cont-line{
-      width: 4.78rem;
-      height: 0.2rem;
+      width: 2.57rem;
+      height: 0.11rem;
       background: url("~@/assets/wap/common/pop/rule/rule-dailog-line.png") no-repeat center;
       background-size: cover;
     }
     .cont-rule {
-      height: 7.3rem;
-      margin: 0 0.2rem;
+      height: 6.8rem;
+      margin: 0.2rem 0.2rem;
       .content {
         white-space: pre;
         display: flex;
@@ -140,7 +132,7 @@ export default {
         justify-content: center;
         font-weight: 500;
         .rule-title {
-          background: #833d33;
+          background: #d19f70;
           color: #ffffff;
           border-radius: 0.2rem;
           font-size: 0.22rem;
@@ -150,15 +142,15 @@ export default {
           height: 0.41rem;
           padding: 0 0.2rem;
           margin-top: 0.2rem;
-          margin-bottom: 0.2rem;
+          margin-bottom: 0.1rem;
         }
         .rule-duration {
           display: flex;
-          flex-direction: row;
+          flex-direction: column;
           flex-wrap: nowrap;
           justify-content: center;
           align-items: center;
-          height: 0.3rem;
+          height: 0.6rem;
           line-height: 0.39rem;
         }
         .rule-condition {
@@ -181,26 +173,26 @@ export default {
           font-size: 0.22rem;
           line-height: 0.39rem;
           white-space: pre-wrap;
-          color: #450012;
+          color: #906b46;
           text-align: left;
           .pay-link{
             text-decoration: underline;
-            color: #450012;
+            color: #906b46;
           }
           .pay-link:hover{
-            color: #450012;
+            color: #906b46;
           }
           .pay-link:visited{
-            color: #450012;
+            color: #906b46;
           }
           .pay-link:link{
-            color: #450012;
+            color: #906b46;
           }
         }
         .highlight-text {
           font-size: 0.21rem;
           line-height: 0.39rem;
-          color: #b70441;
+          color: #ce9629;
         }
       }
     }
@@ -210,8 +202,8 @@ export default {
     left: 50%;
     transform: translateX(-50%);
     top: 102%;
-    width: 0.75rem;
-    height: 0.75rem;
+    width: 0.53rem;
+    height: 0.55rem;
   }
 }
 </style>
