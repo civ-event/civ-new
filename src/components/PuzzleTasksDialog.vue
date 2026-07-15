@@ -29,6 +29,7 @@
 
 <script>
 import { mapGetters } from "vuex";
+import { callBridgeReady, BridgeMethod } from "@/utils/jsBridge";
 
 export default {
   name: "PuzzleTasksDialog",
@@ -63,6 +64,10 @@ export default {
         { desc: this.language.puzzleEventDailyVisitRecharge, action: this.language.puzzleEventGo, claim: this.language.puzzleEventClaim, status: s.visitRecharge },
         { desc: this.language.puzzleEventShareWebEvent, action: this.language.puzzleEventShare, claim: this.language.puzzleEventClaim, status: s.shareEvent },
       ];
+    },
+    isNativeApp() {
+      const os = this.$store.state.urlParams.os;
+      return os === "android" || os === "ios";
     },
     iphoneShareFB(){
       return this.isMobileSafari() && this.$store.state.ismobile;
@@ -118,7 +123,11 @@ export default {
       } else if (idx === 1) {
         if (!this.clickedVisitRecharge && this.payUrl) {
           this.$store.dispatch('reportEvent', 'go_recharge_click');
-          window.open(this.payUrl, '_blank');
+          if (this.isNativeApp) {
+            callBridgeReady(BridgeMethod.OPEN_EXTERNAL_URL, this.payUrl);
+          } else {
+            window.open(this.payUrl, '_blank');
+          }
           this.clickedVisitRecharge = true;
         }
       } else if (idx === 2) {

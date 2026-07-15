@@ -379,10 +379,10 @@ export default {
       .gift-shake {
         animation: shake 1s infinite;
       }
-      .gift-disabled {
-        filter: grayscale(100%) brightness(0.9);
-        opacity: 0.7;
-      }
+      //.gift-disabled {
+      //  filter: grayscale(100%) brightness(0.9);
+      //  opacity: 0.7;
+      //}
       .puzzle-1-achieved {
         left: 195px;
         background: url("~@/assets/pc/common/puzzle/puzzle-box-achieved1.png") no-repeat;

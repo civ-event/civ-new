@@ -242,7 +242,7 @@ export default {
 
   .nav {
     height: 0.85rem;
-    width: 100vw;
+    width: 7.5rem;
     background: #875b3f;
     z-index: 999;
     position: fixed;

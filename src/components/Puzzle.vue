@@ -826,9 +826,9 @@ export default {
         color: #402019;
         font-size: 0.12rem;
         display: flex;
-        align-items: center;
+        //align-items: center;
         justify-content: center;
-        line-height: 0.35rem;
+        line-height: 0.39rem;
         font-weight: bold;
         text-transform: uppercase;
         padding-bottom: 0.02rem;

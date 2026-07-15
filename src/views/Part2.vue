@@ -539,7 +539,7 @@ export default {
           font-size: 0.12rem;
           font-weight: bold;
           position: absolute;
-          top: 0.02rem;
+          top: 0.04rem;
           left: 0.33rem;
           width: 0.6rem;
           height: 0.2rem;

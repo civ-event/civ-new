@@ -307,61 +307,61 @@ export default {
         position: absolute;
         top: 0.55rem;
         display: block;
-        width: 0.9rem;
-        height: 0.77rem;
+        width: 0.76rem;
+        height: 0.7rem;
         background-size: cover;
       }
       .gift-shake {
         animation: shake 1s infinite;
       }
       .gift-disabled {
-        filter: grayscale(100%) brightness(0.9);
-        opacity: 0.7;
+        //filter: grayscale(100%) brightness(0.9);
+        //opacity: 0.7;
       }
       .puzzle-1-achieved {
-        left: 1.0rem;
-        background: url("~@/assets/wap/common/puzzle/puzzle-box.png") no-repeat;
+        left: 1.1rem;
+        background: url("~@/assets/wap/common/puzzle/puzzle-box-achieved1.png") no-repeat;
         background-size: cover;
       }
       .puzzle-2-achieved {
-        left: 2.4rem;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        left: 2.5rem;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box-achieved2.png") no-repeat;
         background-size: cover;
       }
       .puzzle-3-achieved {
-        left: 3.8rem;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
-        background-size: cover;
-      }
-      .puzzle-1 {
-        left: 1.0rem;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
-        background-size: cover;
-      }
-      .puzzle-2 {
-        left: 2.4rem;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
-        background-size: cover;
-      }
-      .puzzle-3 {
-        left: 3.8rem;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        left: 4.05rem;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box-achieved3.png") no-repeat;
         background-size: cover;
       }
       .puzzle-4-achieved {
-        right: -0.5rem;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        right: -0.6rem;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box-achieved4.png") no-repeat;
+        background-size: cover;
+      }
+      .puzzle-1 {
+        left: 1.1rem;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box1.png") no-repeat;
+        background-size: cover;
+      }
+      .puzzle-2 {
+        left: 2.5rem;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box2.png") no-repeat;
+        background-size: cover;
+      }
+      .puzzle-3 {
+        left: 4.05rem;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box3.png") no-repeat;
         background-size: cover;
       }
       .puzzle-4 {
-        right: -0.5rem;
-        background: url("~@/assets/pc/common/puzzle/puzzle-box.png") no-repeat;
+        right: -0.6rem;
+        background: url("~@/assets/pc/common/puzzle/puzzle-box4.png") no-repeat;
         background-size: cover;
       }
       .puzzle-pro-gray {
         margin-top: 1.35rem;
-        width: 5.71rem;
-        height: 0.21rem;
+        width: 5.92rem;
+        height: 0.17rem;
         background: url("~@/assets/wap/common/puzzle/pro.png") no-repeat center;
         background-size: cover;
         position: relative;
@@ -369,8 +369,8 @@ export default {
           position: absolute;
           top: 0;
           left: 0;
-          width: 5.71rem;
-          height: 0.21rem;
+          width: 5.92rem;
+          height: 0.17rem;
           background: url("~@/assets/wap/common/puzzle/achieved.png");
           background-size: 0% 100%;
           background-repeat: no-repeat;
@@ -387,10 +387,10 @@ export default {
         font-weight: 700;
         text-align: center;
       }
-      .puzzle-text-1 { left: 1.1rem; transform: translateX(-0.1rem); }
-      .puzzle-text-2 { left: 2.5rem; transform: translateX(-0.1rem); }
-      .puzzle-text-3 { left: 3.9rem; transform: translateX(-0.1rem); }
-      .puzzle-text-4 { right: -0.3rem; }
+      .puzzle-text-1 { left: 1.2rem; transform: translateX(-0.1rem); }
+      .puzzle-text-2 { left: 2.6rem; transform: translateX(-0.1rem); }
+      .puzzle-text-3 { left: 4.1rem; transform: translateX(-0.1rem); }
+      .puzzle-text-4 { right: -0.5rem; }
       .puzzle-popup {
         position: absolute;
         top: -0.15rem;
@@ -431,7 +431,7 @@ export default {
             .gift-img4{
               width: 0.32rem;
               height: 0.32rem;
-              background: url("~@/assets/wap/common/puzzle/puzzle-completed-reward3.png") no-repeat center;
+              background: url("~@/assets/wap/common/puzzle/puzzle-completed-reward4.png") no-repeat center;
               background-size: cover;
             }
             .gift-text{
@@ -450,9 +450,9 @@ export default {
           }
         }
       }
-      .popup-1 { left: 0.6rem; }
-      .popup-2 { left: 2rem; }
-      .popup-3 { left: 3.4rem; }
+      .popup-1 { left: 0.65rem; }
+      .popup-2 { left: 2.05rem; }
+      .popup-3 { left: 3.6rem; }
       .popup-4 { right: -0.8rem; }
     }
   }

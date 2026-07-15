@@ -154,40 +154,40 @@ export default {
       background-size: 100% 100%;
       text-shadow: none;
     }
-    .recharge-event-btn-zh{
-      font-size: 35px;
-      line-height: 28px;
-    }
-    .recharge-event-btn-en{
-      font-size: 35px;
-      line-height: 30px;
-    }
-    .recharge-event-btn-de{
-      font-size: 30px;
-      line-height: 30px;
-     }
-    .recharge-event-btn-fr{
-      font-size: 34px;
-      line-height: 30px;
-    }
-    .recharge-event-btn-ru{
-      font-size: 34px;
-      line-height: 30px;
-    }
-    .recharge-event-btn-pt{
-      font-size: 34px;
-      line-height: 30px;
-    }
-    .recharge-event-btn-es{
-      font-size: 36px;
-      line-height: 30px;
-    }
+    //.recharge-event-btn-zh{
+    //  font-size: 35px;
+    //  line-height: 28px;
+    //}
+    //.recharge-event-btn-en{
+    //  font-size: 34px;
+    //  line-height: 30px;
+    //}
+    //.recharge-event-btn-de{
+    //  font-size: 34px;
+    //  line-height: 30px;
+    // }
+    //.recharge-event-btn-fr{
+    //  font-size: 34px;
+    //  line-height: 30px;
+    //}
+    //.recharge-event-btn-ru{
+    //  font-size: 34px;
+    //  line-height: 30px;
+    //}
+    //.recharge-event-btn-pt{
+    //  font-size: 34px;
+    //  line-height: 30px;
+    //}
+    //.recharge-event-btn-es{
+    //  font-size: 34px;
+    //  line-height: 30px;
+    //}
     .event1-btn{
-      font-size: 30px;
+      font-size: 34px;
       text-transform: uppercase;
       cursor: pointer;
-      width: 432px;
-      height: 120px;
+      width: 412px;
+      height: 110px;
       line-height: 32px;
       display: flex;
       flex-direction: row;
@@ -198,15 +198,15 @@ export default {
       background: url("~@/assets/pc/common/1/event1-btn.png") no-repeat center;
       background-size: 100% 100%;
       //text-shadow: #537ebe 4px 0 4px,#537ebe -4px 0 4px,#537ebe 0 -4px 4px,#537ebe 0 4px 4px;
-      padding: 0 10px;
+      padding: 0 10px 10px 10px;
       color: #582e09;
     }
     .event2-btn{
-      font-size: 32px;
+      font-size: 34px;
       text-transform: uppercase;
       cursor: pointer;
-      width: 407px;
-      height: 127px;
+      width: 387px;
+      height: 117px;
       line-height: 32px;
       display: flex;
       flex-direction: row;
@@ -217,15 +217,15 @@ export default {
       background: url("~@/assets/pc/common/1/event2-btn.png") no-repeat center;
       background-size: 100% 100%;
       //text-shadow: #009980 4px 0 4px,#009980 -4px 0 4px,#009980 0 -4px 4px,#009980 0 4px 4px;
-      padding: 0 10px 5px 10px;
+      padding: 0 10px 10px 10px;
       color: #582e09;
     }
     .event3-btn{
-      font-size: 32px;
+      font-size: 34px;
       text-transform: uppercase;
       cursor: pointer;
-      width: 399px;
-      height: 120px;
+      width: 379px;
+      height: 110px;
       line-height: 32px;
       display: flex;
       flex-direction: row;
@@ -255,7 +255,7 @@ export default {
     //  text-shadow: none;
     //}
     .puzzle-btn{
-      font-size: 35px;
+      font-size: 34px;
       text-transform: uppercase;
       cursor: pointer;
       width: 465px;
@@ -289,7 +289,7 @@ export default {
       padding: 0 30px;
     }
     .puzzle-event-btn-es{
-      font-size: 38px!important;
+      font-size: 34px!important;
       line-height: 34px;
     }
     //.event2-btn{
