@@ -1,11 +1,11 @@
 <template>
   <div class="page2" id="page2">
     <div class="tit-bg">
-        <!-- <img class="tit" :src="titleUrl" alt="" /> -->
+         <img class="tit" :src="titleUrl" alt="" />
 <!--       <div class="tit-left"></div>-->
-       <div>
-         <span class="gradient-text">{{ language.module1Title }}</span>
-       </div>
+<!--       <div>-->
+<!--         <span class="gradient-text">{{ language.module1Title }}</span>-->
+<!--       </div>-->
 <!--       <div class="tit-right"></div>-->
     </div>
 <!--     <div class="underline">-->
@@ -15,7 +15,7 @@
       {{ language.module1ActivityTime}}{{module1ActivityTime}}
     </h6>
     <div class="pic" id="pic">
-      <div class="pic-border"></div>
+<!--      <div class="pic-border"></div>-->
       <image-carousel
         :images="carouselImages"
         :interval="5000"
@@ -23,38 +23,52 @@
       <div class="current-time">{{language.module1CurrentTime}} {{ $store.state.currentTime }}</div>
     </div>
     <h6 class="record" @click="$store.dispatch('openSignRocord');">{{ language.module1Record }}</h6>
-    <div class="reward-title">
+    <img
+      class="reward-title"
+      :src="rewardTitleUrl"
+      alt=""
+    />
+<!--    <div class="reward-title">-->
 <!--      <div class="reward-title-left"></div>-->
-      <div class="reward-title-bg"><span class="gradient-text">{{ language.module1RewardTitle}}</span></div>
+<!--      <div class="reward-title-bg"><span class="gradient-text">{{ language.module1RewardTitle}}</span></div>-->
 <!--      <div class="reward-title-right"></div>-->
-    </div>
+<!--    </div>-->
 <!--    <div class="reward-line"/>-->
     <div class="daily-sign-in-box">
       <div class="daily-sign-in-area">
-          <div class="sign-in-bg" v-for="(item, index) in [1,2,3,4,5,6,7,8,9,10]" :key="index" :style="{ backgroundImage: 'url(' + signInDayBg(item) + ')' }">
-            <template v-if="!isTest">
-              <div class="sign-hover" @click="$store.dispatch('checkIn', item)" v-if="!$store.state.isCheckInToday && item === $store.state.checkInTodayType"></div>
-            </template>
-            <template v-else>
-              <div class="sign-hover" @click="$store.dispatch('checkIn', item)" ></div>
-            </template>
+          <div class="sign-in-wrapper" v-for="(item, index) in [1,2,3,4,5,6,7,8,9,10]" :key="index">
+            <div class="sign-in-bg" :class="{ 'is-gray': item <= $store.state.checkInTotal }" :style="{ backgroundImage: 'url(' + signInDayBg(item) + ')' }">
+              <template v-if="!isTest">
+                <div class="sign-hover" @click="$store.dispatch('checkIn', item)" v-if="!$store.state.isCheckInToday && item === $store.state.checkInTodayType"></div>
+              </template>
+              <template v-else>
+                <div class="sign-hover" @click="$store.dispatch('checkIn', item)" ></div>
+              </template>
+              <div class="daily-title" :class="[1, 5, 9, 10].includes(item) ? 'daily-title-yellow' : 'daily-title-green'">
+                {{ language["module1Day" + item + "Title"] }}
+              </div>
+              <div class="rewards">
+                {{ language["module1Day" + item + "Reward"] }}
+              </div>
+            </div>
             <div class="signed-in" v-if="item <= $store.state.checkInTotal"></div>
-            <div class="daily-title" :class="[1, 5, 9, 10].includes(item) ? 'daily-title-yellow' : 'daily-title-green'">
-              {{ language["module1Day" + item + "Title"] }}
-            </div>
-            <div class="rewards">
-              {{ language["module1Day" + item + "Reward"] }}
-            </div>
           </div>
       </div>
     </div>
     <div class="accumulated-reword-box">
-      <div class="accumulated-reword-title">
+<!--      <div class="accumulated-reword-title">-->
 <!--        <div class="accumulated-reword-title-left"></div>-->
-        <div class="accumulated-reword-title-bg">
-          <div class="accumulated-reword-title-text">{{ language.module1SumTitle }}</div>
-        </div>
+<!--        <div class="accumulated-reword-title-bg">-->
+<!--          <div class="accumulated-reword-title-text">{{ language.module1SumTitle }}</div>-->
+<!--        </div>-->
 <!--        <div class="accumulated-reword-title-right"></div>-->
+<!--      </div>-->
+      <div class="accumulated-reword-title">
+        <img
+          class="tit"
+          :src="accumulatedRewardTitleUrl"
+          alt=""
+        />
       </div>
       <div class="accumulated-reword-title-count">{{ language.module1SumFirst }} <span style="text-decoration: underline">{{ $store.state.checkInTotal }}</span> {{ language.module1SumLast }}</div>
 <!--      <div class="accumulated-line"></div>-->
@@ -149,6 +163,24 @@ export default {
         imagePath = require("@/assets/wap/" + this.$store.state.lang + "/2/tit.png");
       } catch (error) {
         imagePath = require("@/assets/wap/en/2/tit.png");
+      }
+      return imagePath;
+    },
+    rewardTitleUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/wap/" + this.$store.state.lang + "/2/reword-title-bg.png");
+      } catch (error) {
+        imagePath = require("@/assets/wap/en/2/reword-title-bg.png");
+      }
+      return imagePath;
+    },
+    accumulatedRewardTitleUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/wap/" + this.$store.state.lang + "/2/accumulated-reword-title-bg.png");
+      } catch (error) {
+        imagePath = require("@/assets/wap/en/2/accumulated-reword-title-bg.png");
       }
       return imagePath;
     },
@@ -261,7 +293,7 @@ export default {
   }
 }
 .page2 {
-  margin-top: 0.2rem;
+  margin-top: 1.5rem;
   display: flex;
   flex-direction: column;
   justify-items: center;
@@ -276,13 +308,13 @@ export default {
     justify-content: center;
     align-items: center;
     flex-direction: row;
-    width: 6.18rem;
-    height: 1.17rem;
-    background: url("~@/assets/wap/common/2/tit-bg.png") no-repeat center;
-    background-size: cover;
+    //width: 6.18rem;
+    //height: 1.17rem;
+    //background: url("~@/assets/wap/common/2/tit-bg.png") no-repeat center;
+    //background-size: cover;
     .tit{
-      width: 5.2rem;
-      height: 0.75rem;
+      width: 3.69rem;
+      height: 0.6rem;
     }
     .tit-left{
      //margin-right: 0.2rem;
@@ -334,9 +366,9 @@ export default {
   }
 
   .tit-info {
-    margin-top: 0.1rem;
-    font-size: 0.18rem;
-    color: #ffffff;
+    margin: 0.1rem 0;
+    font-size: 0.14rem;
+    color: #624130;
     font-weight: 500;
     height: 0.25rem;
     // text-shadow: #fff9f0 0.02rem 0 0.02rem, #fff9f0 -0.02rem 0 0.02rem, #fff9f0 0 -0.02rem 0.02rem, #fff9f0 0 0.02rem 0.02rem;
@@ -369,15 +401,15 @@ export default {
     .current-time{
       position: absolute;
       margin-top: 3.16rem;
-      font-size: 0.18rem;
-      color: #f6e9d3;
+      font-size: 0.16rem;
+      color: #624130;
       font-weight: 500;
       z-index: 2;
     }
   }
   .record {
     text-transform: uppercase;
-    color: #ffffff;
+    color: #de5c47;
     text-decoration: underline;
     text-align: right;
     font-size: 0.17rem;
@@ -391,7 +423,9 @@ export default {
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    margin-top: 0.1rem;
+    margin-top: 0.2rem;
+    width: 3.71rem;
+    height: 0.67rem;
     .reward-title-left {
       width: 0.47rem;
       height: 0.71rem;
@@ -450,8 +484,8 @@ export default {
     background-size: 100% 100%;
     overflow: hidden;
     .daily-sign-in-area{
-      margin: 0rem auto 0 auto;
-      width: 5.7rem;
+      margin: 0.2rem auto 0 auto;
+      width: 6.5rem;
       height: 3.6rem;
       display: flex;
       flex-direction: row;
@@ -459,67 +493,77 @@ export default {
       align-content: center;
       justify-content: space-between;
       align-items: center;
-      .sign-in-bg{
+      .sign-in-wrapper{
         margin: 0.1rem 0rem;
-        width: 1.09rem;
-        height: 1.54rem;
-        background-size: 100% 100%;
-        background-position: center;
-        background-repeat: no-repeat;
+        width: 1.25rem;
+        height: 1.38rem;
         position: relative;
-        .sign-hover{
-          position: absolute;
-          top: -0.05rem;
-          left: -0.04rem;
-          width: 1.18rem;
-          height: 1.65rem;
-          animation: signInHover 1.5s infinite;
-          background: url("~@/assets/wap/common/2/sign-in-hover.png") no-repeat center;
-          background-size: 100% 100%;
-        }
         .signed-in{
           position: absolute;
-          width: 1.09rem;
-          height: 1.54rem;
+          width: 1.25rem;
+          height: 1.38rem;
           top: 0rem;
           left: 0rem;
           background: url("~@/assets/wap/common/2/sign-in-disabled.png") no-repeat center;
           background-size: 100% 100%;
+          z-index: 2;
+        }
+      }
+      .sign-in-bg{
+        width: 1.25rem;
+        height: 1.38rem;
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+        &.is-gray{
+          filter: grayscale(80%);
+        }
+        .sign-hover{
+          position: absolute;
+          top: -0.14rem;
+          left: -0.14rem;
+          width: 1.51rem;
+          height: 1.64rem;
+          animation: signInHover 1.5s infinite;
+          background: url("~@/assets/wap/common/2/sign-in-hover.png") no-repeat center;
+          background-size: 100% 100%;
+          z-index: 1;
         }
         .daily-title{
           display: flex;
           flex-direction: row;
           justify-content: center;
           align-items: center;
-          line-height: 0.12rem;
-          font-size: 0.2rem;
+          /* line-height: 0.1rem; */
+          font-size: 0.12rem;
           font-weight: bold;
           position: absolute;
-          top: 0.1rem;
-          left: 0.06rem;
-          width: 0.98rem;
-          height: 0.35rem;
+          top: 0.04rem;
+          left: 0.33rem;
+          width: 0.6rem;
+          height: 0.2rem;
           text-transform: uppercase;
         }
         .daily-title-yellow{
-          color: #e5b50d;
+          color: #895c30;
         }
         .daily-title-green{
-          color: #bc9959;
+          color: #895c30;
         }
         .rewards{
           display: flex;
           flex-direction: row;
           justify-content: center;
-          color: #ffffff;
+          color: #885b2d;
           align-items: center;
-          line-height: 0.12rem;
-          font-size: 0.13rem;
+          //line-height: 0.12rem;
+          font-size: 0.1rem;
           font-weight: 600;
           position: absolute;
-          top: 1.18rem;
-          left: 0.06rem;
-          width: 0.98rem;
+          top: 0.92rem;
+          left: 0.28rem;
+          width: 0.72rem;
           height: 0.33rem;
         }
       }
@@ -538,6 +582,10 @@ export default {
     justify-content: center;
     align-items: center;
     position: relative;
+    img{
+      width: 5.87rem;
+      height: 0.71rem;
+    }
     .accumulated-reword-title-left {
       width: 0.45rem;
       height: 0.82rem;
@@ -610,10 +658,10 @@ export default {
     font-size: 0.21rem;
     height: 0.4rem;
     line-height: 0.4rem;
-    color: #ffffff;
+    color: #624130;
   }
   .gifts {
-    margin-top: 0.1rem;
+    margin-top: 0.8rem;
     position: relative;
     height: 0.85rem;
     width: 7.5rem;
@@ -757,23 +805,23 @@ export default {
     .point-7 {
       left: 4.37rem;
       top: -0.08rem;
-      width: 0.34rem;
-      height: 0.42rem;
+      width: 0.40rem;
+      height: 0.46rem;
       background: url("~@/assets/wap/common/2/point7.png") no-repeat;
       background-size: 100% 100%;
     }
     .point-10 {
       right: -0.15rem;
       top: -0.08rem;
-      width: 0.34rem;
-      height: 0.42rem;
+      width: 0.40rem;
+      height: 0.46rem;
       background: url("~@/assets/wap/common/2/point10.png") no-repeat;
       background-size: 100% 100%;
     }
     .point-text {
       font-size: 0.2rem;
-      color: #ffffff;
-      top: 0.35rem;
+      color: #967545;
+      top: 0.4rem;
       position: absolute;
       text-align: center;
       font-weight: bold;
@@ -807,18 +855,18 @@ export default {
 
   }
   .sign-rule-btn {
-    width: 6.88rem;
-    height: 0.9rem;
+    width: 5.97rem;
+    height: 0.71rem;
     background: url("~@/assets/wap/common/2/rule-bg.png") no-repeat right;
     background-size: 100% 100%;
     text-transform: uppercase;
     color: #ffffff;
-    font-size: 0.3rem;
+    font-size: 0.26rem;
     font-weight: bold;
-    text-shadow: #ad0900 0.02rem 0 0.02rem, #ad0900 -0.02rem 0 0.02rem, #ad0900 0 -0.02rem 0.02rem, #ad0900 0 0.02rem 0.02rem;
+    text-shadow: #9a6837 0.02rem 0 0.02rem, #9a6837 -0.02rem 0 0.02rem, #9a6837 0 -0.02rem 0.02rem, #9a6837 0 0.02rem 0.02rem;
     text-align: center;
-    line-height: 0.85rem;
-    margin: 0.75rem auto 0.6rem auto;
+    line-height: 0.75rem;
+    margin: 1rem auto 0.6rem auto;
   }
 }
 </style>

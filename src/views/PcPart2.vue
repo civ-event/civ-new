@@ -1,16 +1,16 @@
 <template>
   <div class="page2" id="page2">
     <div class="tit-bg">
-<!--      <img-->
-<!--        class="tit"-->
-<!--        :src="titleUrl"-->
-<!--        alt=""-->
-<!--      />-->
+      <img
+        class="tit"
+        :src="titleUrl"
+        alt=""
+      />
       <!-- <div class="tit-left"></div> -->
-      <div>
-        <span v-if="$store.state.lang === 'ja'" class="gradient-text">{{ language.module1Title1 }}</span>
-        <span v-else class="gradient-text">{{ language.module1Title }}</span>
-      </div>
+<!--      <div>-->
+<!--        <span v-if="$store.state.lang === 'ja'" class="gradient-text">{{ language.module1Title1 }}</span>-->
+<!--        <span v-else class="gradient-text">{{ language.module1Title }}</span>-->
+<!--      </div>-->
       <!-- <div class="tit-right"></div> -->
 <!--      <div class="tit-left-bg"><div class="tit-left"></div></div>-->
 <!--      <div class="tit-text" :class="'tit-text-' + this.$store.state.lang">-->
@@ -23,7 +23,7 @@
       {{ language.module1ActivityTime}}{{module1ActivityTime}}
     </h6>
     <div class="pic" id="pic">
-      <div class="pic-border"></div>
+<!--      <div class="pic-border"></div>-->
       <image-carousel
         :images="carouselImages"
         :interval="5000"
@@ -31,39 +31,57 @@
       <div class="current-time">{{language.module1CurrentTime}} {{ $store.state.currentTime }}</div>
     </div>
     <h6 class="record" @click="$store.dispatch('openSignRocord');">{{ language.module1Record }}</h6>
-    <div class="reward-title">
+    <img
+      class="reward-title"
+      :src="rewardTitleUrl"
+      alt=""
+    />
+<!--    <div class="reward-title">-->
 <!--      <div class="reward-title-left"></div>-->
-      <div class="reward-title-bg"><span class="gradient-text">{{ language.module1RewardTitle}}</span></div>
+<!--      <div class="reward-title-bg"><span class="gradient-text">{{ language.module1RewardTitle}}</span></div>-->
 <!--      <div class="reward-title-right"></div>-->
-    </div>
+<!--    </div>-->
     <div class="daily-sign-in-box">
       <div class="daily-sign-in-area">
-          <div class="sign-in-bg" v-for="(item, index) in [1,2,3,4,5,6,7,8,9,10]" :key="index" :class="{ 'is-gray': item <= $store.state.checkInTotal }" :style="{ backgroundImage: 'url(' + signInDayBg(item) + ')' }">
-            <template v-if="!isTest">
-              <div class="sign-hover" @click="$store.dispatch('checkIn', item)" v-if="!$store.state.isCheckInToday && item === $store.state.checkInTodayType"></div>
-            </template>
-            <template v-else>
-              <div class="sign-hover" @click="$store.dispatch('checkIn', item)" ></div>
-            </template>
+          <div class="sign-in-wrapper" v-for="(item, index) in [1,2,3,4,5,6,7,8,9,10]" :key="index">
+            <div class="sign-in-bg" :class="{ 'is-gray': item <= $store.state.checkInTotal }" :style="{ backgroundImage: 'url(' + signInDayBg(item) + ')' }">
+              <template v-if="!isTest">
+                <div class="sign-hover" @click="$store.dispatch('checkIn', item)" v-if="!$store.state.isCheckInToday && item === $store.state.checkInTodayType"></div>
+              </template>
+              <template v-else>
+                <div class="sign-hover" @click="$store.dispatch('checkIn', item)" ></div>
+              </template>
+              <div class="daily-title" :class="[1, 5, 9, 10].includes(item) ? 'daily-title-yellow' : 'daily-title-green'">
+                {{ language["module1Day" + item + "Title"] }}
+              </div>
+              <div class="rewards">
+                {{ language["module1Day" + item + "Reward"] }}
+              </div>
+            </div>
             <div class="signed-in" v-if="item <= $store.state.checkInTotal"></div>
-            <div class="daily-title" :class="[1, 5, 9, 10].includes(item) ? 'daily-title-yellow' : 'daily-title-green'">
-              {{ language["module1Day" + item + "Title"] }}
-            </div>
-            <div class="rewards">
-              {{ language["module1Day" + item + "Reward"] }}
-            </div>
           </div>
       </div>
     </div>
     <div class="accumulated-reword-box">
+<!--      <div class="accumulated-reword-title">-->
+<!--&lt;!&ndash;        <div class="accumulated-reword-title-left"></div>&ndash;&gt;-->
+<!--        <div class="accumulated-reword-title-bg">-->
+<!--&lt;!&ndash;          <div class="accumulated-reword-title-text">{{ language.module1SumTitle }}</div>&ndash;&gt;-->
+<!--          <span class="gradient-text">{{ language.module1SumTitle }}</span>-->
+<!--&lt;!&ndash;          <div class="accumulated-reword-title-count">{{ language.module1SumFirst }} <span style="text-decoration: underline">{{ $store.state.checkInTotal }}</span> {{ language.module1SumLast }}</div>&ndash;&gt;-->
+<!--        </div>-->
+<!--&lt;!&ndash;        <div class="accumulated-reword-title-right"></div>&ndash;&gt;-->
+<!--      </div>-->
       <div class="accumulated-reword-title">
-<!--        <div class="accumulated-reword-title-left"></div>-->
-        <div class="accumulated-reword-title-bg">
-<!--          <div class="accumulated-reword-title-text">{{ language.module1SumTitle }}</div>-->
-          <span class="gradient-text">{{ language.module1SumTitle }}</span>
-<!--          <div class="accumulated-reword-title-count">{{ language.module1SumFirst }} <span style="text-decoration: underline">{{ $store.state.checkInTotal }}</span> {{ language.module1SumLast }}</div>-->
-        </div>
-<!--        <div class="accumulated-reword-title-right"></div>-->
+        <img
+          class="tit"
+          :src="accumulatedRewardTitleUrl"
+          alt=""
+        />
+      </div>
+<!--      <div class="reward-line"/>-->
+      <div class="accumulated-times">
+        {{ language.module1SumFirst }} {{ $store.state.checkInTotal }} {{ language.module1SumLast }}
       </div>
       <div class="gifts">
         <div
@@ -118,7 +136,7 @@
     </div>
     <div class="rule-box">
       <div class="rule-box-title"> {{ language.module1SigninRule }}</div>
-      <div class="rule-line"/>
+<!--      <div class="rule-line"/>-->
       <div class="content">
         <div class="rule-title">
           {{ language.module1SigninEventDurationTitle }}
@@ -191,6 +209,24 @@ export default {
         imagePath = require("@/assets/pc/" + this.$store.state.lang + "/2/tit.png");
       } catch (error) {
         imagePath = require("@/assets/pc/en/2/tit.png");
+      }
+      return imagePath;
+    },
+    rewardTitleUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/pc/" + this.$store.state.lang + "/2/reword-title-bg.png");
+      } catch (error) {
+        imagePath = require("@/assets/pc/en/2/reword-title-bg.png");
+      }
+      return imagePath;
+    },
+    accumulatedRewardTitleUrl() {
+      let imagePath;
+      try {
+        imagePath = require("@/assets/pc/" + this.$store.state.lang + "/2/accumulated-reword-title-bg.png");
+      } catch (error) {
+        imagePath = require("@/assets/pc/en/2/accumulated-reword-title-bg.png");
       }
       return imagePath;
     },
@@ -303,7 +339,7 @@ export default {
   }
 }
 .page2 {
-  margin-top: 100px;
+  margin-top: 330px;
   display: flex;
   flex-direction: column;
   justify-items: center;
@@ -318,15 +354,15 @@ export default {
     justify-content: center;
     align-items: center;
     flex-direction: row;
-    width: 871px;
-    height: 167px;
-    padding-left: 50px;
-    background: url("~@/assets/pc/common/2/tit-bg.png") no-repeat center;
-    background-size: 100% 100%;
-    //.tit {
-    //  width: 821px;
-    //  height: 118px;
-    //}
+    //width: 871px;
+    //height: 167px;
+    //padding-left: 50px;
+    //background: url("~@/assets/pc/common/2/tit-bg.png") no-repeat center;
+    //background-size: 100% 100%;
+    .tit {
+      width: 624px;
+      height: 94px;
+    }
     .tit-left{
       //margin-right: 20px;
       width: 142px;
@@ -482,9 +518,9 @@ export default {
     }
     .current-time{
       position: absolute;
-      margin-top: 440px;
-      font-size: 24px;
-      color: #f6e9d3;
+      margin-top: 452px;
+      font-size: 21px;
+      color: #624130;
       font-weight: 500;
       z-index: 2;
     }
@@ -493,8 +529,8 @@ export default {
   .record {
     text-transform: uppercase;
     cursor: pointer;
-    margin-top: 15px;
-    color: #ffffff;
+    margin-top: 40px;
+    color: #de5c47;
     text-decoration: underline;
     text-align: left;
     font-size: 23px;
@@ -508,7 +544,7 @@ export default {
     flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    //margin-top: 80px;
+    margin-top: 70px;
     .reward-title-left {
       width: 55px;
       height: 81px;
@@ -563,52 +599,58 @@ export default {
     }
   }
   .daily-sign-in-box {
-    margin: 20px auto 0 auto;
+    margin: 100px auto 0 auto;
     width: 1920px;
-    height: 286px;
+    height: 600px;
     //background: url("~@/assets/pc/common/2/sign-in-bg.png") no-repeat center;
     //background-size: 100% 100%;
     overflow: hidden;
     .daily-sign-in-area{
       margin: 10px auto 0 auto;
       width: 1800px;
-      height: 260px;
+      height: 600px;
       display: flex;
       flex-direction: row;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       justify-content: center;
       align-items: center;
+      .sign-in-wrapper{
+        margin: 0 15px 0 20px;
+        width: 278px;
+        height: 270px;
+        position: relative;
+        .signed-in{
+          position: absolute;
+          width: 278px;
+          height: 270px;
+          top: 0px;
+          left: 0px;
+          background: url("~@/assets/pc/common/2/sign-in-disabled.png") no-repeat center;
+          background-size: 100% 100%;
+          z-index: 2;
+        }
+      }
       .sign-in-bg{
-        margin: 0 10px 0 10px;
-        width: 142px;
-        height: 201px;
+        width: 278px;
+        height: 270px;
         background-size: 100% 100%;
         background-position: center;
         background-repeat: no-repeat;
         position: relative;
         &.is-gray{
-          //filter: grayscale(100%);
+          filter: grayscale(80%);
         }
         .sign-hover{
           cursor: pointer;
           position: absolute;
-          top: -5px;
-          left: -5px;
-          width: 152px;
-          height: 212px;
+          top: -30px;
+          left: -31px;
+          width: 338px;
+          height: 330px;
           animation: signInHover 1.5s infinite;
           background: url("~@/assets/pc/common/2/sign-in-hover.png") no-repeat center;
           background-size: 100% 100%;
           z-index: 1;
-        }
-        .signed-in{
-          position: absolute;
-          width: 142px;
-          height: 201px;
-          top: 0px;
-          left: 0px;
-          background: url("~@/assets/pc/common/2/sign-in-disabled.png") no-repeat center;
-          background-size: 100% 100%;
         }
         .daily-title{
           display: flex;
@@ -621,37 +663,37 @@ export default {
           font-weight: bold;
           text-transform: uppercase;
           position: absolute;
-          top: 13px;
-          left: 3px;
+          top: 8px;
+          left: 71px;
           width: 136px;
-          height: 44px;
+          height: 42px;
         }
         .daily-title-yellow{
-          color: #e5b50d;
+          color: #895c30;
         }
         .daily-title-green{
-          color: #bc9959;
+          color: #895c30;
         }
         .rewards{
           display: flex;
           flex-direction: row;
           justify-content: center;
-          color: #fff5e1;
+          color: #895c30;
           align-items: center;
-          line-height: 14.5px;
-          font-size: 14.5px;
+          line-height: 18px;
+          font-size: 18px;
           font-weight: 600;
           position: absolute;
-          top: 155px;
-          left: 5px;
-          width: 132px;
-          height: 41px;
+          top: 207px;
+          left: 68px;
+          width: 142px;
+          height: 42px;
         }
       }
     }
   }
   .accumulated-reword-box {
-    margin: 30px 0 60px 0;
+    margin: 140px 0 80px 0;
     color: #682f12;
   }
   .accumulated-reword-title {
@@ -732,6 +774,19 @@ export default {
       no-repeat;
       background-size: 100% 100%;
     }
+  }
+  .accumulated-times {
+    font-size: 24px;
+    color: #784f22;
+    font-weight: 600;
+    margin: 10px auto;
+  }
+  .reward-line{
+    margin: 10px auto;
+    height: 21px;
+    width: 505px;
+    background-size: 100% 100%;
+    background: url("~@/assets/pc/common/2/line1.png") no-repeat center;
   }
   .gifts {
     position: relative;
@@ -915,16 +970,16 @@ export default {
     }
     .point-7 {
       top: -11px;
-      width: 45px;
-      height: 55px;
+      width: 50px;
+      height: 58px;
       left: 622px;
       background: url("~@/assets/pc/common/2/point7.png") no-repeat;
       background-size: 100% 100%;
     }
     .point-10 {
       top: -10px;
-      width: 45px;
-      height: 55px;
+      width: 50px;
+      height: 58px;
       right: 5px;
       background: url("~@/assets/pc/common/2/point10.png") no-repeat;
       background-size: 100% 100%;
@@ -932,7 +987,7 @@ export default {
     .point-text {
       height: 35px;
       font-size: 28px;
-      color: #ffedc6;
+      color: #967545;
       top: 45px;
       position: absolute;
       text-align: center;
@@ -948,17 +1003,17 @@ export default {
       right: -30px;
     }
     .pro-gray {
-      width: 936px;
-      height: 38px;
+      width: 932px;
+      height: 39px;
       background: url("~@/assets/pc/common/2/pro.png") no-repeat center;
       background-size: 100% 100%;
       position: relative;
       .pro-red {
         position: absolute;
         top: 11px;
-        left: 23px;
-        height: 17px;
-        width: 890px;
+        left: 28px;
+        height: 19px;
+        width: 879px;
         background: url("~@/assets/pc/common/2/achieved.png");
         background-size: 0% 100%;
         background-repeat: no-repeat; /* 不重复显示背景图像 */
@@ -970,13 +1025,18 @@ export default {
     height: 781px;
     width: 1327px;
     background-size: 100% 100%;
-    background: url("~@/assets/pc/common/2/rule-bg.png") no-repeat center;
+    //background: url("~@/assets/pc/common/2/rule-bg.png") no-repeat center;
     .rule-box-title {
       text-transform: uppercase;
       font-size: 36px;
       color: #7a4820;
       font-weight: 800;
-      margin: 95px auto 0 auto;
+      margin: 25px auto 0 auto;
+      padding-top: 100px;
+      height: 77px;
+      width: 881px;
+      background-size: 100% 100%;
+      background: url("~@/assets/pc/common/2/rule-box-title-bg.png") no-repeat center;
     }
     .rule-line{
       margin: 0 auto;
@@ -995,18 +1055,23 @@ export default {
       font-weight: 500;
       .rule-title {
         margin-top: 10px;
-        background-color: #d19f70;
+        //background-color: #d19f70;
         //background: linear-gradient(to right, #e7a530, #eeb747);
-        border-radius: 0.2rem;
-        color: #ffffff;
+        //border-radius: 0.2rem;
+        color: #624130;
         font-size: 0.22rem;
         font-weight: 500;
         display: flex;
         align-items: center;
-        height: 0.4rem;
+        justify-content: center;
+        //height: 0.4rem;
         padding: 0 0.2rem;
         margin-bottom: 0.1rem;
         //border: 3px solid #693927; /* 添加白色边框 */
+        height: 50px;
+        width: 388px;
+        background-size: 100% 100%;
+        background: url("~@/assets/pc/common/2/rule-title-bg.png") no-repeat center;
       }
       .rule-duration {
         display: flex;
@@ -1052,19 +1117,19 @@ export default {
     height: 0px;
   }
   .adapt2different-languages-en{
-    height: 90px;
+    height: 165px;
   }
   .adapt2different-languages-de{
-    height: 90px;
+    height: 163px;
   }
   .adapt2different-languages-fr{
-    height: 90px;
+    height: 163px;
   }
   .adapt2different-languages-pt{
-    height: 90px;
+    height: 163px;
   }
   .adapt2different-languages-es{
-    height: 90px;
+    height: 163px;
   }
 }
 </style>

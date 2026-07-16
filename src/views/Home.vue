@@ -415,7 +415,7 @@ export default {
 .mobile-home {
   width: 7.5rem;
   margin: 0 auto;
-  height: 53.19rem;
+  height: 48.53rem;
   background: url("~@/assets/wap/common/bg.png") no-repeat center;
   background-size: 100% 100%;
   //animation: wapBgShine 2.5s infinite;
@@ -479,7 +479,7 @@ export default {
   .pc-content {
     width: 1920px;
     margin: 0 auto;
-    height: 8318px;
+    height: 10066px;
     background: url("~@/assets/pc/common/bg.png") no-repeat center;
     background-size: 100% 100%;
     //animation: pcBgShine 2.5s infinite;

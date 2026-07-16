@@ -159,14 +159,14 @@ export default {
   .carousel-bg{
     position: relative;
     overflow: hidden;
-    width: 881px;
-    height: 497px;
+    width: 730px;
+    height: 504px;
     background: url("~@/assets/pc/common/2/carousel-bg.png") no-repeat center;
     background-size: 100% 100%;
     .carousel-inner {
-      margin: 52px 98px;
-      width: 709px;
-      height: 368px;
+      margin: 35px 32px;
+      width: 663px;
+      height: 401px;
       position: relative;
       .carousel-track {
         width: 100%;
@@ -247,16 +247,16 @@ export default {
     cursor: pointer;
   }
   .carousel-arrow-left {
-    margin-right: -30px;
-    width: 107px;
-    height: 114px;
+    margin-right: -25px;
+    width: 70px;
+    height: 68px;
     background: url("~@/assets/pc/common/2/prev.png") no-repeat center;
     background-size: 100% 100%;
   }
   .carousel-arrow-right {
-    margin-left: -2px;
-    width: 107px;
-    height: 114px;
+    margin-left: -25px;
+    width: 70px;
+    height: 68px;
     background: url("~@/assets/pc/common/2/next.png") no-repeat center;
     background-size: 100% 100%;
   }
@@ -272,14 +272,14 @@ export default {
   .carousel-bg{
     position: relative;
     overflow: hidden;
-    height: 3.58rem;
-    width: 6.22rem;
+    height: 3.51rem;
+    width: 5.1rem;
     background: url("~@/assets/wap/common/2/carousel-bg.png") no-repeat center;
     background-size: 100% 100%;
     .carousel-inner {
-      margin: 0.38rem 0.69rem;
-      width: 5.13rem;
-      height: 2.7rem;
+      margin: 0.24rem 0.23rem;
+      height: 2.76rem;
+      width: 4.62rem;
       position: relative;
       .carousel-track {
         width: 100%;
@@ -360,16 +360,16 @@ export default {
     cursor: pointer;
   }
   .carousel-arrow-left {
-    margin-right: -0.3rem;
-    width: 0.59rem;
-    height: 0.63rem;
+    margin-right: -0.15rem;
+    width: 0.50rem;
+    height: 0.49rem;
     background: url("~@/assets/wap/common/2/prev.png") no-repeat center;
     background-size: 100% 100%;
   }
   .carousel-arrow-right {
-    margin-left: 0rem;
-    width: 0.59rem;
-    height: 0.63rem;
+    margin-left: -0.15rem;
+    width: 0.50rem;
+    height: 0.49rem;
     background: url("~@/assets/wap/common/2/next.png") no-repeat center;
     background-size: 100% 100%;
   }

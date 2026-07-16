@@ -10,14 +10,24 @@
         <div class="reward-area">
           <div
             v-if="$store.state.showPuzzleSuccessRewardDialog && $store.state.puzzleRewardKey !== null"
-            class="completed-image"
-            :style="{ backgroundImage: 'url(' + successImg($store.state.puzzleRewardKey) + ')'}"
-          ></div>
+            class="reward-item"
+          >
+            <div
+              class="completed-image"
+              :style="{ backgroundImage: 'url(' + successImg($store.state.puzzleRewardKey) + ')'}"
+            ></div>
+            <div class="reward-text">{{ successRewardText }}</div>
+          </div>
           <div
             v-if="$store.state.showPuzzleCompletedRewardDialog && $store.state.puzzleRewardKey !== null"
-            class="completed-image"
-            :style="{ backgroundImage: 'url(' + completedImg($store.state.puzzleRewardKey) + ')'}"
-          ></div>
+            class="reward-item"
+          >
+            <div
+              class="completed-image"
+              :style="{ backgroundImage: 'url(' + completedImg($store.state.puzzleRewardKey) + ')'}"
+            ></div>
+            <div class="reward-text">{{ completedRewardText }}</div>
+          </div>
         </div>
       </div>
     </div>
@@ -30,10 +40,37 @@
     name: "PuzzleSuccessRewardDialog",
     computed: {
       ...mapGetters(["language"]),
+      successRewardText() {
+        const key = this.$store.state.puzzleRewardKey;
+        if (key === null) return "";
+        const text = this.language[`puzzleEventRewards`];
+        if (Array.isArray(text) && text[key - 1]) {
+          return this.getNumText(text[key - 1]);
+        }
+        return "";
+      },
+      completedRewardText() {
+        const key = this.$store.state.puzzleRewardKey;
+        if (key === null) return "";
+        const text = this.language[`puzzleEventMilestoneReward${key}`];
+        if (text) {
+          return this.getNumText(text);
+        }
+        return "";
+      },
     },
     methods: {
       handleClose() {
         this.$emit('close');
+      },
+      getNumText(sourceText) {
+        const lastXIndex = sourceText.lastIndexOf("x");
+        const lastAsteriskIndex = sourceText.lastIndexOf("*");
+        const lastIndex = Math.max(lastXIndex, lastAsteriskIndex);
+        if (lastIndex !== -1) {
+          return "x" + sourceText.slice(lastIndex + 1).trim();
+        }
+        return "";
       },
       completedImg(level) {
         try {
@@ -103,11 +140,24 @@
           align-items: center;
           margin-top: -30px;
           .completed-image {
-            width: 224px;
-            height: 224px;
+            width: 120px;
+            height: 120px;
             background-repeat: no-repeat;
             background-size: contain;
             background-position: center;
+          }
+          .reward-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+          }
+          .reward-text {
+            font-weight: bold;
+            color: #fff6d2;
+            text-align: center;
+            font-size: 24px;
+            margin-top: 10px;
           }
         }
       }
@@ -164,6 +214,19 @@
               background-repeat: no-repeat;
               background-size: contain;
               background-position: center;
+            }
+            .reward-item {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+            }
+            .reward-text {
+              font-weight: bold;
+              color: #fff6d2;
+              text-align: center;
+              font-size: 0.2rem;
+              margin-top: 0.1rem;
             }
           }
         }

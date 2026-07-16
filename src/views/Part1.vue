@@ -137,8 +137,8 @@ export default {
   position: relative;
   .link-right {
     position: absolute;
-    width: 1.51rem;
-    height: 1.48rem;
+    width: 1.13rem;
+    height: 1.11rem;
     right: 0.1rem;
     top: 2rem;
     display: block;
@@ -151,8 +151,8 @@ export default {
       top: -0.02rem;
       left: -0.01rem;
       display: block;
-      width: 1.51rem;
-      height: 1.48rem;
+      width: 1.13rem;
+      height: 1.11rem;
       background: url("~@/assets/wap/common/1/scroll-hover.png") no-repeat center;
       background-size: cover;
       pointer-events: none;
@@ -163,8 +163,8 @@ export default {
       top: 0;
       left: 0;
       display: block;
-      width: 1.51rem;
-      height: 1.48rem;
+      width: 1.13rem;
+      height: 1.11rem;
       background-size: 100% 100%;
       background-repeat: no-repeat;
       background-position: center top;
@@ -185,7 +185,7 @@ export default {
     z-index: 2;
   }
   .tit {
-    height: 1.99rem;
+    height: 1.66rem;
     width: auto;
     margin-top: 7.4rem;
   }
@@ -237,7 +237,7 @@ export default {
     justify-content: center;
     align-items: center;
     img{
-      height: 1.42rem;
+      height: 1.39rem;
     }
     span{
       color: #ffe0a5;

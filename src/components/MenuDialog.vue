@@ -18,19 +18,19 @@
               this.language.module1Title
             }}</a>
         </li>
-<!--        <li class="nav-item1">-->
-<!--          <a href="#puzzle-page" @click="handleClose()">{{-->
-<!--              this.language.puzzleEventBtnName-->
-<!--            }}</a>-->
-<!--        </li>-->
         <li class="nav-item2">
           <a href="#recharge" @click="handleClose()">{{
               this.language.rechargeButtonName
             }}</a>
         </li>
+<!--        <li class="nav-item2">-->
+<!--          <a href="#part3" @click="handleClose()">{{-->
+<!--              this.language.module2Title-->
+<!--            }}</a>-->
+<!--        </li>-->
         <li class="nav-item2">
-          <a href="#part3" @click="handleClose()">{{
-              this.language.module2Title
+          <a href="#puzzle-page" @click="handleClose()">{{
+              this.language.puzzleEventBtnName
             }}</a>
         </li>
 <!--        <li class="nav-item2">-->
