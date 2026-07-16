@@ -548,7 +548,7 @@ export default {
           //background-color: #833d33;
           //border-radius: 0.2rem;
           color: #683706;
-          font-size: 0.3rem;
+          font-size: 28px;
           font-weight: bold;
           display: flex;
           align-items: center;

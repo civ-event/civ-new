@@ -894,7 +894,7 @@ export default {
         height: auto;
       }
       .skin-img{
-        width: 935px;
+        width: 943px;
         height: auto;
       }
       .reward-preview-close{
