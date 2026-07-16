@@ -1,11 +1,11 @@
 <template>
   <div class="recharge-page">
     <div class="tit-bg">
-      <!-- <img class="tit" :src="titleUrl" alt="" /> -->
+       <img class="tit" :src="titleUrl" alt="" />
 <!--     <div class="tit-left"></div>-->
-     <div class="tit-gradient-text">
-       <span class="gradient-text" :class="'gradient-text-' + this.$store.state.lang">{{ language.rechargeEventName }}</span>
-     </div>
+<!--     <div class="tit-gradient-text">-->
+<!--       <span class="gradient-text" :class="'gradient-text-' + this.$store.state.lang">{{ language.rechargeEventName }}</span>-->
+<!--     </div>-->
 <!--     <div class="tit-right"></div>-->
     </div>
 <!--    <div class="underline"></div>-->
@@ -35,7 +35,7 @@
       </div>
       <div class="progress">
         <div class="pro-gray">
-          <div class="pro-red" :style="{ backgroundSize: progressBar + '% 100%' }"></div>
+          <div class="pro-red" :style="{ clipPath: 'inset(0 ' + (100 - progressBar) + '% 0 0)' }"></div>
         </div>
         <div class="cup cup-0"></div>
         <div v-for="item in rechargeConfig" :key="'wap-cup' + item.price"
@@ -308,10 +308,10 @@ export default {
     justify-content: center;
     align-items: center;
     flex-direction: row;
-    margin-top: -0.4rem;
+    margin-top: 0.5rem;
     .tit {
-      width: 7.08rem;
-      height: 0.73rem;
+      width: 5.34rem;
+      height: 0.49rem;
     }
     .tit-left{
       width: 1.06rem;
@@ -409,13 +409,14 @@ export default {
 
   }
   .tit-info {
-    font-size: 0.16rem;
-    height: 0.3rem;
-    color: #642404;
+    margin-top: -0.15rem;
+    font-size: 0.12rem;
+    height: 0.25rem;
+    color: #4e2905;
     font-weight: 500;
   }
   .recharge-reword-box {
-    margin: 0 0 0.1rem 0;
+    margin: 0 0 0.1rem -0.2rem;
     color: #5a7431;
 
   }
@@ -426,7 +427,7 @@ export default {
     margin: 0.05rem auto 0 auto;
     font-size: 0.15rem;
     font-weight: bold;
-    color: #ffffe4;
+    color: #47230c;
     .gift-cup-text{
       height: 0.4rem;
       display: flex;
@@ -446,10 +447,10 @@ export default {
     }
 
     .wap-recharge-reward-text{
-      color: #b3862d;
-      font-size: 0.1rem;
+      color: #130200;
+      font-size: 0.12rem;
       width: 95%;
-      height: 0.35rem;
+      height: 0.29rem;
       line-height: 0.12rem;
       letter-spacing: -0.01rem;
       margin: 0.81rem auto 0 auto;
@@ -465,71 +466,48 @@ export default {
       justify-content: center;
       align-items: center;
       flex-direction: column;
-    }
-    .recharge-reword499{
-      left: 1.3rem;
-      .gift499-1 {
-        width: 0.86rem;
-        height: 1.33rem;
-        background: url("~@/assets/wap/common/recharge/gift499-1.png") no-repeat center;
+      [class*="gift"][class*="-1"] {
+        width: 0.87rem;
+        height: 1.28rem;
         background-size: 100% 100%;
         filter: grayscale(50%);
         cursor: default;
+      }
+    }
+    .recharge-reword499{
+      left: 1rem;
+      .gift499-1 {
+        background: url("~@/assets/wap/common/recharge/gift499-1.png") no-repeat center;
       }
     }
     .recharge-reword999{
-      left: 2.27rem;
+      left: 2.12rem;
       .gift999-1 {
-        width: 0.86rem;
-        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        filter: grayscale(50%);
-        cursor: default;
       }
     }
     .recharge-reword1999{
-      left: 3.23rem;
+      left: 3.25rem;
       .gift1999-1 {
-        width: 0.86rem;
-        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift1999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        filter: grayscale(50%);
-        cursor: default;
       }
     }
     .recharge-reword2999{
-      left: 4.19rem;
+      left: 4.35rem;
       .gift2999-1 {
-        width: 0.86rem;
-        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift2999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        filter: grayscale(50%);
-        cursor: default;
       }
     }
     .recharge-reword4999{
-      left: 5.11rem;
+      left: 5.45rem;
       .gift4999-1 {
-        width: 0.86rem;
-        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift4999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        filter: grayscale(50%);
-        cursor: default;
       }
     }
     .recharge-reword9999{
-      left: 6rem;
+      left: 6.45rem;
       .gift9999-1 {
-        width: 0.86rem;
-        height: 1.33rem;
         background: url("~@/assets/wap/common/recharge/gift9999-1.png") no-repeat center;
-        background-size: 100% 100%;
-        filter: grayscale(50%);
-        cursor: default;
       }
     }
     .gift-shake {
@@ -575,12 +553,12 @@ export default {
     }
   }
   .progress {
-    width: 5.61rem;
+    width: 6.51rem;
     margin: 0.15rem auto 0 auto;
     position: relative;
     .cup {
       position: absolute;
-      top: -0.07rem;
+      top: -0.02rem;
       display: block;
       width: 0.37rem;
       height: 0.3rem;
@@ -592,50 +570,49 @@ export default {
       background-size: 100% 100%;
     }
     .cup-499 {
-      left: 0.75rem;
+      left: 0.9rem;
       background: url("~@/assets/wap/common/recharge/cup499.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-999 {
-      left: 1.75rem;
+      left: 2.02rem;
       background: url("~@/assets/wap/common/recharge/cup999.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-1999 {
-      left: 2.7rem;
+      left: 3.15rem;
       background: url("~@/assets/wap/common/recharge/cup1999.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-2999 {
-      left: 3.65rem;
+      left: 4.25rem;
       background: url("~@/assets/wap/common/recharge/cup2999.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-4999 {
-      left: 4.55rem;
+      left: 5.35rem;
       background: url("~@/assets/wap/common/recharge/cup4999.png") no-repeat;
       background-size: 100% 100%;
     }
     .cup-9999 {
-      left: 5.45rem;
+      left: 6.35rem;
       background: url("~@/assets/wap/common/recharge/cup9999.png") no-repeat;
       background-size: 100% 100%;
     }
     .pro-gray {
-      width: 5.61rem;
-      height: 0.2rem;
+      width: 6.51rem;
+      height: 0.28rem;
       background: url("~@/assets/wap/common/recharge/pro.png") no-repeat center;
       background-size: 100% 100%;
       position: relative;
       .pro-red {
         position: absolute;
-        top: 0.02rem;
+        top: 0;
         left: 0;
-        height: 0.15rem;
-        width: 5.61rem;
-        background: url("~@/assets/wap/common/recharge/achieved.png");
-        background-size: 0% 100%;
-        background-repeat: no-repeat; /* 不重复显示背景图像 */
+        width: 6.51rem;
+        height: 0.28rem;
+        background: url("~@/assets/wap/common/recharge/achieved.png") no-repeat left top;
+        background-size: 6.51rem 0.28rem;
       }
     }
     .recharge-tip-btn{
@@ -694,16 +671,22 @@ export default {
     font-weight: bold;
     font-size: 0.2rem;
     color: #642404;
+    margin-left: 2.8rem;
     //margin-top: 0.15rem;
     text-transform: uppercase;
     .recharged-total{
-      height: 0.3rem;
+      margin-left: 0.15rem;
       display: flex;
       flex-direction: row;
       flex-wrap: nowrap;
       justify-content: center;
       align-items: center;
-      color: #ffffe4;
+      color: #624130;
+      width: 1.41rem;
+      height: 0.59rem;
+      background-image: url("~@/assets/wap/common/recharge/recharged-bg.png");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
       i{
         margin: 0 0.05rem;
         width: 0.19rem;
@@ -727,7 +710,7 @@ export default {
     font-weight: 500;
     text-transform: uppercase;
     white-space: pre-wrap;
-    //margin-top: 0.2rem;
+    margin-top: 0.25rem;
     color: #642404;
     a{
       text-decoration: underline;
@@ -744,18 +727,18 @@ export default {
     }
   }
   .recharge-rule-btn {
-    width: 6.88rem;
-    height: 0.9rem;
-    background: url("~@/assets/wap/common/recharge/rule-bg.png") no-repeat right;
+    width: 5.97rem;
+    height: 0.71rem;
+    background: url("~@/assets/wap/common/2/rule-bg.png") no-repeat right;
     background-size: 100% 100%;
     text-transform: uppercase;
-    font-size: 0.3rem;
     color: #ffffff;
-    text-align: center;
-    line-height: 0.85rem;
-    margin: 0.9rem auto 0.6rem auto;
+    font-size: 0.26rem;
     font-weight: bold;
-    text-shadow: #00675e 0.02rem 0 0.02rem, #00675e -0.02rem 0 0.02rem, #00675e 0 -0.02rem 0.02rem, #00675e 0 0.02rem 0.02rem;
+    text-shadow: #9a6837 0.02rem 0 0.02rem, #9a6837 -0.02rem 0 0.02rem, #9a6837 0 -0.02rem 0.02rem, #9a6837 0 0.02rem 0.02rem;
+    text-align: center;
+    line-height: 0.75rem;
+    margin: 0.1rem auto 0.3rem auto;
   }
   .expression-tip-bg{
     width: 100%;
@@ -778,11 +761,11 @@ export default {
       flex-direction: column;
       align-items: center;
       .expression-img{
-        width: 5.14rem;
+        width: 4.71rem;
         height: auto;
       }
       .skin-img{
-        width: 4.82rem;
+        width: 7.5rem;
         height: auto;
       }
       .expression-close{

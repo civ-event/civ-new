@@ -1,0 +1,20 @@
+{
+  "name": "civ-event-e2e-tests",
+  "version": "1.0.0",
+  "description": "活动页面 Playwright 自动化冒烟测试",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:mobile": "playwright test --project=mobile-chrome",
+    "test:desktop": "playwright test --project=desktop-chrome",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report ./reports/html",
+    "db:cleanup": "bash ../scripts/db-cleanup/cleanup.sh"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.45.0",
+    "dotenv": "^16.4.5"
+  }
+}

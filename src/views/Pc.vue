@@ -47,9 +47,9 @@
       <img style="display: none" src="~@/assets/pc/common/float/recharge-lottery-hover.png">
       <img style="display: none" src="~@/assets/pc/common/float/thank-you-hover.png">
       <a href="#page2"><div class="sign-in" ><div class="sign-in-text">{{ language.module1Title }}</div></div></a>
-<!--      <a href="#puzzle-page"><div class="puzzle-event" > <div class="puzzle-text">{{ language.puzzleEventBtnName }} </div></div></a>-->
       <a href="#recharge-page"><div class="recharge-event" > <div class="recharge-event-text">{{ language.rechargeButtonName }} </div></div></a>
-      <a href="#page3"><div class="free-lottery" ><div class="free-lottery-text">{{ language.module2Title }}</div></div></a>
+      <a href="#puzzle-page"><div class="puzzle-event" > <div class="puzzle-text">{{ language.puzzleEventBtnName }} </div></div></a>
+<!--      <a href="#page3"><div class="free-lottery" ><div class="free-lottery-text">{{ language.module2Title }}</div></div></a>-->
 <!--      <a href="#recharge-lottery-page"><div class="recharge-lottery" ><div class="recharge-lottery-text">{{ language.rechargeGiftEventBtnName }}</div></div></a>-->
 <!--      <a href="#recharge-lottery-page"><div class="recharge-lottery" ><div class="recharge-lottery-text">{{ language.rechargeGiftEventBtnName }}</div></div></a>-->
 <!--      <a href="#thank-you-page"><div class="thank-you" ><div class="thank-you-text">{{ language.thankYouEventBtnName }}</div></div></a>-->
@@ -59,9 +59,9 @@
     <PcPart2></PcPart2>
 <!--    <PcRechargeLotteryPart :payUrl="payUrl"></PcRechargeLotteryPart>-->
 <!--    <PcThankYouPart ></PcThankYouPart>-->
-<!--    <PcPuzzlePart :payUrl="payUrl"></PcPuzzlePart>-->
     <PcRechargePart :payUrl="payUrl" :rechargeConfig="rechargeConfig"></PcRechargePart>
-    <PcPart3 :payUrl="payUrl"></PcPart3>
+<!--    <PcPart3 :payUrl="payUrl"></PcPart3>-->
+    <PcPuzzlePart :payUrl="payUrl"></PcPuzzlePart>
     <PcPart4></PcPart4>
     <!-- 登录-->
     <div class="login-box" v-if="$store.state.showloginDialog">
@@ -483,53 +483,40 @@ export default {
 
     }
     .puzzle-event{
-      top: 71px;
+      top: 133px;
       left: 0;
       position: absolute;
-      //padding: 20px 20px 0 20px;
-      width: 312px;
-      height: 65px;
-      line-height: 27px;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-content: center;
-      align-items: center;
-      cursor:pointer;
-      background: url("~@/assets/pc/common/float/puzzle-event.png") no-repeat center;
+      width: 190px;
+      height: 149px;
+      line-height: 18px;
+      background: url("~@/assets/pc/common/float/free-lottery.png") no-repeat center;
       background-size: 100% 100%;
     }
-    .puzzle-event:hover{
-      top: 71px;
-      left: 0;
-      position: absolute;
-      //padding: 20px 20px 0 20px;
-      width: 312px;
-      height: 65px;
-      line-height: 27px;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-content: center;
-      align-items: center;
-      background: url("~@/assets/pc/common/float/puzzle-event-hover.png") no-repeat center;
-      background-size: 100% 100%;
-    }
+    //.free-puzzle-event:hover{
+    //  color: #c4691f!important;
+    //  top: 128px;
+    //  left: 0;
+    //  position: absolute;
+    //  width: 312px;
+    //  height: 60px;
+    //  line-height: 69px;
+    //  background: url("~@/assets/pc/common/float/free-lottery-hover.png") no-repeat center;
+    //  background-size: 100% 100%;
+    //}
     .puzzle-text{
+      text-transform: uppercase;
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
-      align-content: center;
       align-items: center;
-      justify-content: right;
-      width: 382px;
-      margin-left: -140px;
-      margin-top: -4px;
+      justify-content: center;
+      width: 170px;
+      margin: 20px 10px 0 10px;
       font-weight: bold;
-      height: 68px;
-      line-height: 32px;
+      height: 40px;
+      line-height: 18px;
       /* 1. 设置渐变背景 */
-      background: linear-gradient(180deg, #c25915, #d0840d);
+      background: linear-gradient(180deg, #866142, #866142);
       /* 2. 裁剪背景到文字区域 */
       -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
       background-clip: text;
@@ -537,26 +524,25 @@ export default {
       color: transparent;
       /* 或使用 -webkit-text-fill-color: transparent; */
       /* 4. 使用filter添加阴影 */
-      filter: drop-shadow(1px 1px 1px #EAEAEAFF)
-      drop-shadow(-1px -1px 1px #EAEAEAFF)
-      drop-shadow(1px -1px 1px #EAEAEAFF)
-      drop-shadow(-1px 1px 1px #EAEAEAFF);
+      //filter: drop-shadow(1px 1px 1px #EAEAEAFF)
+      //drop-shadow(-1px -1px 1px #EAEAEAFF)
+      //drop-shadow(1px -1px 1px #EAEAEAFF)
+      //drop-shadow(-1px 1px 1px #EAEAEAFF);
     }
     .puzzle-text:hover{
+      text-transform: uppercase;
       display: flex;
       flex-direction: row;
       flex-wrap: wrap;
-      align-content: center;
       align-items: center;
-      justify-content: right;
-      width: 382px;
-      margin-left: -140px;
-      margin-top: -4px;
+      justify-content: center;
+      width: 170px;
+      margin: 20px 10px 0 10px;
       font-weight: bold;
-      height: 68px;
-      line-height: 32px;
+      height: 40px;
+      line-height: 18px;
       /* 1. 设置渐变背景 */
-      background-image: linear-gradient(180deg, #fff710, #ffba1e);
+      background-image: linear-gradient(180deg, #b4520f, #db711f);
       /* 2. 裁剪背景到文字区域 */
       -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
       background-clip: text;
@@ -564,16 +550,14 @@ export default {
       color: transparent;
       /* 或使用 -webkit-text-fill-color: transparent; */
       /* 4. 使用filter添加阴影 */
-      //filter: drop-shadow(1px 1px 1px #ffffff)
-      //drop-shadow(-1px -1px 1px #ffffff)
-      //drop-shadow(1px -1px 1px #ffffff)
-      //drop-shadow(-1px 1px 1px #ffffff);
-      filter: drop-shadow(2px 2px 2px #834a00)
-      drop-shadow(-2px -2px 2px #834a00)
-      drop-shadow(2px -2px 2px #834a00)
-      drop-shadow(-2px 2px 2px #834a00);
+      //filter: drop-shadow(2px 2px 2px #834a00)
+      //drop-shadow(-2px -2px 2px #834a00)
+      //drop-shadow(2px -2px 2px #834a00)
+      //drop-shadow(-2px 2px 2px #834a00);
 
     }
+
+
     .sign-in{
       top:0px;
       left: 0;

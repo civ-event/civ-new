@@ -123,6 +123,7 @@ export default new Vuex.Store({
     isReceivedPuzzleMilestone1Reward: null, // 拼图成就1（完成1关）奖励是否已领取
     isReceivedPuzzleMilestone2Reward: null, // 拼图成就2（完成2关）奖励是否已领取
     isReceivedPuzzleMilestone3Reward: null, // 拼图成就3（完成3关）奖励是否已领取
+    isReceivedPuzzleMilestone4Reward: null, // 拼图成就4（完成4关）奖励是否已领取
     isReceivedThankYouReward: true, // 是否已领取感谢奖品
     thankYouRewards: [], // 感谢奖励 [1,2,3,4,5,6,7,8,9,10]
     lotteryRewards: [], // 大转盘抽中奖品要展示的奖励 [1]  [1,2,3,4,5,6,7,8,9,10]
@@ -154,7 +155,7 @@ export default new Vuex.Store({
     currentTime: '',  // 显示根据时区格式化后的当前服务器时间
     prohibitedOperation: false, // 当值为true时，禁止操作（用来防止页面连续点击）
     // 拼图相关状态
-    placed: [[], [], []], // 每一关已放置的格子索引，如 [[0,3,7,2],[1,2,3],[2, 3, 4, 1, 0]]  碎片位置从0开始
+    placed: [[], [], [], []], // 每一关已放置的格子索引，如 [[0,3,7,2],[1,2,3],[2, 3, 4, 1, 0],[]]  碎片位置从0开始
     bag: [], // 拼图碎片列表 [{id, level, index}]    [{唯一标识,关卡从0开始,第几个碎片从0开始}]
     puzzleTasksStatus: { // 拼图任务完成状态
       checkIn: false,  // true为可领取状态
@@ -226,10 +227,17 @@ export default new Vuex.Store({
       state.bag = bag;
     },
     PUZZLE_SET_ALL_PLACED(state, placed) {
-      state.placed = placed;
+      // 确保 placed 始终是长度为 4 的数组，每个元素为数组
+      const safePlaced = [[], [], [], []];
+      if (Array.isArray(placed)) {
+        for (let i = 0; i < 4; i++) {
+          safePlaced[i] = Array.isArray(placed[i]) ? placed[i] : [];
+        }
+      }
+      state.placed = safePlaced;
     },
     PUZZLE_RESET(state) {
-      state.placed = [[], [], []];
+      state.placed = [[], [], [], []];
       state.bag = [];
     },
     CHANGE_IS_RECEIVED_THANK_YOU_REWARD(state, status) {
@@ -279,6 +287,9 @@ export default new Vuex.Store({
     },
     CHANGE_IS_RECEIVED_PUZZLE_MILESTONE_3REWARD(state, status) {
       state.isReceivedPuzzleMilestone3Reward = status;
+    },
+    CHANGE_IS_RECEIVED_PUZZLE_MILESTONE_4REWARD(state, status) {
+      state.isReceivedPuzzleMilestone4Reward = status;
     },
     CHANGE_RECHARGE_LOTTERY_CUMULATIVE_TOTAL(state, num) {
       state.rechargeLotteryCumulativeTotal = num;
@@ -1023,7 +1034,7 @@ export default new Vuex.Store({
         if (role.hasOwnProperty('puzzle')) {
           commit("CHANGE_PUZZLE_REWARD_RECORDS", role.puzzle.cp_rewards || []);
           commit("PUZZLE_SET_BAG", role.puzzle.bag || []);
-          commit("PUZZLE_SET_ALL_PLACED", role.puzzle.placed || [[], [], []]);
+          commit("PUZZLE_SET_ALL_PLACED", role.puzzle.placed || [[], [], [], []]);
           if (role.puzzle.milestones) {
             role.puzzle.milestones.forEach(milestone => {
               if (milestone.milestone === 1) {
@@ -1032,6 +1043,8 @@ export default new Vuex.Store({
                 commit("CHANGE_IS_RECEIVED_PUZZLE_MILESTONE_2REWARD", milestone.status === "claimed");
               } else if (milestone.milestone === 3) {
                 commit("CHANGE_IS_RECEIVED_PUZZLE_MILESTONE_3REWARD", milestone.status === "claimed");
+              } else if (milestone.milestone === 4) {
+                commit("CHANGE_IS_RECEIVED_PUZZLE_MILESTONE_4REWARD", milestone.status === "claimed");
               }
             });
           }
@@ -1101,6 +1114,7 @@ export default new Vuex.Store({
         commit("CHANGE_IS_RECEIVED_PUZZLE_MILESTONE_1REWARD", false);
         commit("CHANGE_IS_RECEIVED_PUZZLE_MILESTONE_2REWARD", false);
         commit("CHANGE_IS_RECEIVED_PUZZLE_MILESTONE_3REWARD", false);
+        commit("CHANGE_IS_RECEIVED_PUZZLE_MILESTONE_4REWARD", false);
         commit("PUZZLE_RESET");
         commit("CHANGE_IS_HAS_ROLE", false);
         commit("CHANGE_IS_LOGIN", false);
@@ -1332,7 +1346,8 @@ export default new Vuex.Store({
       if (state.prohibitedOperation) {
         return;
       }
-      const taskIds = ['daily_checkin', 'share_fb_group', 'visit_recharge', 'share_activity'];
+      // const taskIds = ['daily_checkin', 'share_fb_group', 'visit_recharge', 'share_activity'];
+      const taskIds = ['daily_checkin', 'visit_recharge', 'share_activity'];
       const params = {
         server_id: state.serverId,
         role_id: state.roleId,
