@@ -241,12 +241,14 @@ export default {
 
 
   .nav {
-    height: 0.85rem;
+    height: 0.95rem;
     width: 7.5rem;
-    background: #875b3f;
+    //background: #875b3f;
     z-index: 999;
     position: fixed;
     border-bottom: 0.02rem solid #e7d58e;
+    background: url("~@/assets/wap/common/nav/nav-bg.png") no-repeat center;
+    background-size: 100% 100%;
     .logo {
       width: 1.27rem;
       height: 0.7rem;
