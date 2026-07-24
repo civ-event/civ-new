@@ -161,7 +161,7 @@
           <div class="probability-text">{{ language.puzzleEventProbability[10] }}</div>
         </div>
         <div class="rule-probability">
-          <ExternalLink :href="payUrl" class="probability-text probability-link">{{ language.puzzleEventProbability[0] }}</ExternalLink>
+          <ExternalLink :href="payUrl" @click.native="$store.dispatch('reportRechargePageButtonClick')" class="probability-text probability-link">{{ language.puzzleEventProbability[0] }}</ExternalLink>
         </div>
       </div>
     </div>
