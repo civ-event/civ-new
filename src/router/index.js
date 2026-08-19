@@ -66,6 +66,11 @@ const routes = [
     component: Home,
   },
   {
+    path: "/ar",
+    name: "arHome",
+    component: Home,
+  },
+  {
     path: "*",
     name: "NotFound",
     component: Home, // 或者你可以创建一个专门的 NotFound 组件
