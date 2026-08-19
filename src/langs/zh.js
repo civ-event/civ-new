@@ -113,7 +113,7 @@ const languages = {
   module2WheelEventDescription1: "1. 族长大人在活动期间使用抽奖券进行抽奖，必定会获得一份奖励。该奖励将发送到族长大人的游戏内信箱。",
   module2WheelEventDescription2: "2. 每日剩余的抽奖券可以累积使用，系统不会清除，可在活动结束前使用。",
   module2WheelEventDescription3: "3. 抽奖券获得方式：族长大人在活动期间，每日参加签到活动可获得3张免费抽奖券。在活动期间内成功登录《Pop Epoch》1次可获得3张免费抽奖券。",
-  module2WheelEventDescription4_1: "4. 其中大奖"充值优惠券(限＄19.99档位使用)"每个角色最多可获得一次。获得优惠券后，奖励会自动发放到族长大人的充值页面账号，该优惠券仅可在《Pop Epoch》的",
+  module2WheelEventDescription4_1: "4. 其中大奖\u201C充值优惠券(限＄19.99档位使用)\u201D每个角色最多可获得一次。获得优惠券后，奖励会自动发放到族长大人的充值页面账号，该优惠券仅可在《Pop Epoch》的",
   module2WheelEventDescription4_2: "官方充值中心",
   module2WheelEventDescription4_3: "使用，请在优惠券的有效期限内使用该优惠券。",
   module2WheelEventDescription5: "5. 该折扣券只能在《Pop Epoch》的官方充值中心使用，使用时会提供10%的折扣。(该折扣券只能用于＄19.99的档位) *实际折扣请以实际展示为准。",
