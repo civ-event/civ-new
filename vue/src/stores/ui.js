@@ -5,6 +5,7 @@ export const useUiStore = defineStore('ui', {
     loading: false,
     toast: null,
     toastTimer: null,
+    loginModalVisible: false,
     characterModalVisible: false,
     rewardHistoryModalVisible: false,
     ticketHistoryModalVisible: false,
@@ -17,6 +18,12 @@ export const useUiStore = defineStore('ui', {
     },
     hideLoading() {
       this.loading = false;
+    },
+    openLoginModal() {
+      this.loginModalVisible = true;
+    },
+    closeLoginModal() {
+      this.loginModalVisible = false;
     },
     openCharacterModal() {
       this.characterModalVisible = true;

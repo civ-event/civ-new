@@ -35,7 +35,7 @@ function persistRoleCache() {
   }
 }
 
-/** 刷新页面时从 sessionStorage 恢复角色（user-extend-info 404 时的本地兜底） */
+/** 刷新页面时从 sessionStorage 恢复角色（测试服无 user-extend-info 时的本地兜底） */
 export function restoreRoleCacheFromSession() {
   if (!canUseSessionStorage()) return false;
   try {

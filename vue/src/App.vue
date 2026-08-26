@@ -660,10 +660,23 @@
       <div class="ellipse-6 layer"></div>
       <div class="btn-confirm-2 layer"></div>
     </div>
-    <div class="denglu layer-group is-clickable" @click="handleLoginClick">
+    <div class="denglu layer-group is-clickable" @click.stop="onAccountButtonClick">
       <div class="rect-16 layer"></div>
       <div class="denglu-text layer">
         <span>{{ userStore.isLoggedIn ? userStore.displayName : t('nav.login') }}</span>
+      </div>
+      <div
+        v-show="userStore.isLoggedIn && accountMenuVisible"
+        class="account-dropdown"
+        @click.stop
+      >
+        <div class="account-dropdown__item" @click="onSwitchCharacterClick">
+          {{ t('nav.switchRole') }}
+        </div>
+        <hr class="account-dropdown__line" />
+        <div class="account-dropdown__item" @click="onLogoutClick">
+          {{ t('nav.logout') }}
+        </div>
       </div>
     </div>
     <div class="btn-download layer-group is-clickable" @click="handleDownloadClick">
@@ -759,6 +772,7 @@
   </div>
   <AppToast />
   <AppLoading />
+  <LoginModal />
   <CharacterSelectModal />
   <RewardHistoryModal />
   <TicketHistoryModal />
@@ -772,6 +786,7 @@ import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import AppLoading from './components/AppLoading.vue'
 import AppToast from './components/AppToast.vue'
+import LoginModal from './components/LoginModal.vue'
 import CharacterSelectModal from './components/CharacterSelectModal.vue'
 import LanguageMenu from './components/LanguageMenu.vue'
 import RewardHistoryModal from './components/RewardHistoryModal.vue'
@@ -811,6 +826,12 @@ async function trySelectRoleFromSdk() {
 
 const { t, tm, locale } = useI18n()
 
+function syncDocumentTitle() {
+  document.title = t('meta.title')
+}
+
+watch(locale, syncDocumentTitle, { immediate: true })
+
 const wheelProbabilityLeft = computed(() => {
   const lines = tm('wheel.probabilityLeft')
   return Array.isArray(lines) ? lines : []
@@ -823,10 +844,34 @@ const wheelProbabilityRight = computed(() => {
 
 const {
   handleLoginClick,
+  handleLogout,
   handleDownloadClick,
   handleFacebookClick,
   handleDiscordClick,
+  openCharacterSelectModal,
 } = useGlobalActions()
+
+const accountMenuVisible = ref(false)
+
+function onAccountButtonClick() {
+  if (!userStore.isLoggedIn) {
+    accountMenuVisible.value = false
+    handleLoginClick()
+    return
+  }
+  languageMenuVisible.value = false
+  accountMenuVisible.value = !accountMenuVisible.value
+}
+
+async function onSwitchCharacterClick() {
+  accountMenuVisible.value = false
+  await openCharacterSelectModal()
+}
+
+async function onLogoutClick() {
+  accountMenuVisible.value = false
+  await handleLogout()
+}
 
 const {
   checkedDays,
@@ -881,6 +926,7 @@ const currentLanguageLabel = computed(
 )
 
 function toggleLanguageMenu() {
+  accountMenuVisible.value = false
   languageMenuVisible.value = !languageMenuVisible.value
 }
 
@@ -897,67 +943,38 @@ function openFooterLink(type) {
 }
 
 watch(
-  () => userStore.canParticipate,
-  (canParticipate) => {
-    if (canParticipate) {
+  () => ({
+    canParticipate: userStore.canParticipate,
+    roleId: userStore.role?.roleId || '',
+  }),
+  (curr, prev) => {
+    // 合并原 canParticipate / roleId 两个 watch，避免登录后连环刷两轮玩法接口
+    if (!curr.canParticipate) {
+      refreshCheckinStatus()
+      refreshWheelInfo()
+      refreshTopupProgress()
+      return
+    }
+    const roleChanged = !prev || prev.roleId !== curr.roleId
+    const justBecameEligible = !prev?.canParticipate
+    if (justBecameEligible || roleChanged) {
       refreshCheckinStatus()
       refreshWheelInfo()
       refreshTopupProgress()
     }
   },
-  { immediate: true },
 )
 
-watch(
-  () => userStore.role?.roleId,
-  (roleId, prevRoleId) => {
-    if (roleId && roleId !== prevRoleId && userStore.canParticipate) {
-      refreshCheckinStatus()
-      refreshWheelInfo()
-      refreshTopupProgress()
-    }
-  },
-)
-
-const DESIGN_WIDTH = 1920
-const DESIGN_HEIGHT = 8318
-const MOBILE_MAX_WIDTH = 768
-const scale = ref(1)
-
-const { scrollToSection, scrollToTop, getTabClass: getNavTabClass } = useSectionNav(scale)
-
-function updateScale() {
-  const w = window.visualViewport?.width ?? window.innerWidth
-  if (w <= MOBILE_MAX_WIDTH) {
-    scale.value = w / DESIGN_WIDTH
-    return
-  }
-  scale.value = Math.min(1, w / DESIGN_WIDTH)
-}
-
-//async function bootstrapAppData() {
-//  try {
-//    await Promise.all([
-//      activityStore.loadInfo(),
-//      userStore.loadSession(),
-//    ])
-//    syncServerOffset()
-//  } catch (error) {
-//    console.error('[bootstrap] failed to load initial data', error)
-//  }
-//}
 async function bootstrapAppData() {
   try {
-    // 自动登录：WebView 用 SDK token，浏览器用 URL player_token / env token / localStorage
-    if (!userStore.isLoggedIn) {
-      try {
-        const token = await resolveLoginToken()
-        if (token) {
-          await userStore.login({ accessToken: token })
-        }
-      } catch (e) {
-        console.warn('[auto-login] failed', e)
+    // 只负责把可用 token 写入 localStorage；会话恢复统一走一次 loadSession
+    try {
+      const token = await resolveLoginToken()
+      if (token) {
+        localStorage.setItem('accessToken', token)
       }
+    } catch (e) {
+      console.warn('[auto-login] resolve token failed', e)
     }
 
     await Promise.all([
@@ -972,6 +989,18 @@ async function bootstrapAppData() {
   } catch (error) {
     console.error('[bootstrap] failed to load initial data', error)
   }
+}
+
+const DESIGN_WIDTH = 1920
+const DESIGN_HEIGHT = 8318
+const scale = ref(1)
+
+const { scrollToSection, scrollToTop, getTabClass: getNavTabClass } = useSectionNav(scale)
+
+function updateScale() {
+  const w = window.visualViewport?.width ?? window.innerWidth
+  // 始终按视口宽度等比缩放，避免宽屏最大化时右侧露出白底
+  scale.value = w / DESIGN_WIDTH
 }
 
 const viewportStyle = computed(() => ({
@@ -1004,8 +1033,12 @@ onUnmounted(() => {
 function handleDocumentClick(event) {
   const target = event.target
   if (!(target instanceof Element)) return
-  if (target.closest('.xuanzeyu') || target.closest('.language-menu')) return
-  languageMenuVisible.value = false
+  if (!(target.closest('.xuanzeyu') || target.closest('.language-menu'))) {
+    languageMenuVisible.value = false
+  }
+  if (!(target.closest('.denglu') || target.closest('.account-dropdown'))) {
+    accountMenuVisible.value = false
+  }
 }
 </script>
 
@@ -1019,7 +1052,7 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     overflow-y: auto;
-    background: #fff;
+    background: #0b1a12;
 }
 
 .scale-viewport {
@@ -1035,7 +1068,7 @@ body {
   width: 1920px;
   height: 8318px;
   overflow: hidden;
-  background: #fff;
+  background: #0b1a12;
 }
 
 .bg {
@@ -3299,7 +3332,8 @@ body {
 .zhiding-fixed-host {
   position: fixed;
   top: 50%;
-  right: max(12px, calc((100vw - 1920px) / 2 + 45px));
+  /* 内容已按视口铺满，侧栏贴设计稿右侧间距即可 */
+  right: 45px;
   z-index: 10001;
   width: 176px;
   height: 265px;
@@ -3649,6 +3683,41 @@ body {
   min-width: 128px;
   max-width: 200px;
   height: 58px;
+}
+.account-dropdown {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 320;
+  min-width: 200px;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.72);
+  border: 2px solid #beb7af;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.account-dropdown__item {
+  width: 100%;
+  padding: 8px 16px;
+  text-align: center;
+  cursor: pointer;
+}
+.account-dropdown__item:hover {
+  color: #df472b;
+}
+.account-dropdown__line {
+  width: 90%;
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid #beb7af;
 }
 .rect-16 {
   position: absolute;

@@ -9,6 +9,20 @@ import {
 
 const TOKEN_KEY = 'accessToken';
 
+function applySession(store, data) {
+  store.isLoggedIn = Boolean(data?.isLoggedIn);
+  store.token = data?.token ?? null;
+  store.userName = data?.userName ?? null;
+  store.role = data?.role ?? null;
+  if (store.token) {
+    localStorage.setItem(TOKEN_KEY, store.token);
+  } else {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem('civ_event_token');
+  }
+  store.loaded = true;
+}
+
 export const useUserStore = defineStore('user', {
   state: () => ({
     loaded: false,
@@ -26,24 +40,17 @@ export const useUserStore = defineStore('user', {
   actions: {
     async loadSession() {
       const data = await fetchSession();
-      this.isLoggedIn = Boolean(data.isLoggedIn);
-      this.token = data.token ?? null;
-      this.userName = data.userName ?? null;
-      this.role = data.role ?? null;
-      if (this.token) {
-        localStorage.setItem(TOKEN_KEY, this.token);
-      } else {
-        localStorage.removeItem(TOKEN_KEY);
-        localStorage.removeItem('civ_event_token');
-      }
-      this.loaded = true;
+      applySession(this, data);
     },
     async login(payload = {}) {
+      // legacyLogin 已完成 login-and-bind-roles + 累充拉取，这里直接灌会话，避免再 loadSession
       const data = await loginApi(payload);
-      this.token = data.token;
-      this.isLoggedIn = true;
-      localStorage.setItem(TOKEN_KEY, data.token);
-      await this.loadSession();
+      applySession(this, {
+        isLoggedIn: true,
+        token: data.token,
+        userName: data.userName ?? null,
+        role: data.role ?? null,
+      });
       return data;
     },
     async loadRoles() {
@@ -52,9 +59,9 @@ export const useUserStore = defineStore('user', {
       return this.roles;
     },
     async selectRole(roleId) {
+      // legacySelectRole 已更新角色缓存与累充，勿再 loadSession（会重复 login-and-bind-roles）
       const data = await selectRoleApi({ roleId });
       this.role = data.role;
-      await this.loadSession();
       return data.role;
     },
     setRole(role) {

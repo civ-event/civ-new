@@ -37,6 +37,16 @@ import {
 
 const time = () => getLegacyTimeParam();
 
+/** 并发去重：同一 token/role 的 login-and-bind-roles 只打一次 */
+let loginBindInflight = null;
+let loginBindKey = '';
+
+/** 并发/短时去重：同一角色累充查询 */
+let rechargeInflight = null;
+let rechargeKey = '';
+let rechargeAt = 0;
+const RECHARGE_CACHE_TTL_MS = 2500;
+
 function pickRoleFromLoginResponse(roles = [], roleId) {
   if (!roles.length) return null;
   if (roleId) {
@@ -49,27 +59,42 @@ function pickRoleFromLoginResponse(roles = [], roleId) {
 }
 
 async function applyLoginAndBindRoles(accessToken, roleId) {
-  const urlParams = readUrlParams();
-  const data = await legacyPut('/oauth/login-and-bind-roles', {
-    accessToken,
-    roleId: roleId || urlParams.roleId || undefined,
-    source: legacyConfig.source,
-  });
-
-  const token = data?.accessToken ?? accessToken;
-  storeToken(token);
-  setUserMeta({
-    playerId: data?.user_info?.player_id,
-    userName: data?.user_info?.username,
-  });
-
-  const roles = data?.roles ?? [];
-  setBindedRoles(roles);
-  const role = pickRoleFromLoginResponse(roles, roleId);
-  if (role) {
-    setRole(role);
+  const key = `${accessToken}::${roleId || ''}`;
+  if (loginBindInflight && loginBindKey === key) {
+    return loginBindInflight;
   }
-  return role;
+
+  loginBindKey = key;
+  loginBindInflight = (async () => {
+    const urlParams = readUrlParams();
+    const data = await legacyPut('/oauth/login-and-bind-roles', {
+      accessToken,
+      roleId: roleId || urlParams.roleId || undefined,
+      source: legacyConfig.source,
+    });
+
+    const token = data?.accessToken ?? accessToken;
+    storeToken(token);
+    setUserMeta({
+      playerId: data?.user_info?.player_id,
+      userName: data?.user_info?.username,
+    });
+
+    const roles = data?.roles ?? [];
+    setBindedRoles(roles);
+    const role = pickRoleFromLoginResponse(roles, roleId);
+    if (role) {
+      setRole(role);
+    }
+    return role;
+  })().finally(() => {
+    if (loginBindKey === key) {
+      loginBindInflight = null;
+      loginBindKey = '';
+    }
+  });
+
+  return loginBindInflight;
 }
 
 async function restoreRoleViaLogin(accessToken) {
@@ -81,35 +106,68 @@ async function restoreRoleViaLogin(accessToken) {
   }
 }
 
-async function refreshRoleFromServer() {
-  const data = await legacyGetOptional('/user/user-extend-info', withSource({ time: time() }));
-  if (!data) {
+/**
+ * 刷新当前角色聚合状态。
+ * 测试服未部署 GET /user/user-extend-info（404），因此：
+ * - 会话恢复走 login-and-bind-roles
+ * - 玩法刷新优先用本地角色缓存（由登录/签到/抽奖响应更新）
+ */
+async function refreshRoleFromServer({ forceRelogin = false } = {}) {
+  const token = localStorage.getItem('accessToken');
+  if (!token) {
     return getRoleCache().role ?? null;
   }
-  const userInfo = data?.userInfo ?? data?.roles?.[0] ?? data;
-  if (userInfo) {
-    setRole(userInfo);
+
+  if (forceRelogin) {
+    const role = await restoreRoleViaLogin(token);
+    return role ?? getRoleCache().role ?? null;
   }
-  return userInfo;
+
+  return getRoleCache().role ?? null;
 }
 
-async function refreshRechargeInfo() {
+async function refreshRechargeInfo({ force = false } = {}) {
   const ctx = getActiveRoleContext();
   if (!ctx?.roleId) return null;
 
-  const data = await legacyGet('/recharge/get-activity-period-record', withSource({
+  const key = `${ctx.roleId}::${ctx.serverId || ''}`;
+  const now = Date.now();
+
+  if (!force && rechargeInflight && rechargeKey === key) {
+    return rechargeInflight;
+  }
+  if (
+    !force
+    && rechargeKey === key
+    && now - rechargeAt < RECHARGE_CACHE_TTL_MS
+  ) {
+    return {
+      total_virtual_goods: getRoleCache().rechargeTotal,
+      milestones: getRoleCache().rechargeMilestones,
+    };
+  }
+
+  rechargeKey = key;
+  rechargeInflight = legacyGet('/recharge/get-activity-period-record', withSource({
     time: time(),
     role_id: ctx.roleId,
     server_id: ctx.serverId,
     player_id: ctx.playerId,
     game_code: legacyConfig.gameCode,
-  }, legacyConfig.oldSource));
-
-  setRechargeInfo({
-    total: data?.total_virtual_goods ?? 0,
-    milestones: data?.milestones ?? [],
+  }, legacyConfig.oldSource)).then((data) => {
+    setRechargeInfo({
+      total: data?.total_virtual_goods ?? 0,
+      milestones: data?.milestones ?? [],
+    });
+    rechargeAt = Date.now();
+    return data;
+  }).finally(() => {
+    if (rechargeKey === key) {
+      rechargeInflight = null;
+    }
   });
-  return data;
+
+  return rechargeInflight;
 }
 
 function ensureRoleContext() {
@@ -160,21 +218,10 @@ export async function legacyFetchSession() {
   restoreRoleCacheFromSession();
 
   try {
-    const extendData = await legacyGetOptional(
-      '/user/user-extend-info',
-      withSource({ time: time() }),
-    );
-
-    let role = null;
-    if (extendData) {
-      role = extendData?.userInfo ?? extendData?.roles?.[0] ?? extendData;
-      if (role) setRole(role);
-    } else {
-      // 测试服 user-extend-info 404：自动 re-login 拉取最新角色/签到/转盘状态
-      role = await restoreRoleViaLogin(token);
-      if (!role) {
-        role = getRoleCache().role ?? null;
-      }
+    // 不再请求 user-extend-info（测试服 404）；直接 re-login 拉最新角色/签到/转盘状态
+    let role = await restoreRoleViaLogin(token);
+    if (!role) {
+      role = getRoleCache().role ?? null;
     }
 
     await refreshRechargeInfo().catch(() => {});
@@ -203,12 +250,13 @@ export async function legacyLogin(payload = {}) {
   const urlParams = readUrlParams();
   const roleId = payload.roleId || urlParams.roleId || undefined;
   await applyLoginAndBindRoles(accessToken, roleId);
-  await refreshRechargeInfo().catch(() => {});
+  await refreshRechargeInfo({ force: true }).catch(() => {});
 
-  return {
-    token: localStorage.getItem('accessToken'),
-    isLoggedIn: true,
-  };
+  // 直接返回会话快照，避免上层再调 loadSession 重复 login-and-bind-roles
+  return mapSessionFromRole(
+    getRoleCache().role,
+    localStorage.getItem('accessToken'),
+  );
 }
 
 export async function legacyLogout() {
@@ -224,13 +272,7 @@ export async function legacyFetchRoles() {
     return { roles: mapRolesList(cache.bindedRoles) };
   }
 
-  const data = await legacyGetOptional('/games/get-binded-roles', withSource({ time: time() }));
-  const roles = data?.roles ?? [];
-  if (roles.length) {
-    setBindedRoles(roles);
-    return { roles: mapRolesList(roles) };
-  }
-
+  // 不再请求 get-binded-roles（测试服 400：source missing）；直接拉玩家全部角色
   const playerId = cache.playerId;
   if (!playerId) {
     return { roles: [] };
@@ -276,7 +318,7 @@ export async function legacySelectRole({ roleId }) {
     setBindedRoles(roleData?.roles ?? (role ? [role] : []));
   }
 
-  await refreshRechargeInfo().catch(() => {});
+  await refreshRechargeInfo({ force: true }).catch(() => {});
   const mapped = applyRoleToCache(getRoleCache().role);
   return { role: mapped };
 }

@@ -6,7 +6,7 @@ import { useUserStore } from '../stores/user';
 import { useWheelStore } from '../stores/wheel';
 import { ExternalLinks } from '../utils/links';
 import { getErrorMessage } from '../utils/error';
-import { resolveLoginToken } from '../bridge/auth.js';
+import { isInGameKitWebView, resolveLoginToken } from '../bridge/auth.js';
 import { openUrl } from '../bridge/navigation.js';
 import { shareToPlatform } from '../bridge/share.js';
 
@@ -42,6 +42,7 @@ export function useGlobalActions() {
       wheelStore.reset();
       topupStore.reset();
       uiStore.closeCharacterModal();
+      uiStore.closeLoginModal();
       uiStore.closeRewardHistoryModal();
       uiStore.closeTicketHistoryModal();
       uiStore.closeWinHistoryModal();
@@ -54,23 +55,38 @@ export function useGlobalActions() {
     }
   }
 
-  async function handleLoginClick() {
-    if (userStore.isLoggedIn) {
-      await handleLogout();
-      return;
-    }
-
+  async function loginWithToken(accessToken) {
     uiStore.showLoading();
     try {
-      const accessToken = await resolveLoginToken();
       await userStore.login({ accessToken });
       uiStore.showToast(t('toast.loginSuccess'), 'success');
       await openCharacterSelectModal();
+      return true;
     } catch (error) {
       uiStore.showToast(getErrorMessage(error), 'error');
+      return false;
     } finally {
       uiStore.hideLoading();
     }
+  }
+
+  /** 未登录时的登录入口；已登录由顶部账号下拉处理（切换角色 / 退出） */
+  async function handleLoginClick() {
+    if (userStore.isLoggedIn) return;
+
+    // 游戏 WebView：走 SDK token
+    if (isInGameKitWebView()) {
+      try {
+        const accessToken = await resolveLoginToken();
+        await loginWithToken(accessToken);
+      } catch (error) {
+        uiStore.showToast(getErrorMessage(error), 'error');
+      }
+      return;
+    }
+
+    // 浏览器：弹出账号登录窗（不再依赖 URL / env token）
+    uiStore.openLoginModal();
   }
 
   function handleDownloadClick() {
@@ -96,6 +112,7 @@ export function useGlobalActions() {
 
   return {
     handleLoginClick,
+    handleLogout,
     handleDownloadClick,
     handleFacebookClick,
     handleDiscordClick,

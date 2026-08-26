@@ -21,7 +21,7 @@ export function useParticipateGuard() {
       return false;
     }
     if (!userStore.isLoggedIn) {
-      uiStore.showToast(t('errors.pleaseLogin'), 'error');
+      uiStore.openLoginModal();
       return false;
     }
     if (!userStore.hasRole) {

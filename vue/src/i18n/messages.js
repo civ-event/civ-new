@@ -28,6 +28,9 @@ export function persistLocale(locale) {
 
 const baseMessages = {
   en: {
+    meta: {
+      title: 'Pop Epoch: Symphony of the Stars is now live!',
+    },
     home: {
       slogan: 'Travel through time and dominate your era!',
     },
@@ -38,6 +41,7 @@ const baseMessages = {
       topupRewards: 'Top-up Rewards',
       luckyWheel: 'Lucky Wheel',
       backToTop: 'Back to Top',
+      switchRole: 'Switch Character',
     },
     event: {
       duration: 'Event Duration: {range} (Specific time TBD)',
@@ -65,6 +69,9 @@ const baseMessages = {
     },
   },
   de: {
+    meta: {
+      title: 'Pop Epoch: Symphonie der Sterne ist jetzt live!',
+    },
     home: {
       slogan: 'Reise durch die Zeit und präge deine Ära!',
     },
@@ -75,6 +82,7 @@ const baseMessages = {
       topupRewards: 'Aufladungsbelohnungen',
       luckyWheel: 'Glücksrad',
       backToTop: 'Zurück nach oben',
+      switchRole: 'Charakter wechseln',
     },
     event: {
       duration: 'Eventdauer: {range} (Genauer Zeitpunkt folgt)',
@@ -102,6 +110,9 @@ const baseMessages = {
     },
   },
   fr: {
+    meta: {
+      title: 'Pop Epoch : Symphonie des étoiles est disponible !',
+    },
     home: {
       slogan: 'Voyagez à travers le temps et dominez votre ère !',
     },
@@ -112,6 +123,7 @@ const baseMessages = {
       topupRewards: 'Récompenses de recharge cumulative',
       luckyWheel: 'Roue de la chance',
       backToTop: 'Retour en haut',
+      switchRole: 'Changer de Personnage',
     },
     event: {
       duration: "Durée de l'événement : {range} (heure spécifique à déterminer)",
@@ -139,6 +151,9 @@ const baseMessages = {
     },
   },
   es: {
+    meta: {
+      title: '¡El evento Sinfonía de las Estrellas de Pop Epoch ha comenzado!',
+    },
     home: {
       slogan: '¡Viaja a través del tiempo y domina tu era!',
     },
@@ -149,6 +164,7 @@ const baseMessages = {
       topupRewards: 'Recompensas de recarga',
       luckyWheel: 'Rueda de la suerte',
       backToTop: 'Volver arriba',
+      switchRole: 'Cambiar de personaje',
     },
     event: {
       duration: 'Duración del evento: {range} (horario a confirmar)',
@@ -176,6 +192,9 @@ const baseMessages = {
     },
   },
   pt: {
+    meta: {
+      title: 'Pop Epoch: Sinfonia das Estrelas já está disponível!',
+    },
     home: {
       slogan: 'Viaje no tempo e domine sua era!',
     },
@@ -186,6 +205,7 @@ const baseMessages = {
       topupRewards: 'Recompensas de recarga',
       luckyWheel: 'Roda da sorte',
       backToTop: 'Voltar ao topo',
+      switchRole: 'Trocar personagem',
     },
     event: {
       duration: 'Duração do evento: {range} (Horário específico a ser definido)',
