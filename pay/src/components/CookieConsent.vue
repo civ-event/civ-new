@@ -10,6 +10,7 @@ import {
   setCookie,
   isCookieConsentAllowed,
   generateVisitorId,
+  setSignInLotteryCookie,
 } from '../utils/cookies';
 import { useUserStore } from '../stores/user';
 
@@ -29,6 +30,8 @@ function accept() {
   if (userStore.role?.role_id) {
     setCookie(ROLE_ID_COOKIE, userStore.role.role_id);
   }
+  // 对齐旧站 Cookieconsent：同意时写入导流弹窗频控 cookie
+  setSignInLotteryCookie();
 
   visible.value = false;
   document.body.classList.remove('cookie-pending');

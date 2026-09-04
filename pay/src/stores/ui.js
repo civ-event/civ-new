@@ -7,6 +7,8 @@ export const useUiStore = defineStore('ui', {
     cashier: { visible: false, title: '', url: '', mode: 'blank' },
     faqVisible: false,
     helpVisible: false,
+    /** 签到抽奖/活动导流弹窗（对齐旧站 isShowSignInLottery） */
+    signInLotteryVisible: false,
   }),
   actions: {
     showLoading() { this.loading = true; },
@@ -21,6 +23,8 @@ export const useUiStore = defineStore('ui', {
     closeFaq() { this.faqVisible = false; },
     openHelp() { this.helpVisible = true; },
     closeHelp() { this.helpVisible = false; },
+    openSignInLottery() { this.signInLotteryVisible = true; },
+    closeSignInLottery() { this.signInLotteryVisible = false; },
     showToast(message, type = 'info') {
       this.toast = { message, type };
       clearTimeout(this._t);

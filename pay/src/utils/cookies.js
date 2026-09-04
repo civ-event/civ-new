@@ -4,6 +4,9 @@ export const COOKIE_CONSENT_NAME = 'rf_cookie_consent';
 export const VISITOR_ID_COOKIE = 'visitor_id';
 /** 旧站保存登录角色的 cookie 名 */
 export const ROLE_ID_COOKIE = 'role_id';
+/** 旧站签到抽奖/活动导流弹窗频控 cookie（值=过期时间戳 ms） */
+export const SIGN_IN_LOTTERY_COOKIE = 'sign_in_lottery';
+export const SIGN_IN_LOTTERY_EXPIRE_DAYS = 1;
 
 const DEFAULT_EXPIRE_DAYS = 400;
 
@@ -56,4 +59,19 @@ export function generateVisitorId() {
     result += chars.charAt(Math.floor(Math.random() * chars.length));
   }
   return result;
+}
+
+/** 对齐旧站 SET_SIGN_IN_LOTTERY_COOKIE */
+export function setSignInLotteryCookie() {
+  const expireAt = Date.now() + SIGN_IN_LOTTERY_EXPIRE_DAYS * 24 * 60 * 60 * 1000;
+  setCookie(SIGN_IN_LOTTERY_COOKIE, String(expireAt), SIGN_IN_LOTTERY_EXPIRE_DAYS);
+}
+
+/** 无 cookie 或时间戳已过期 → 应展示弹窗 */
+export function shouldShowSignInLottery() {
+  const raw = getCookie(SIGN_IN_LOTTERY_COOKIE);
+  if (raw == null || raw === '') return true;
+  const expireAt = Number(raw);
+  if (!Number.isFinite(expireAt)) return true;
+  return Date.now() > expireAt;
 }

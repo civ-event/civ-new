@@ -19,6 +19,7 @@ import BrandAside from '../components/BrandAside.vue';
 import PayCarousel from '../components/PayCarousel.vue';
 import FaqModal from '../components/FaqModal.vue';
 import HelpModal from '../components/HelpModal.vue';
+import SignInLotteryModal from '../components/SignInLotteryModal.vue';
 import { usePay } from '../composables/usePay';
 import { useLangSwitch } from '../composables/useLangSwitch';
 import { useMpopenRem } from '../composables/useMpopenRem';
@@ -56,6 +57,7 @@ const canPay = computed(() =>
   <AppToast />
   <FaqModal />
   <HelpModal />
+  <SignInLotteryModal v-if="ready" />
 
   <!-- pay-website-box：旧站背景挂载点（slimvue 根节点） -->
   <div v-if="ready" class="pay-website-box" :dir="pageDir">

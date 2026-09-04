@@ -21,11 +21,6 @@ function closeTooltip() {
   tooltipOpen.value = false;
 }
 
-const errorText = computed(() => {
-  if (props.loginError === 'ROLE_NOT_FOUND') return t('roleNotFound');
-  if (props.loginError === 'LOGIN_FAILED') return t('loginFailed');
-  return props.loginError;
-});
 const hasInput = computed(() => Boolean(String(props.modelValue || '').trim()));
 const isError = computed(() => Boolean(props.loginError));
 </script>
@@ -96,8 +91,9 @@ const isError = computed(() => Boolean(props.loginError));
           {{ t('login') }}
         </div>
       </div>
-      <!-- 旧站 loginInputTip 默认空，仅错误时展示 -->
-      <div v-if="isError" class="tip-uid-get-red">{{ errorText }}</div>
+      <!-- 对齐旧站：始终展示 login_input_tips；错误时变红（错误文案走 toast） -->
+      <div v-if="isError" class="tip-uid-get-red">{{ t('gameIdHint') }}</div>
+      <div v-else class="tip-uid-get">{{ t('gameIdHint') }}</div>
     </div>
   </div>
 

@@ -3,6 +3,7 @@ import { usePackageStore } from '../stores/package';
 import { useUiStore } from '../stores/ui';
 import { useI18n } from '../composables/useI18n';
 import { MPOPEN_IMAGES } from '../config/mpopenAssets';
+import { resolvePackageIcon } from '../config/assetFallbacks';
 
 defineProps({
   lang: { type: String, default: 'en' },
@@ -13,7 +14,7 @@ const ui = useUiStore();
 const { t } = useI18n();
 
 function productBg(pkg) {
-  const url = pkg.eventLogo || pkg.objectUrl || '';
+  const url = resolvePackageIcon(pkg);
   if (!url || !/^https?:\/\//.test(url)) {
     return { backgroundImage: `url("${MPOPEN_IMAGES.diamond}")` };
   }

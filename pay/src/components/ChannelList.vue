@@ -1,66 +1,24 @@
 <script setup>
-import { onMounted, reactive, watch } from 'vue';
 import { usePackageStore } from '../stores/package';
 import { useI18n } from '../composables/useI18n';
+import { resolveChannelLogo } from '../config/assetFallbacks';
 
 const pkgStore = usePackageStore();
 const { t } = useI18n();
-
-/** logo 探测结果：ok 才设 background，避免 403 背景图再打一次请求 */
-const logoOk = reactive({});
-const logoBroken = reactive({});
-const probing = reactive({});
 
 function select(id) {
   pkgStore.selectChannel(id);
 }
 
-function normalizeLogo(logo) {
-  if (!logo || typeof logo !== 'string') return '';
-  const trimmed = logo.trim();
-  if (!trimmed) return '';
-  if (trimmed.startsWith('//')) return `https:${trimmed}`;
-  return trimmed;
-}
-
-function hasLogoUrl(logo) {
-  const url = normalizeLogo(logo);
-  return Boolean(url) && /^(https?:)?\/\//i.test(url);
-}
-
-function probeLogo(logo) {
-  const url = normalizeLogo(logo);
-  if (!hasLogoUrl(url) || logoOk[url] || logoBroken[url] || probing[url]) return;
-  probing[url] = true;
-  const img = new Image();
-  img.onload = () => {
-    logoOk[url] = true;
-    delete probing[url];
-  };
-  img.onerror = () => {
-    logoBroken[url] = true;
-    delete probing[url];
-  };
-  img.src = url;
-}
-
-function backgroundStyle(logo) {
-  const url = normalizeLogo(logo);
-  if (!hasLogoUrl(url) || !logoOk[url]) return {};
+function backgroundStyle(ch) {
+  const url = resolveChannelLogo(ch);
+  if (!url) return {};
   return { backgroundImage: `url(${url})` };
 }
 
 function showNameFallback(ch) {
-  const url = normalizeLogo(ch.logo);
-  return !hasLogoUrl(url) || Boolean(logoBroken[url]) || !logoOk[url];
+  return !resolveChannelLogo(ch);
 }
-
-function probeAll() {
-  pkgStore.channels.forEach((ch) => probeLogo(ch.logo));
-}
-
-onMounted(probeAll);
-watch(() => pkgStore.channels, probeAll, { deep: true });
 </script>
 
 <template>
@@ -80,7 +38,7 @@ watch(() => pkgStore.channels, probeAll, { deep: true });
         >
           <div
             class="channel-image"
-            :style="backgroundStyle(ch.logo)"
+            :style="backgroundStyle(ch)"
             :title="ch.name"
           >
             <span v-if="showNameFallback(ch)" class="channel-name-fallback">{{ ch.name }}</span>
