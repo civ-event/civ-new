@@ -37,42 +37,12 @@ body.mpopen-legacy-skin .right-part {
   min-width: 0;
 }
 
-/* —— 压过 wap.css 简化渠道样式 —— */
-body.mpopen-legacy-skin.wap .channel-list {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  gap: 0 !important;
-  grid-template-columns: none !important;
-  width: 6.8rem !important;
-  margin: 0 auto !important;
-  background: transparent !important;
-}
-
-body.mpopen-legacy-skin.wap .channel-item {
-  margin: 0.08rem !important;
-  padding: 0 !important;
-  width: 2.07rem !important;
-  height: 0.7rem !important;
-  background: #fff !important;
-  border: none !important;
-  border-radius: 0.1rem !important;
-  box-shadow: none !important;
-  color: #333 !important;
-  display: block !important;
-}
-
+/* —— 渠道通用：去掉简化卡样式干扰 —— */
 body.mpopen-legacy-skin.wap .channel-item.active,
 body.mpopen-legacy-skin.wap .channel-item:hover {
   border: none !important;
   box-shadow: none !important;
   transform: none !important;
-}
-
-body.mpopen-legacy-skin .channel-name-fallback {
-  color: #2a2118 !important;
-  font-size: 0.2rem !important;
-  font-weight: 700 !important;
-  line-height: 1.1 !important;
 }
 
 body.mpopen-legacy-skin.wap .channel-name-only {
@@ -83,6 +53,87 @@ body.mpopen-legacy-skin .channel-image {
   position: relative;
   background-size: contain !important;
   background-color: #fff;
+}
+
+/*
+ * 移动端（≤940）：用 rem 尺寸对齐 mainMax940
+ * 注意：绝不能在无 media 时用 rem+!important，否则会压过桌面 mainMin941 的 145×45px
+ */
+@media screen and (max-width: 940px) {
+  body.mpopen-legacy-skin.wap .channel-list {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0 !important;
+    grid-template-columns: none !important;
+    width: 6.8rem !important;
+    margin: 0 auto !important;
+    background: transparent !important;
+  }
+
+  body.mpopen-legacy-skin.wap .channel-item {
+    margin: 0.08rem !important;
+    padding: 0 !important;
+    width: 2.07rem !important;
+    height: 0.7rem !important;
+    background: #fff !important;
+    border: none !important;
+    border-radius: 0.1rem !important;
+    box-shadow: none !important;
+    color: #333 !important;
+    display: block !important;
+  }
+
+  body.mpopen-legacy-skin .channel-name-fallback {
+    color: #2a2118 !important;
+    font-size: 0.2rem !important;
+    font-weight: 700 !important;
+    line-height: 1.1 !important;
+  }
+}
+
+/* 桌面（≥941）：强制恢复 mainMin941 固定像素，防止被其它规则挤扁 */
+@media screen and (min-width: 941px) {
+  body.mpopen-legacy-skin.wap .channel-list {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 0 !important;
+    grid-template-columns: none !important;
+    width: 485px !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  body.mpopen-legacy-skin.wap .channel-item {
+    margin: 0.22rem 16px 0 0 !important;
+    padding: 0 !important;
+    width: 145px !important;
+    height: 45px !important;
+    background: #fff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    display: block !important;
+  }
+
+  body.mpopen-legacy-skin .channel-image {
+    width: 145px !important;
+    height: 45px !important;
+    border-radius: 8px !important;
+  }
+
+  body.mpopen-legacy-skin .channel-chosen__active {
+    top: -3px !important;
+    left: -4px !important;
+    width: 150px !important;
+    height: 50px !important;
+  }
+
+  body.mpopen-legacy-skin .channel-name-fallback {
+    color: #2a2118 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+  }
 }
 
 /* —— 压过简化支付条，完整恢复旧站 mobile-footer —— */
@@ -229,41 +280,57 @@ body.mpopen-legacy-skin .cookie-consent-container {
   z-index: 30;
 }
 
+/*
+ * 桌面 Pay Now：对齐 mainMin941
+ * - 外层 .shop-btn 宽 100%（定位容器）
+ * - 真正按钮在 span.click-btn（326×84 + buy-btn 背景）
+ * 以前把背景/小 rem 字号写在 .shop-btn 上，会被后加载的 mainMin941 拉成全宽，文字却仍是 0.28rem → 细长金条
+ */
 @media screen and (min-width: 941px) {
-  body.mpopen-legacy-skin .shop-btn.is-vue3-visible,
   body.mpopen-legacy-skin .total-price.is-vue3-visible {
     display: flex !important;
-    width: auto !important;
-    height: auto !important;
   }
 
   body.mpopen-legacy-skin .shop-btn.is-vue3-visible {
-    margin: 0.3rem auto 0.5rem;
-    width: 3.2rem;
-    height: 0.8rem;
-    align-items: center;
-    justify-content: center;
-    background-image: url('/static/mpopen/images/buy-btn.png');
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    cursor: pointer;
-    opacity: 0.55;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 10px auto 0 !important;
+    padding: 0 !important;
+    background-image: none !important;
+    background-color: transparent !important;
+    opacity: 0.6;
+    cursor: not-allowed;
+    text-align: left !important;
   }
 
   body.mpopen-legacy-skin .shop-btn.is-vue3-visible.shop-btn-active {
     opacity: 1;
+    cursor: pointer;
   }
 
-  body.mpopen-legacy-skin .shop-btn .click-btn {
-    color: #6c3214;
-    font-weight: 700;
-    font-size: 0.28rem;
+  body.mpopen-legacy-skin .shop-btn.is-vue3-visible .click-btn {
+    position: relative !important;
+    display: inline-block !important;
+    margin: 0 auto 0 233px !important;
+    width: 326px !important;
+    height: 84px !important;
+    line-height: 80px !important;
+    font-size: 36px !important;
+    font-weight: 600 !important;
+    letter-spacing: -2px !important;
+    text-align: center !important;
+    color: #fff6dd !important;
+    text-shadow: #9d5c2b 2px 0 2px, #9d5c2b -2px 0 2px, #9d5c2b 0 -2px 2px,
+      #9d5c2b 0 2px 2px !important;
+    background-image: url('/static/mpopen/images/buy-btn.png') !important;
+    background-position: 50% !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
   }
 
   body.mpopen-legacy-skin .pc-footer {
-    display: block !important;
-    width: auto !important;
-    height: auto !important;
+    display: flex !important;
   }
 }
 

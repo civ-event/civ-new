@@ -1,0 +1,42 @@
+# civ-pay-vue3 · Nginx 示例（同事内网访问）
+# 用法：复制到服务器 /etc/nginx/conf.d/ 或 include 进站点配置后 reload
+#
+# 前置：本机已执行 npm run build，产物在 dist/
+
+server {
+    listen 8080;
+    server_name _;   # 或改成内网域名 / 机器 IP
+
+    # 前端静态资源（Vite build 产物）
+    root /path/to/civ-pay-vue3/dist;
+    index index.html;
+
+    # gzip（可选）
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    # 支付 API 代理（对齐 vite.config.js 的 /pay-api）
+    # 浏览器只访问同源 /pay-api，由 Nginx 转发到测试环境，避免 CORS
+    location /pay-api/ {
+        proxy_pass https://pay-api-test.mars-era.cn/;
+        proxy_ssl_server_name on;
+        proxy_set_header Host pay-api-test.mars-era.cn;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_connect_timeout 30s;
+        proxy_read_timeout 60s;
+    }
+
+    # 静态切图体积大，可适当缓存
+    location /static/ {
+        expires 7d;
+        add_header Cache-Control "public";
+        try_files $uri =404;
+    }
+
+    # SPA：vue-router history 模式，刷新 /result 不 404
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
