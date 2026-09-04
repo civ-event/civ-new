@@ -1,0 +1,440 @@
+@keyframes weekRewardShine {
+    0% {
+        background-image: url("pc/weekly_recharge_event/week-reward.png");
+        background-size: cover;
+    }
+
+    25% {
+        background-image: url("pc/weekly_recharge_event/week-reward1.png");
+        background-size: cover;
+    }
+
+    50% {
+        background-image: url("pc/weekly_recharge_event/week-reward2.png");
+        background-size: cover;
+    }
+
+    75% {
+        background-image: url("pc/weekly_recharge_event/week-reward3.png");
+        background-size: cover;
+    }
+
+    100% {
+        background-image: url("pc/weekly_recharge_event/week-reward.png");
+        background-size: cover;
+    }
+}
+/* 样式适用于小于等于940px的屏幕宽度 */
+@media screen and (max-width: 940px) {
+    .weekly-box{
+        margin-left: -0.2rem;
+        position: relative;
+        cursor: pointer;
+    }
+    .weekly-reward-bg{
+        color: #743d1f;
+        font-size: 0.2rem;
+        line-height: 0.53rem;
+        text-align: center;
+        margin-left: 0.8rem;
+        font-weight: bold;
+        width: 3.09rem;
+        height: 0.53rem;
+        background-image: url("pc/weekly_recharge_event/weekly-reward-bg.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .weekly-event-btn{
+        position: absolute;
+        top: -0.35rem;
+        width: 1.42rem;
+        height: 1.11rem;
+        background-image: url("pc/weekly_recharge_event/week-reward.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        animation: weekRewardShine 2s infinite;
+        z-index: 1;
+    }
+    .weekly-event-btn-default{
+        position: absolute;
+        top: -0.35rem;
+        width: 1.42rem;
+        height: 1.11rem;
+        background-image: url("pc/weekly_recharge_event/week-reward.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    /*弹窗样式*/
+    .modal-overlay {
+        z-index: 999;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        background-color: transparent; /* 透明背景 */
+        pointer-events: none; /* 不阻止点击事件 */
+        align-items: center; /* 垂直居中 */
+        justify-content: center; /* 水平居中 */
+    }
+    .clickable{
+        pointer-events: auto;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .weekly-dialog-slide-fade-enter-active, .weekly-dialog-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .weekly-dialog-slide-fade-enter, .weekly-dialog-slide-fade-leave-to /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(-0.4rem);
+        opacity: 0;
+    }
+    .weekly-dialog-pop-bg{
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .weekly-dialog-pop-container{
+        background-image: url("pc/weekly_recharge_event/weekly-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: inline-block;
+        width: 5.75rem;
+        height: 4.59rem;
+    }
+    .weekly-dialog-pop-title{
+        font-size: 0.3rem;
+        line-height: 0.5rem;
+        width: 100%;
+        height: 0.52rem;
+        margin: 0.4rem auto 0 auto;
+        font-weight: 600;
+        color: #826758;
+        letter-spacing: -0.01rem;
+        text-align: center;
+    }
+    .weekly-dialog-pop-content{
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        margin: 0.05rem auto 0 auto;
+        width: 5rem;
+        height: 3.45rem;
+    }
+    .weekly-rewards-box{
+        background-color: #ccbd9a;
+        width: 5rem;
+        height: 1rem;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        border-radius: 0.15rem;
+    }
+    .weekly-rewards-icon{
+        margin: 0 0.08rem;
+        width: 0.81rem;
+        height: 0.83rem;
+        position: relative;
+        cursor: pointer;
+    }
+    .weekly-dialog-rule-box{
+        margin-top: 0.05rem;
+    }
+    .weekly-dialog-rule-title{
+        font-size: 0.15rem;
+        font-weight: bold;
+        color: #6e5c4a;
+        line-height: 0.19rem;
+    }
+    .weekly-dialog-rule-content{
+        font-size: 0.15rem;
+        color: #6e5c4a;
+        line-height: 0.19rem;
+    }
+    .weekly-dialog-rule-login{
+        margin-top: 0.05rem;
+        background-image: url("pc/weekly_recharge_event/login.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        width: 1.75rem;
+        height: 0.63rem;
+        display: flex;
+        color: #ffffff;
+        font-size: 0.24rem;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-shadow:
+            0.01rem 0 #a34d1b,  /* 右侧阴影 */
+            -0.01rem 0 #a34d1b, /* 左侧阴影 */
+            0 0.01rem #a34d1b,  /* 底部阴影 */
+            0 -0.01rem #a34d1b; /* 顶部阴影 */
+        cursor: pointer;
+    }
+    .weekly-dialog-rule-claim{
+        margin-top: 0.05rem;
+        background-image: url("pc/weekly_recharge_event/claim.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        width: 1.75rem;
+        height: 0.63rem;
+        line-height: 0.63rem;
+        text-align: center;
+        display: flex;
+        color: #ffffff;
+        font-size: 0.24rem;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-shadow:
+            0.01rem 0 #a34d1b,  /* 右侧阴影 */
+            -0.01rem 0 #a34d1b, /* 左侧阴影 */
+            0 0.01rem #a34d1b,  /* 底部阴影 */
+            0 -0.01rem #a34d1b; /* 顶部阴影 */
+        cursor: pointer;
+    }
+    .weekly-dialog-rule-countdown{
+        color: #452d22;
+        font-size: 0.18rem;
+        width: auto;
+        height: 0.3rem;
+        background-color: #ccbd9a;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        border-radius: 0.15rem;
+        padding: 0 0.1rem;
+        margin-top: 0.05rem;
+    }
+}
+/* 样式适用于屏幕宽度在940px至1200px之间 */
+@media screen and (min-width: 941px) and (max-width: 1200px) {
+}
+@media screen and (min-width: 941px) {
+    .weekly-box{
+        margin-left: -20px;
+        margin-bottom: 15px;
+        position: relative;
+        cursor: pointer;
+    }
+    .weekly-reward-bg{
+        color: #743d1f;
+        font-size: 20px;
+        line-height: 53px;
+        text-align: center;
+        margin-left: 80px;
+        font-weight: bold;
+        width: 309px;
+        height: 53px;
+        background-image: url("pc/weekly_recharge_event/weekly-reward-bg.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .weekly-event-btn{
+        position: absolute;
+        top: -35px;
+        width: 142px;
+        height: 111px;
+        background-image: url("pc/weekly_recharge_event/week-reward.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        animation: weekRewardShine 2s infinite;
+    }
+    /*弹窗样式*/
+    .modal-overlay {
+        z-index: 999;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        background-color: transparent; /* 透明背景 */
+        pointer-events: none; /* 不阻止点击事件 */
+        align-items: center; /* 垂直居中 */
+        justify-content: center; /* 水平居中 */
+    }
+    .clickable{
+        pointer-events: auto;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .weekly-dialog-slide-fade-enter-active, .weekly-dialog-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .weekly-dialog-slide-fade-enter, .weekly-dialog-slide-fade-leave-to /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(-0.4rem);
+        opacity: 0;
+    }
+    .weekly-dialog-pop-bg{
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .weekly-dialog-pop-container{
+        background-image: url("pc/weekly_recharge_event/weekly-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: inline-block;
+        width: 575px;
+        height: 459px;
+    }
+    .weekly-dialog-pop-title{
+        font-size: 30px;
+        line-height: 50px;
+        width: 100%;
+        height: 52px;
+        margin: 40px auto 0 auto;
+        font-weight: 600;
+        color: #826758;
+        letter-spacing: -1px;
+        text-align: center;
+    }
+    .weekly-dialog-pop-content{
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        margin: 5px auto 0 auto;
+        width: 500px;
+        height: 345px;
+    }
+    .weekly-rewards-box{
+        background-color: #ccbd9a;
+        width: 500px;
+        height: 100px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        border-radius: 15px;
+    }
+    .weekly-rewards-icon{
+        margin: 0 8px;
+        width: 81px;
+        height: 83px;
+        position: relative;
+        cursor: pointer;
+    }
+    .weekly-dialog-rule-box{
+        margin-top: 5px;
+    }
+    .weekly-dialog-rule-title{
+        font-size: 15px;
+        font-weight: bold;
+        color: #6e5c4a;
+        line-height: 19px;
+    }
+    .weekly-dialog-rule-content{
+        font-size: 15px;
+        color: #6e5c4a;
+        line-height: 19px;
+    }
+    .weekly-dialog-rule-login{
+        margin-top: 5px;
+        background-image: url("pc/weekly_recharge_event/login.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        width: 175px;
+        height: 63px;
+        display: flex;
+        color: #ffffff;
+        font-size: 24px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-shadow:
+            1px 0 #a34d1b,  /* 右侧阴影 */
+            -1px 0 #a34d1b, /* 左侧阴影 */
+            0 1px #a34d1b,  /* 底部阴影 */
+            0 -1px #a34d1b; /* 顶部阴影 */
+        cursor: pointer;
+    }
+    .weekly-dialog-rule-claim{
+        margin-top: 5px;
+        background-image: url("pc/weekly_recharge_event/claim.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        width: 175px;
+        height: 63px;
+        line-height: 63px;
+        text-align: center;
+        display: flex;
+        color: #ffffff;
+        font-size: 24px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-shadow:
+            1px 0 #a34d1b,  /* 右侧阴影 */
+            -1px 0 #a34d1b, /* 左侧阴影 */
+            0 1px #a34d1b,  /* 底部阴影 */
+            0 -1px #a34d1b; /* 顶部阴影 */
+        cursor: pointer;
+    }
+    .weekly-dialog-rule-countdown{
+        color: #452d22;
+        font-size: 18px;
+        width: auto;
+        height: 30px;
+        background-color: #ccbd9a;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        border-radius: 15px;
+        padding: 0 10px;
+        margin-top: 5px;
+    }
+
+
+}
+@media screen and (min-width: 1201px) {
+
+}
+
+
+
+
+

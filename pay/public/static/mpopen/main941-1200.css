@@ -1,0 +1,105 @@
+/* 样式适用于屏幕宽度在940px至1200px之间 */
+@media screen and (min-width: 941px) and (max-width: 1200px) {
+    .content-center{
+        min-height: 500PX;
+        width: 940PX;
+        margin: 0 auto;
+    }
+    .content-center__main{
+        padding-top: 21px;
+        display: flex;
+        justify-content: center;
+    }
+    .left-part{
+        display: none;
+    }
+    .label{
+        margin-left: 80px;
+    }
+    .weekly-part-wrapper{
+        display: flex;
+        width: 100%;
+        margin-top: 20px;
+        justify-content: center;
+    }
+    .daily-part-wrapper{
+        display: flex;
+        width: 100%;
+        margin-top: 20px;
+        justify-content: center;
+    }
+    .carousel-part-wrapper{
+        width: 100%;
+        margin: 10px 0 5px -25px!important;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center!important;
+    }
+    .hot-part-wrapper{
+        width: 100%;
+        margin-left: -9px!important;
+        margin-right: auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center!important;
+    }
+    .special-event-part-wrapper{
+        width: 100%;
+        margin-left: -9px!important;
+        margin-right: auto;
+        margin-top: 15PX;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center!important;
+    }
+    .collapse-part-wrapper{
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 15px;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center!important;
+    }
+    .limitly-part-wrapper{
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: -1PX;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center!important;
+    }
+    .monthly-part-wrapper{
+        margin-top: -1PX;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center!important;
+    }
+
+    /* RTL support for ar-AE */
+    [dir="rtl"] .label {
+        margin-left: 0;
+        margin-right: 80px;
+    }
+    [dir="rtl"] .carousel-part-wrapper {
+        margin: 10px -25px 5px 0!important;
+    }
+    [dir="rtl"] .hot-part-wrapper {
+        margin-left: auto!important;
+        margin-right: -9px!important;
+    }
+    [dir="rtl"] .special-event-part-wrapper {
+        margin-left: auto!important;
+        margin-right: -9px!important;
+    }
+}

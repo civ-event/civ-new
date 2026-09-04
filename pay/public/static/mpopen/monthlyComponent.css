@@ -1,0 +1,740 @@
+@keyframes shake {
+    10% {
+        -webkit-transform: rotate(5deg);
+        transform: rotate(5deg);
+    }
+    20% {
+        -webkit-transform: rotate(-5deg);
+        transform: rotate(-5deg);
+    }
+    30% {
+        -webkit-transform: rotate(3deg);
+        transform: rotate(3deg);
+    }
+    40% {
+        -webkit-transform: rotate(-3deg);
+        transform: rotate(-3deg);
+    }
+    50% {
+        -webkit-transform: rotate(2deg);
+        transform: rotate(2deg);
+    }
+    60% {
+        -webkit-transform: rotate(-2deg);
+        transform: rotate(-2deg);
+    }
+    70% {
+        -webkit-transform: rotate(1deg);
+        transform: rotate(1deg);
+    }
+    80% {
+        -webkit-transform: rotate(-1deg);
+        transform: rotate(-1deg);
+    }
+    to {
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+}
+/* 样式适用于小于等于940px的屏幕宽度 */
+@media screen and (max-width: 940px) {
+    .month-box{
+        height: 2.12rem;
+        width: 6.54rem;
+        background-image: url("wap/common/event-bg1.png");
+        background-position: 100% 100%;
+        background-size: contain;
+        background-repeat: no-repeat;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .month-box-top {
+        height: 1.98rem;
+        width: 100%;
+    }
+    .month-box-left {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+    .month-box-right {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+    .month-wap-head {
+        height: 0.6rem;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+    }
+    .month-box-content {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .month-box-i {
+        width: 0.39rem;
+        height: 0.39rem;
+        background-image: url("wap/common/i.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: relative;
+    }
+    .month-box-text {
+        font-weight: bold;
+        margin-left: 0.1rem;
+        font-size: 0.21rem;
+        line-height: 0.18rem;
+        color: #f9e0ba;
+        text-align: center;
+    }
+    .month-box-time{
+        margin:0 auto;
+        color: #fad73c;
+        font-size: 0.18rem;
+        line-height: 0.16rem;
+        text-align: center;
+    }
+    .month-wap-bottom {
+        position: relative;
+        width: 6rem;
+        margin: 0 auto;
+        height: 1.17rem;
+    }
+    .month-gifts{
+        position: relative;
+        height: 0.82rem;
+        width: 6rem;
+        font-weight: bold;
+    }
+    .month-recharge-reword499{
+        display: flex;
+        position: absolute;
+        left: 0.8rem;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .month-gift499 {
+        width: 0.55rem;
+        height: 0.55rem;
+        background: url("pc/monthly_recharge_event/monthly-gift499.png") no-repeat center;
+        background-size: cover;
+        filter: grayscale(90%);
+        cursor: default;
+    }
+    .month-prize-text{
+        height: 0.3rem;
+        margin-top: -0.1rem;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.14rem;
+        color: #ffffff;
+    }
+    .month-vouchers{
+        width: 0.16rem;
+        height: 0.19rem;
+        background-image: url("pc/common/vouchers.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: inline-block;
+    }
+    .month-recharge-reword1999{
+        display: flex;
+        position: absolute;
+        left: 1.68rem;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .month-gift1999 {
+        width: 0.55rem;
+        height: 0.55rem;
+        background: url("pc/monthly_recharge_event/monthly-gift1999.png") no-repeat center;
+        background-size: cover;
+        filter: grayscale(90%);
+        cursor: default;
+    }
+    .month-recharge-reword4999{
+        display: flex;
+        position: absolute;
+        left: 2.75rem;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .month-gift4999 {
+        width: 0.55rem;
+        height: 0.55rem;
+        background: url("pc/monthly_recharge_event/monthly-gift4999.png") no-repeat center;
+        background-size: cover;
+        filter: grayscale(90%);
+        cursor: default;
+    }
+    .month-recharge-reword9999{
+        display: flex;
+        position: absolute;
+        left: 3.85rem;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .month-gift9999 {
+        width: 0.55rem;
+        height: 0.55rem;
+        background: url("pc/monthly_recharge_event/monthly-gift9999.png") no-repeat center;
+        background-size: cover;
+        filter: grayscale(90%);
+        cursor: default;
+    }
+    .month-recharge-reword19999{
+        display: flex;
+        position: absolute;
+        left: 5.25rem;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .month-gift19999 {
+        width: 0.55rem;
+        height: 0.55rem;
+        background: url("pc/monthly_recharge_event/monthly-gift19999.png") no-repeat center;
+        background-size: cover;
+        filter: grayscale(90%);
+        cursor: default;
+    }
+    .month-gift-shake {
+        animation: shake 1s infinite;
+        filter: grayscale(0%)!important;
+        cursor: pointer!important;
+    }
+    .month-gift499-opened{
+        background: url("pc/monthly_recharge_event/monthly-gift499-opened.png") no-repeat center!important;
+        background-size: cover!important;
+        filter: grayscale(0%)!important;
+    }
+    .month-gift1999-opened{
+        background: url("pc/monthly_recharge_event/monthly-gift1999-opened.png") no-repeat center!important;
+        background-size: cover!important;
+        filter: grayscale(0%)!important;
+    }
+    .month-gift4999-opened{
+        background: url("pc/monthly_recharge_event/monthly-gift4999-opened.png") no-repeat center!important;
+        background-size: cover!important;
+        filter: grayscale(0%)!important;
+    }
+    .month-gift9999-opened{
+        background: url("pc/monthly_recharge_event/monthly-gift9999-opened.png") no-repeat center!important;
+        background-size: cover!important;
+        filter: grayscale(0%)!important;
+    }
+    .month-gift19999-opened{
+        background: url("pc/monthly_recharge_event/monthly-gift19999-opened.png") no-repeat center!important;
+        background-size: cover!important;
+        filter: grayscale(0%)!important;
+    }
+    .month-progress{
+        width: 5.15rem;
+        margin: 0 auto;
+        position: relative;
+    }
+    .month-prize {
+        position: absolute;
+        top: -0.15rem;
+        display: block;
+        width: 0.37rem;
+        height: 0.46rem;
+        background-size: cover;
+    }
+    .month-prize-499-achieved {
+        left: 0.68rem;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: cover;
+        transform: translateX(-50%);
+    }
+    .month-prize-1999-achieved {
+        left: 1.56rem;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: cover;
+        transform: translateX(-50%);
+    }
+    .month-prize-4999-achieved {
+        left: 2.59rem;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: cover;
+        transform: translateX(-50%);
+    }
+    .month-prize-9999-achieved {
+        left: 3.69rem;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: cover;
+        transform: translateX(-50%);
+    }
+    .month-prize-19999-achieved {
+        left: 5.14rem;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: cover;
+        transform: translateX(-50%);
+    }
+    .month-prize-0 {
+        left: -0.15rem;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: cover;
+    }
+    .month-prize-499 {
+        left: 0.68rem;
+        background: url("pc/monthly_recharge_event/prize-gray.png") no-repeat;
+        background-size: cover;
+        transform: translateX(-50%);
+    }
+    .month-prize-1999 {
+        left: 1.56rem;
+        background: url("pc/monthly_recharge_event/prize-gray.png") no-repeat;
+        background-size: cover;
+        transform: translateX(-50%);
+    }
+    .month-prize-4999 {
+        left: 2.59rem;
+        background: url("pc/monthly_recharge_event/prize-gray.png") no-repeat;
+        background-size: cover;
+        transform: translateX(-50%);
+    }
+    .month-prize-9999 {
+        left: 3.69rem;
+        background: url("pc/monthly_recharge_event/prize-gray.png") no-repeat;
+        background-size: cover;
+        transform: translateX(-50%);
+    }
+    .month-prize-19999 {
+        left: 5.14rem;
+        background: url("pc/monthly_recharge_event/prize-gray.png") no-repeat;
+        background-size: cover;
+        transform: translateX(-50%);
+    }
+    .month-pro-gray {
+        width: 5.15rem;
+        height: 0.22rem;
+        border: 0.01rem solid #ffe686;
+        box-sizing: border-box;
+        position: relative;
+        border-radius: 0.11rem;
+        background-color: #220a11;
+    }
+    .month-pro-red {
+        position: absolute;
+        top: -0.02rem;
+        left: 0;
+        width: 0%;
+        height: 0.22rem;
+        background-size: cover!important;
+        background: url("pc/common/achieved.png") no-repeat 100% 0;
+    }
+
+
+    .month-box-bottom{
+        height: 0.35rem;
+        line-height: 0.25rem;
+        width: 100%;
+        display: flex;
+        font-size: 0.2rem;
+        font-weight: bold;
+        color: #ffffff;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center;
+        align-items: center;
+    }
+    .month-box-bottom-vouchers{
+        width: 0.14rem;
+        height: 0.19rem;
+        margin: 0 0.05rem;
+        background-image: url("wap/common/vouchers.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: inline-block;
+    }
+}
+/* 样式适用于屏幕宽度在940px至1200px之间 */
+@media screen and (min-width: 941px) and (max-width: 1200px) {
+    .month-box {
+        margin-left: -10px!important;
+    }
+}
+@media screen and (min-width: 941px) {
+    .month-box {
+        height: 182px;
+        width: 911px;
+        background-image: url("pc/common/event-bg1.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .month-box-top {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        margin-top: 2px;
+        width: 890px;
+        height: 148px;
+    }
+    .month-box-left {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .month-box-gift {
+        margin-left: 45px;
+        width: 51px;
+        height: 60px;
+        background-image: url("pc/monthly_recharge_event/month-reward.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .month-box-content {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .month-box-i {
+        width: 45px;
+        height: 45px;
+        background-image: url("pc/common/i.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: relative;
+    }
+    .month-box-text {
+        font-weight: bold;
+        font-size: 18px;
+        line-height: 16px;
+        color: #f9e0ba;
+        width: 250px;
+        text-align: center;
+    }
+    .month-box-time{
+        width: 260px;
+        margin:3px 0 3px 35px;
+        color: #fad73c;
+        font-size: 18px;
+        line-height: 16px;
+        text-align: center;
+    }
+    .month-box-right{
+        height: 100%;
+        width: 600px;
+        margin-left: -15px;
+    }
+    .month-wap-head{
+        width: 0;
+        height: 0;
+        display: none;
+    }
+    .month-wap-bottom{
+        width: 0;
+        height: 0;
+        display: none;
+    }
+    .month-gifts{
+        position: relative;
+        height: 90px;
+        width: 600px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #ffffff;
+        margin-top: 7px;
+    }
+    .month-recharge-reword499{
+        display: flex;
+        position: absolute;
+        left: 80px;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .month-gift499 {
+        width: 55px;
+        height: 55px;
+        background: url("pc/monthly_recharge_event/monthly-gift499.png") no-repeat center;
+        background-size: 100% 100%;
+        filter: grayscale(90%);
+        cursor: default;
+    }
+    .month-prize-text{
+        height: 30px;
+        margin-top: -10px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .month-vouchers{
+        width: 16px;
+        height: 19px;
+        background-image: url("pc/common/vouchers.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: inline-block;
+    }
+    .month-recharge-reword1999{
+        display: flex;
+        position: absolute;
+        left: 168px;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .month-gift1999 {
+        width: 55px;
+        height: 55px;
+        background: url("pc/monthly_recharge_event/monthly-gift1999.png") no-repeat center;
+        background-size: 100% 100%;
+        filter: grayscale(90%);
+        cursor: default;
+    }
+    .month-recharge-reword4999{
+        display: flex;
+        position: absolute;
+        left: 275px;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .month-gift4999 {
+        width: 55px;
+        height: 55px;
+        background: url("pc/monthly_recharge_event/monthly-gift4999.png") no-repeat center;
+        background-size: 100% 100%;
+        filter: grayscale(90%);
+        cursor: default;
+    }
+    .month-recharge-reword9999{
+        display: flex;
+        position: absolute;
+        left: 385px;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .month-gift9999 {
+        width: 55px;
+        height: 55px;
+        background: url("pc/monthly_recharge_event/monthly-gift9999.png") no-repeat center;
+        background-size: 100% 100%;
+        filter: grayscale(90%);
+        cursor: default;
+    }
+    .month-recharge-reword19999{
+        display: flex;
+        position: absolute;
+        left: 525px;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .month-gift19999 {
+        width: 55px;
+        height: 55px;
+        background: url("pc/monthly_recharge_event/monthly-gift1999.png") no-repeat center;
+        background-size: 100% 100%;
+        filter: grayscale(90%);
+        cursor: default;
+    }
+    .month-gift-shake {
+        animation: shake 1s infinite;
+        filter: grayscale(0%)!important;
+        cursor: pointer!important;
+    }
+    .month-gift499-opened{
+        background: url("pc/monthly_recharge_event/monthly-gift499-opened.png") no-repeat center!important;
+        background-size: 100% 100%;
+        filter: grayscale(0%)!important;
+        cursor: default!important;
+    }
+    .month-gift1999-opened{
+        background: url("pc/monthly_recharge_event/monthly-gift1999-opened.png") no-repeat center!important;
+        background-size: 100% 100%;
+        filter: grayscale(0%)!important;
+        cursor: default!important;
+    }
+    .month-gift4999-opened{
+        background: url("pc/monthly_recharge_event/monthly-gift4999-opened.png") no-repeat center!important;
+        background-size: 100% 100%;
+        filter: grayscale(0%)!important;
+        cursor: default!important;
+    }
+    .month-gift9999-opened{
+        background: url("pc/monthly_recharge_event/monthly-gift9999-opened.png") no-repeat center!important;
+        background-size: 100% 100%;
+        filter: grayscale(0%)!important;
+        cursor: default!important;
+    }
+    .month-gift19999-opened{
+        background: url("pc/monthly_recharge_event/monthly-gift1999-opened.png") no-repeat center!important;
+        background-size: 100% 100%;
+        filter: grayscale(0%)!important;
+        cursor: default!important;
+    }
+    .month-progress{
+        width: 515px;
+        margin: 0 auto;
+        position: relative;
+    }
+    .month-prize {
+        position: absolute;
+        top: -15px;
+        display: block;
+        width: 37px;
+        height: 46px;
+        background-size: 100% 100%;
+    }
+    .month-prize-499-achieved {
+        left: 68px;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: 100% 100%;
+        transform: translateX(-50%);
+    }
+    .month-prize-1999-achieved {
+        left: 156px;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: 100% 100%;
+        transform: translateX(-50%);
+    }
+    .month-prize-4999-achieved {
+        left: 259px;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: 100% 100%;
+        transform: translateX(-50%);
+    }
+    .month-prize-9999-achieved {
+        left: 369px;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: 100% 100%;
+        transform: translateX(-50%);
+    }
+    .month-prize-19999-achieved {
+        left: 514px;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: 100% 100%;
+        transform: translateX(-50%);
+    }
+    .month-prize-0 {
+        left: -15px;
+        background: url("pc/monthly_recharge_event/prize.png") no-repeat;
+        background-size: 100% 100%;
+    }
+    .month-prize-499 {
+        left: 68px;
+        background: url("pc/monthly_recharge_event/prize-gray.png") no-repeat;
+        background-size: 100% 100%;
+        transform: translateX(-50%);
+    }
+    .month-prize-1999 {
+        left: 156px;
+        background: url("pc/monthly_recharge_event/prize-gray.png") no-repeat;
+        background-size: 100% 100%;
+        transform: translateX(-50%);
+    }
+    .month-prize-4999 {
+        left: 259px;
+        background: url("pc/monthly_recharge_event/prize-gray.png") no-repeat;
+        background-size: 100% 100%;
+        transform: translateX(-50%);
+    }
+    .month-prize-9999 {
+        left: 369px;
+        background: url("pc/monthly_recharge_event/prize-gray.png") no-repeat;
+        background-size: 100% 100%;
+        transform: translateX(-50%);
+    }
+    .month-prize-19999 {
+        left: 514px;
+        background: url("pc/monthly_recharge_event/prize-gray.png") no-repeat;
+        background-size: 100% 100%;
+        transform: translateX(-50%);
+    }
+    .month-pro-gray {
+        width: 515px;
+        height: 22px;
+        border: 1px solid #ffe686;
+        box-sizing: border-box;
+        position: relative;
+        border-radius: 11px;
+        background-color: #220a11;
+    }
+    .month-pro-red {
+        position: absolute;
+        top: -1px;
+        left: 0;
+        width: 0%;
+        height: 22px;
+        background-size: 1000% 100%;
+        background: url("pc/common/achieved.png") no-repeat 100% 0;
+    }
+    .month-box-bottom{
+        display: flex;
+        width: 100%;
+        font-size: 20px;
+        font-weight: bold;
+        height: 28px;
+        color: #ffffff;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-content: center;
+        justify-content: center;
+        align-items: center;
+    }
+    .month-box-bottom-vouchers{
+        width: 16px;
+        height: 19px;
+        margin: 0 5px;
+        background-image: url("pc/common/vouchers.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: inline-block;
+    }
+}
+@media screen and (min-width: 1201px) {
+}

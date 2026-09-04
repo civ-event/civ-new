@@ -1,0 +1,2683 @@
+@keyframes giftScale {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.8); }
+    100% { transform: scale(1); }
+}
+@keyframes scale {
+    10% {
+        transform: scale(1.1);
+    }
+    20% {
+        transform: scale(0.9);
+    }
+    30% {
+        transform: scale(1.05);
+    }
+    40% {
+        transform: scale(0.95);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+    60% {
+        transform: scale(0.98);
+    }
+    70% {
+        transform: scale(1.01);
+    }
+    80% {
+        transform: scale(0.99);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+@keyframes productShine {
+    0% {
+        background-image: url("images/product-hover1.png");
+        background-size: cover;
+    }
+    12.5% {
+        background-image: url("images/product-hover2.png");
+        background-size: cover;
+    }
+    25% {
+        background-image: url("images/product-hover3.png");
+        background-size: cover;
+    }
+    37.5% {
+        background-image: url("images/product-hover4.png");
+        background-size: cover;
+    }
+    50% {
+        background-image: url("images/product-hover5.png");
+        background-size: cover;
+    }
+    62.5% {
+        background-image: url("images/product-hover6.png");
+        background-size: cover;
+    }
+    75% {
+        background-image: url("images/product-hover7.png");
+        background-size: cover;
+    }
+    87.5% {
+        background-image: url("images/product-hover8.png");
+        background-size: cover;
+    }
+    100% {
+        background-image: url("images/product-hover9.png");
+        background-size: cover;
+    }
+
+}
+/* 样式适用于小于等于940px的屏幕宽度 */
+@media screen and (max-width: 940px) {
+    *{
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+        box-sizing: border-box;
+        -webkit-box-sizing: border-box;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    body{
+        /* 去掉iso的Safari浏览器回弹效果 */
+        overflow: auto;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+    }
+    html,
+    body {
+        /* 禁止回弹效果 */
+        overscroll-behavior-y: none;
+        overscroll-behavior-x: none;
+    }
+    .pay-website-box {
+        background-image: url("images/wap-home-bg.png");
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-align: center;
+        color: #2c3e50;
+        overflow-y: scroll;
+        height: 100%;
+        background-size: cover;
+        background-position: 50%;
+        transition: background-image .5s;
+    }
+    /*封禁弹窗*/
+    .web-payment-pop-warp {
+        margin: 1px;
+        padding-bottom: 0.15rem;
+        background: #fff;
+    }
+    .web-payment-pop {
+        background: #595062;
+        position: fixed;
+        max-width: 90vw;
+        min-width: 70vw;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 99;
+    }
+    .web-payment-pop-title {
+        font-weight: bold;
+        height: 0.3rem;
+        line-height: 0.3rem;
+        font-size: 0.14rem;
+        padding: 0 0.15rem;
+        position: relative;
+        background: #595062;
+        text-align: center;
+        color: #fff;
+    }
+    .web-payment-pop-ok{
+        width: 1.4rem;
+        height: 0.29rem;
+        background-image: url("images/pop-confirm-btn-bg.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    .web-payment-pop-ok:hover{
+        color: #595062;
+    }
+    .web-payment-pop-close {
+        cursor: pointer;
+        top: 0.05rem;
+        width: 0.14rem;
+        height: 0.145rem;
+        position: absolute;
+        background-image: url("images/pop-close.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    .web-payment-pop-btn {
+        height: 0.3rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .web-payment-pop-btn > * {
+        display: inline-block;
+        vertical-align: top;
+        font-size: 0.12rem;
+        border:0;
+        border-radius: 0;
+        min-width: 0;
+        margin: 0 0.11rem;
+        text-decoration: none;
+        text-align: center;
+        font-weight: bold;
+        color: #595062;
+    }
+    .web-payment-pop-btn span {
+        display: inline-block;
+        vertical-align: top;
+        height: 0.28rem;
+        line-height: 0.28rem;
+        min-width: 0.6rem;
+        padding: 0 0.2rem;
+        border-top: 0;
+        background: none;
+    }
+    .web-payment-pop-desc {
+        font-size: 0.14rem;
+        line-height: 0.2rem;
+        padding: 0.16rem 0.3rem 0.32rem;
+    }
+    /*页面整体布局*/
+    .shopping-wrapper{
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
+        box-sizing: border-box;
+        margin: 0 auto;
+        text-align: left;
+    }
+    /*隐藏head*/
+    .wap-head {
+        width: 0px;
+        height: 0px;
+        display: none;
+    }
+    .content-wrapper{
+        overflow-y: auto;
+        flex-grow: 1;
+    }
+    .content-center-bg{
+        padding-top: 0.2rem;
+        min-height: calc(100vh - 1.3rem);
+        width: 100%;
+        padding-bottom: 1.3rem;
+    }
+    /*隐藏左侧内容*/
+    .left-part{
+        width: 0;
+        height: 0;
+        display: none;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .help-slide-fade-enter-active, .help-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .help-slide-fade-enter, .help-slide-fade-leave-to /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(-0.4rem);
+        opacity: 0;
+    }
+    .help-pop-bg{
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .help-pop-container{
+        background-image: url("images/pop-container-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: inline-block;
+        width: 4.98rem;
+        height: 6.98rem;
+    }
+    .help-pop-title{
+        margin-top: 0.4rem;
+        margin-left: auto;
+        margin-right: auto;
+        width: 4.98rem;
+        height: 0.44rem;
+        font-size: 0.28rem;
+        line-height: 0.616rem;
+        font-weight: 600;
+        color: #6f5138;
+        letter-spacing: 0.01rem;
+        text-align: center;
+        text-shadow: #ffffff 0.02rem 0 0.02rem, #ffffff -0.02rem 0 0.02rem, #ffffff 0 -0.02rem 0.02rem, #ffffff 0 0.02rem 0.02rem;
+    }
+
+    .help-pop-content{
+        height: 4.9rem;
+        padding: 0 0.47rem;
+        font-size: 0.18rem;
+        line-height: 0.21rem;
+        box-sizing: border-box;
+        margin-left: auto;
+        margin-right: auto;
+        overflow-y: auto;
+        position: relative;
+        text-align: center;
+    }
+    .help-pop-description{
+        height: 1rem;
+        font-size: 0.2rem;
+        line-height: 0.2rem;
+        margin: 0.1rem;
+        padding: 0.1rem;
+        font-weight: 400;
+        color: #6e5c4a;
+        padding-left: 0.2rem;
+        padding-right: 0.2rem;
+    }
+    .carousel{
+        padding-left: 0.2rem;
+        padding-right: 0.2rem;
+        margin-top: -0.2rem;
+        width: 100%;
+    }
+    .swiper-container {
+        height: 3.7rem;
+        width: 100%;
+    }
+    .swiper-slide {
+        height: 100%;
+        z-index: 1;
+        width: 100%;
+        overflow: hidden;
+        display: flex;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        -webkit-justify-content: center;
+        justify-content: center;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        -webkit-align-items: center;
+        align-items: center;
+        flex-shrink: 0;
+    }
+    .swiper-slide-image1{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-image: url("images/use-diamond1.png");
+    }
+    /* html[lang="ru"] .swiper-slide-image1{
+        background-image: url("images/use-diamond1-ru.jpg");
+    } */
+    .swiper-slide-image2{
+        width: 100%;
+        height: 100%;
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-image: url("images/use-diamond2.png");
+    }
+    .swiper-slide-image3{
+        width: 100%;
+        height: 100%;
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+        background-image: url("images/use-diamond2.png");
+    }
+    .swiper-pagination{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 0.1rem;
+        position: relative;
+    }
+    .swiper-pagination .swiper-pagination-bullet{
+        margin-left: 0.0375rem;
+        margin-right: 0.0375rem;
+        background: #6f6f6f;
+    }
+    .swiper-pagination .swiper-pagination-bullet-active{
+        margin-left: 0.0375rem;
+        margin-right: 0.0375rem;
+        background: white;
+    }
+    .help-pop-container .help-pop-confirm-btn{
+        font-weight: 600;
+        color: #f5f2eb;
+        text-shadow: #764317 2px 0 2px, #764317 -2px 0 2px, #764317 0 -2px 2px, #764317 0 2px 2px;
+        cursor: pointer;
+        text-align: center;
+        font-size: 0.27rem;
+        line-height: 0.52rem;
+        height: 0.52rem;
+        width: 1.15rem;
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/pop-ok-btn.png");
+        margin: 0 auto;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .sign-in-lottery-slide-fade-enter-active, .sign-in-lottery-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .sign-in-lottery-slide-fade-enter, .sign-in-lottery-fade-leave-to /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+    .sign-in-lottery-pop-bg{
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .sign-in-lottery-container{
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .sign-in-lottery-bg-en{
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/sign-in-lottery-event/event-bg-en.png");
+    }
+    .sign-in-lottery-bg-de{
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/sign-in-lottery-event/event-bg-de.png");
+    }
+    .sign-in-lottery-bg-es{
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/sign-in-lottery-event/event-bg-es.png");
+    }
+    .sign-in-lottery-bg-fr{
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/sign-in-lottery-event/event-bg-fr.png");
+    }
+    .sign-in-lottery-bg-pt{
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/sign-in-lottery-event/event-bg-pt.png");
+    }
+    .sign-in-lottery-bg-ru{
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/sign-in-lottery-event/event-bg-ru.png");
+    }
+    .sign-in-lottery-bg-zh{
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/sign-in-lottery-event/event-bg-zh.png");
+    }
+    .sign-in-lottery-content{
+        width: 6.28rem;
+        height: 6.28rem;
+        position: relative;
+    }
+    .sign-in-lottery-go-btn{
+        bottom: 0.25rem;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        cursor: pointer;
+        height: 0.79rem;
+        width: 2.42rem;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/sign-in-lottery-event/event-dialog-go-en.png");
+    }
+    .sign-in-lottery-go-btn-ar{
+        background-image: url("images/sign-in-lottery-event/event-dialog-go-ar.png");
+    }
+    .sign-in-lottery-go-btn-de{
+        background-image: url("images/sign-in-lottery-event/event-dialog-go-de.png");
+    }
+    .sign-in-lottery-go-btn-en{
+        background-image: url("images/sign-in-lottery-event/event-dialog-go-en.png");
+    }
+    .sign-in-lottery-go-btn-es{
+        background-image: url("images/sign-in-lottery-event/event-dialog-go-es.png");
+    }
+    .sign-in-lottery-go-btn-fr{
+        background-image: url("images/sign-in-lottery-event/event-dialog-go-fr.png");
+    }
+    .sign-in-lottery-go-btn-pt{
+        background-image: url("images/sign-in-lottery-event/event-dialog-go-pt.png");
+    }
+    .sign-in-lottery-go-btn-ru{
+        background-image: url("images/sign-in-lottery-event/event-dialog-go-ru.png");
+    }
+    .sign-in-lottery-go-btn-zh{
+        background-image: url("images/sign-in-lottery-event/event-dialog-go-zh.png");
+    }
+    .sign-in-lottery-go-btn-tw{
+        background-image: url("images/sign-in-lottery-event/event-dialog-go-zh.png");
+    }
+    .sign-in-lottery-close-btn{
+        margin-top: 0.25rem;
+        cursor: pointer;
+        height: 0.46rem;
+        width: 0.46rem;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/sign-in-lottery-event/event-dialog-close.png");
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .welcome-slide-fade-enter-active, .welcome-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+
+    .welcome-slide-fade-enter, .welcome-fade-leave-to /* 修正类名以匹配Vue的默认行为 */
+    {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+
+    .welcome-pop-bg {
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .welcome-container {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .welcome-bg-en {
+        width: 5.72rem;
+        height: 4.57rem;
+        position: relative;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("pc/welcome/welcome-bg-en.png");
+    }
+    .welcome-bg-de {
+        width: 5.72rem;
+        height: 4.57rem;
+        position: relative;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("pc/welcome/welcome-bg-de.png");
+    }
+    .welcome-bg-fr {
+        width: 5.72rem;
+        height: 4.57rem;
+        position: relative;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("pc/welcome/welcome-bg-fr.png");
+    }
+    .welcome-bg-es {
+        width: 5.72rem;
+        height: 4.57rem;
+        position: relative;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("pc/welcome/welcome-bg-es.png");
+    }
+    .welcome-bg-pt {
+        width: 5.72rem;
+        height: 4.57rem;
+        position: relative;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("pc/welcome/welcome-bg-pt.png");
+    }
+    .welcome-bg-ru {
+        width: 5.72rem;
+        height: 4.57rem;
+        position: relative;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("pc/welcome/welcome-bg-ru.png");
+    }
+    .welcome-header {
+        width: 100%;
+        height: 1.05rem;
+        font-size: 0.32rem;
+        padding-top: 0.3rem;
+        color: #684d48;
+        text-shadow: #f3e0c4 0.02rem 0 0.02rem, #f3e0c4 -0.02rem 0 0.02rem, #f3e0c4 0 -0.02rem 0.02rem, #f3e0c4 0 0.02rem 0.02rem;
+        font-weight: bold;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: center;
+    }
+    .welcome-tips{
+        width: 100%;
+        height: 0.46rem;
+        font-size: 0.15rem;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        word-spacing: -0.01rem;
+        color: #38200a;
+    }
+    .welcome-content{
+        margin: 1rem 0 0 0.25rem;
+        width: 100%;
+        height: 2.55rem;
+        padding: 0.15rem 0.5rem 0 0.5rem;
+        color: #fae47c;
+    }
+    .welcome-first-gift{
+        color: #fae47c;
+        padding-left: 0.05rem;
+        margin-top: 0.05rem;
+        line-height: 0.2rem;
+        height: 0.2rem;
+        font-size: 0.16rem;
+        font-weight: bold;
+        text-shadow: #683314 0.01rem 0 0.01rem, #683314 -0.01rem 0 0.01rem, #683314 0 -0.01rem 0.01rem, #683314 0 0.01rem 0.01rem;
+    }
+    .welcome-recharge-level{
+        color: #fae47c;
+        padding-left: 0.05rem;
+        margin-top: 0.03rem;
+        line-height: 0.2rem;
+        height: 0.2rem;
+        font-size: 0.16rem;
+        font-weight: bold;
+        text-shadow: #683314 0.01rem 0 0.01rem, #683314 -0.01rem 0 0.01rem, #683314 0 -0.01rem 0.01rem, #683314 0 0.01rem 0.01rem;
+    }
+    .welcome-expiration-time{
+        color: #ffd520;
+        padding-left: 0.05rem;
+        background-image: url("pc/welcome/welcome-expiration-time-bg.png");
+        background-size: contain;
+        background-repeat: no-repeat;
+        width: 2.4rem;
+        height: 0.23rem;
+        line-height: 0.23rem;
+        margin-top: 0.03rem;
+        font-size: 0.16rem;
+        font-weight: bold;
+        text-shadow: #3d694d 0.01rem 0 0.01rem, #3d694d -0.01rem 0 0.01rem, #3d694d 0 -0.01rem 0.01rem, #3d694d 0 0.01rem 0.01rem;
+    }
+    .welcome-expiration-time-text{
+        color: #fff3bb;
+        display: inline-block;
+        text-shadow: #3d694d 2px 0 2px, #3d694d -2px 0 2px, #3d694d 0 -2px 2px, #3d694d 0 2px 2px;
+    }
+    .welcome-recharge-level-tip{
+        height: 0.2rem;
+        font-size: 0.16rem;
+        font-weight: bold;
+        /* 1. 设置渐变背景 */
+        background: linear-gradient(180deg, #ffffff, #fffaa2);
+        /* 2. 裁剪背景到文字区域 */
+        -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+        background-clip: text;
+        /* 3. 设置文字颜色透明 */
+        color: transparent;
+        /* 或使用 -webkit-text-fill-color: transparent; */
+        /* 确保元素为块级或内联块级 */
+        display: inline-block;
+        /* 4. 使用filter添加阴影 */
+        filter: drop-shadow(0.01rem 0.01rem 0.01rem #432b25)
+        drop-shadow(-0.01rem -0.01rem 0.01rem #432b25)
+        drop-shadow(0.01rem -0.01rem 0.01rem #432b25)
+        drop-shadow(-0.01rem 0.01rem 0.01rem #432b25);
+    }
+    .welcome-expiration-time-tip{
+        height: 0.2rem;
+        font-size: 0.16rem;
+        font-weight: bold;
+        /* 1. 设置渐变背景 */
+        background: linear-gradient(180deg, #ffffff, #fffaa2);
+        /* 2. 裁剪背景到文字区域 */
+        -webkit-background-clip: text; /* 兼容 WebKit 浏览器 */
+        background-clip: text;
+        /* 3. 设置文字颜色透明 */
+        color: transparent;
+        /* 或使用 -webkit-text-fill-color: transparent; */
+        /* 确保元素为块级或内联块级 */
+        display: inline-block;
+        /* 4. 使用filter添加阴影 */
+        filter: drop-shadow(0.01rem 0.01rem 0.01rem #432b25)
+        drop-shadow(-0.01rem -0.01rem 0.01rem #432b25)
+        drop-shadow(0.01rem -0.01rem 0.01rem #432b25)
+        drop-shadow(-0.01rem 0.01rem 0.01rem #432b25);
+    }
+    .welcome-close-btn {
+        cursor: pointer;
+        position: absolute;
+        top: -0.03rem;
+        right: 0.18rem;
+        width: 0.63rem;
+        height: 0.73rem;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("pc/welcome/welcome-close.png");
+    }
+    .welcome-ok-btn {
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        line-height: 0.52rem;
+        align-items: center;
+        font-size: 0.28rem;
+        font-weight: bold;
+        position: absolute;
+        top: 3.45rem;
+        right: 0.6rem;
+        width: 1.57rem;
+        height: 0.52rem;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("pc/welcome/welcome-ok.png");
+    }
+    .welcome-ok-btn-text{
+        color: #704643;
+    }
+
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .maintenance-slide-fade-enter-active, .maintenance-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+
+    .maintenance-slide-fade-enter, .maintenance-fade-leave-to /* 修正类名以匹配Vue的默认行为 */
+    {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+
+    .maintenance-pop-bg {
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+
+    .maintenance-container {
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .maintenance-bg-en {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/maintenance-bg-en.png");
+    }
+
+    .maintenance-bg-de {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/maintenance-bg-de.png");
+    }
+
+    .maintenance-bg-es {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/maintenance-bg-es.png");
+    }
+
+    .maintenance-bg-fr {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/maintenance-bg-fr.png");
+    }
+
+    .maintenance-bg-pt {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/maintenance-bg-pt.png");
+    }
+
+    .maintenance-bg-tw {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/maintenance-bg-tw.png");
+    }
+
+    .maintenance-bg-ja {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/maintenance-bg-ja.png");
+    }
+
+    .maintenance-bg-ko {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/maintenance-bg-ko.png");
+    }
+
+    .maintenance-bg-th {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/maintenance-bg-th.png");
+    }
+
+    .maintenance-bg-ru {
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/maintenance-bg-ru.png");
+    }
+
+    .maintenance-content {
+        width: 6.69rem;
+        height: 3.66rem;
+        position: relative;
+    }
+
+    .maintenance-end-time {
+        position: absolute;
+        font-size: 0.28rem;
+        color: #fdffe0;
+        bottom: 0.05rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-weight: 800;
+        text-shadow: 0.01rem 0.01rem 0 #a76412, -0.01rem -0.01rem 0 #a76412, 0.01rem -0.01rem 0 #a76412, -0.01rem 0.01rem 0 #a76412;
+        cursor: pointer;
+        text-align: center;
+        width: 1000px;
+    }
+
+    .maintenance-close-btn {
+        margin-top: 0.25rem;
+        cursor: pointer;
+        height: 0.34rem;
+        width: 0.36rem;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("wap/maintenance/close.png");
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .coupon-slide-fade-enter-active, .coupon-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .coupon-slide-fade-enter, .coupon-slide-fade-leave-to /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+    .coupon-pop-bg{
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .coupon-pop-container{
+        background-image: url("images/wap-pop-container-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: inline-block;
+        width: 5.85rem;
+        height: 7.03rem;
+    }
+    .coupon-pop-title{
+        margin-top: 0.4rem;
+        margin-left: auto;
+        margin-right: auto;
+        width: 5.5rem;
+        height: 0.4rem;
+        font-size: 0.28rem;
+        line-height: 0.32rem;
+        font-weight: 600;
+        color: #6f5138;
+        letter-spacing: -0.01rem;
+        text-align: center;
+    }
+    .coupon-pop-tips1{
+        margin-left: auto;
+        margin-right: auto;
+        width: 5.5rem;
+        height: 0.2rem;
+        font-size: 0.16rem;
+        line-height: 0.2rem;
+        font-weight: 500;
+        color: #6e5c4a;
+        letter-spacing: -0.01rem;
+        text-align: center;
+    }
+    .coupon-pop-content{
+        background-color: #e1d3c0;
+        font-size: 0.18rem;
+        line-height: 0.21rem;
+        box-sizing: border-box;
+        margin: 0.1rem auto 0.1rem auto;
+        height: 3.7rem;
+        width: 5rem;
+        overflow-y: auto;
+        position: relative;
+        border-radius: 0.1rem;
+    }
+    .coupon-list{
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .coupon-item{
+        cursor:pointer;
+        position: relative;
+        margin: 0.1rem 0 0 0;
+        width: 4.75rem;
+        height: 1rem;
+        background-image: url("images/wap-coupon-default.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .coupon-item-selected{
+        cursor:pointer;
+        position: relative;
+        margin-top: 0.1rem;
+        width: 4.75rem;
+        height: 1rem;
+        background-image: url("images/wap-coupon-selected.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .coupon-item-disable{
+        position: absolute;
+        top: 0;
+        left: 0;
+        cursor: not-allowed;
+        border-radius: 0.1rem;
+        width: 100%;
+        height: 100%;
+        z-index: 99;
+        background-color: rgba(0, 0, 0, 0.47);
+    }
+    .coupon-item-left{
+        float: left;
+        width: 3.59rem;
+        height: 1rem;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        font-size: 0.16rem;
+        font-weight: bold;
+        color: #6c6a69;
+    }
+    .coupon-item-left-selected{
+        color: #a0541c!important;
+    }
+    .coupon-item-price{
+        margin-top: 0.1rem;
+        font-size: 0.16rem;
+        text-align: center;
+    }
+    .coupon-item-right{
+        float: left;
+        margin-left: 0.15rem;
+        width: 1rem;
+        height: 1rem;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        transform: rotate(-90deg);
+        font-weight: bold;
+        color: #6c6a69;
+        white-space: nowrap;
+    }
+    .coupon-item-right-selected{
+        color: #a0541c!important;
+    }
+    .coupon-item-percent{
+        font-size: 0.34rem;
+    }
+    .coupon-item-off{
+        margin-top: 0.04rem;
+        font-size: 0.14rem;
+    }
+    .coupon-pop-footer{
+        height: 1.96rem;
+    }
+    .coupon-pop-footer-tip{
+        margin: 0 0.55rem;
+        font-size: 0.16rem;
+        line-height: 0.24rem;
+        color: #6e5c4a;
+        text-align: left;
+    }
+    .coupon-pop-confirm-btn{
+        font-weight: 600;
+        color: #f5f2eb;
+        text-shadow: #764317 0.02rem 0 0.02rem, #764317 -0.02rem 0 0.02rem, #764317 0 -0.02rem 0.02rem, #764317 0 0.02rem 0.02rem;
+        cursor: pointer;
+        text-align: center;
+        font-size: 0.24rem;
+        line-height: 0.52rem;
+        height: 0.52rem;
+        width: 1.75rem;
+        background-image: url("images/wap-pop-ok-btn.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        margin: 0.1rem auto;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .faq-slide-fade-enter-active, .faq-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .faq-slide-fade-enter, .faq-slide-fade-leave-to /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(-0.4rem);
+        opacity: 0;
+    }
+    .pop-bg{
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .pop-container{
+        background-image: url("images/pop-container-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: inline-block;
+        padding: 0.45rem 0 0.19rem;
+        width: 4.98rem;
+        height: 6.98rem;
+
+    }
+    .pop-container .pop-title{
+        font-size: 0.26rem;
+        line-height: 0.52rem;
+        width: 4.98rem;
+        height: 0.52rem;
+        margin: 0 auto 0 auto;
+        font-weight: 600;
+        color: #826758;
+        letter-spacing: -0.01rem;
+        text-align: center;
+        text-shadow: #ffffff 0.02rem 0 0.02rem, #ffffff -0.02rem 0 0.02rem, #ffffff 0 -0.02rem 0.02rem, #ffffff 0 0.02rem 0.02rem;
+    }
+    .pop-container .pop-content{
+        margin-top: 0.1rem;
+        height: 4.5rem;
+        padding: 0 0.47rem;
+        font-size: 0.16rem;
+        line-height: 0.2rem;
+        box-sizing: border-box;
+        overflow: hidden;
+        font-weight: 400;
+        color: #6e5c4a;
+        position: relative;
+    }
+    .pop-construction{
+        text-align: left;
+        height: 4.5rem;
+        overflow-y: auto;
+        background: #e1d3c0;
+        border-radius: 0.1rem;
+        padding: 0.1rem;
+    }
+    .pop-faq-wrap .pop-faq-list{
+        margin-bottom: 0.18rem;
+        color: #6e5c4a;
+    }
+    .pop-answer{
+        margin-top: 0.06rem;
+    }
+    .pop-mask{
+        display: none;
+        position: absolute;
+        bottom: -0.05333rem;
+        left: 0;
+        right: 0;
+        background: linear-gradient(180deg, rgba(56, 56, 56, 0), #383838);
+    }
+    .pop-container .pop-footer{
+        margin-top: 0.25rem;
+    }
+    .pop-container .pop-confirm-btn{
+        font-weight: 600;
+        color: #f5f2eb;
+        text-shadow: #764317 0.02rem 0 0.02rem, #764317 -0.02rem 0 0.02rem, #764317 0 -0.02rem 0.02rem, #764317 0 0.02rem 0.02rem;
+        cursor: pointer;
+        text-align: center;
+        margin: auto;
+        font-size: 0.27rem;
+        line-height: 0.52rem;
+        height: 0.52rem;
+        width: 1.15rem;
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/pop-ok-btn.png");
+    }
+    .common-part-wrapper{
+        flex-direction: column;
+        width: calc(100% - 0.5rem);
+        margin: 0 auto;
+        display: flex;
+    }
+    .carousel-part-wrapper{
+        flex-direction: column;
+        width: calc(100% - 0.5rem);
+        margin: 0 auto;
+        display: flex;
+    }
+    .weekly-part-wrapper{
+        flex-direction: column;
+        width: calc(100% - 0.5rem);
+        margin: 0.28rem auto;
+        display: flex;
+    }
+    .daily-part-wrapper{
+        flex-direction: column;
+        width: calc(100% - 0.5rem);
+        margin: 0.28rem auto;
+        display: flex;
+    }
+    .hot-area{
+        height: 0px;
+    }
+    .hot-part-wrapper{
+        flex-direction: column;
+        width: calc(100% - 0.55rem);
+        margin: 0 auto;
+        display: flex;
+    }
+    .hot-logo-area{
+        position: relative;
+        width: 6.54rem;
+        height: 0;
+    }
+    .hot-logo{
+        margin-top: 0.23rem;
+        margin-left: -0.22rem;
+        height: 0.43rem;
+        width: 0.43rem;
+        background-image: url("wap/common/hot.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .special-event-part-wrapper{
+        flex-direction: column;
+        width: calc(100% - 0.55rem);
+        margin: 0.2rem auto;
+        display: flex;
+    }
+    .collapse-part-wrapper{
+        flex-direction: column;
+        width: calc(100% - 0.5rem);
+        margin: 0 auto;
+        display: flex;
+    }
+    .collapse-bar{
+        position: relative;
+        height: 0.42rem;
+        width: 6.56rem;
+        background-image: url("wap/common/collapse-header.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .collapsed-btn{
+        height: 0.43rem;
+        width: 0.43rem;
+        background-image: url("wap/common/collapsed.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        transform: translateX(-50%);
+    }
+    .opened-btn{
+        height: 0.43rem;
+        width: 0.43rem;
+        background-image: url("wap/common/opened.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        transform: translateX(-50%);
+    }
+    .collapse-bar-text{
+        font-weight: bold;
+        font-size: 0.18rem;
+        color: #743d1f;
+    }
+    .collapse-red-dot{
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 0.16rem;
+        width: 0.14rem;
+        background-image: url("wap/common/red-dot.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        animation: scale 1s infinite;
+        filter: grayscale(0%)!important;
+    }
+    .limitly-part-wrapper{
+        margin-top: -0.01rem;
+        margin-left: auto;
+        margin-right: auto;
+        flex-direction: column;
+        width: calc(100% - 0.5rem);
+        display: flex;
+    }
+    .monthly-part-wrapper{
+        margin-top: -0.01rem;
+        margin-left: auto;
+        margin-right: auto;
+        flex-direction: column;
+        width: calc(100% - 0.5rem);
+        display: flex;
+    }
+    .select-lang-btn-en{
+        margin-top: 0.07rem;
+        margin-left: 5.4rem;
+        width: 1.61rem;
+        height: 0.65rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/select-lang-btn-en.png");
+        background-size: cover;
+        background-position: 50% 50%;
+        position: relative;
+    }
+    .select-lang-btn-de{
+        margin-top: 0.07rem;
+        margin-left: 5.4rem;
+        width: 1.61rem;
+        height: 0.65rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/select-lang-btn-de.png");
+        background-size: cover;
+        background-position: 50% 50%;
+        position: relative;
+    }
+    .select-lang-btn-es{
+        margin-top: 0.07rem;
+        margin-left: 5.4rem;
+        width: 1.61rem;
+        height: 0.65rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/select-lang-btn-es.png");
+        background-size: cover;
+        background-position: 50% 50%;
+        position: relative;
+    }
+    .select-lang-btn-fr{
+        margin-top: 0.07rem;
+        margin-left: 5.4rem;
+        width: 1.61rem;
+        height: 0.65rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/select-lang-btn-fr.png");
+        background-size: cover;
+        background-position: 50% 50%;
+        position: relative;
+    }
+    .select-lang-btn-pt{
+        margin-top: 0.07rem;
+        margin-left: 5.4rem;
+        width: 1.61rem;
+        height: 0.65rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/select-lang-btn-pt.png");
+        background-size: cover;
+        background-position: 50% 50%;
+        position: relative;
+    }
+
+    .lang-list{
+        position: relative;
+        z-index: 99;
+    }
+    .clicked-lang-btn{
+        position: absolute;
+        left: 0;
+        top: -0.01rem;
+        /* width: 1.59rem; */
+        height: 0.56rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/clicked-lang-btn.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-en{
+        position: absolute;
+        left: 1px;
+        top: 0.57rem;
+        width: 1.56rem;
+        height: 0.51rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-en.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-en:hover{
+        position: absolute;
+        left: 1px;
+        top: 0.57rem;
+        width: 1.56rem;
+        height: 0.51rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-en-hover.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-de{
+        position: absolute;
+        left: 1px;
+        top: 1.08rem;
+        width: 1.56rem;
+        height: 0.51rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-de.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-de:hover{
+        position: absolute;
+        left: 1px;
+        top: 1.08rem;
+        width: 1.56rem;
+        height: 0.51rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-de-hover.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-es{
+        position: absolute;
+        left: 1px;
+        top: 1.59rem;
+        width: 1.56rem;
+        height: 0.50rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-es.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-es:hover{
+        position: absolute;
+        left: 1px;
+        top: 1.59rem;
+        width: 1.56rem;
+        height: 0.50rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-es-hover.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-fr{
+        position: absolute;
+        left: 1px;
+        top: 2.09rem;
+        width: 1.56rem;
+        height: 0.50rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-fr.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-fr:hover{
+        position: absolute;
+        left: 1px;
+        top: 2.09rem;
+        width: 1.56rem;
+        height: 0.50rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-fr-hover.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-pt{
+        position: absolute;
+        left: 1px;
+        top: 2.59rem;
+        width: 1.56rem;
+        height: 0.52rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-pt.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-pt:hover{
+        position: absolute;
+        left: 1px;
+        top: 2.59rem;
+        width: 1.56rem;
+        height: 0.52rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-pt-hover.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-ar{
+        position: absolute;
+        left: 1px;
+        top: 3.11rem;
+        width: 1.56rem;
+        height: 0.54rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-ar.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-ar:hover{
+        position: absolute;
+        left: 1px;
+        top: 3.11rem;
+        width: 1.56rem;
+        height: 0.54rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-ar-hover.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-ru{
+        position: absolute;
+        left: 1px;
+        top: 3.65rem;
+        width: 1.56rem;
+        height: 0.48rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-ru.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-ru:hover{
+        position: absolute;
+        left: 1px;
+        top: 3.65rem;
+        width: 1.56rem;
+        height: 0.48rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-ru-hover.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-zh{
+        position: absolute;
+        left: 1px;
+        top: 4.13rem;
+        width: 1.56rem;
+        height: 0.58rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-zh.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .lang-zh:hover{
+        position: absolute;
+        left: 1px;
+        top: 4.13rem;
+        width: 1.56rem;
+        height: 0.58rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/lang-zh-hover.png");
+        background-size: cover;
+        background-position: 50% 50%;
+    }
+    .select-lang-btn-ru{
+        margin-top: 0.07rem;
+        margin-left: 5.4rem;
+        width: 1.61rem;
+        height: 0.65rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/select-lang-btn-ru.png");
+        background-size: cover;
+        background-position: 50% 50%;
+        position: relative;
+    }
+    .select-lang-btn-ar{
+        margin-top: 0.07rem;
+        margin-left: 5.4rem;
+        width: 1.61rem;
+        height: 0.65rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/select-lang-btn-ar.png");
+        background-size: cover;
+        background-position: 50% 50%;
+        position: relative;
+    }
+    .select-lang-btn-zh{
+        margin-top: 0.07rem;
+        margin-left: 5.4rem;
+        width: 1.61rem;
+        height: 0.65rem;
+        background-repeat: no-repeat;
+        background-image: url("images/lang-selector/select-lang-btn-zh.png");
+        background-size: cover;
+        background-position: 50% 50%;
+        position: relative;
+    }
+    .wrapper{
+        margin-top: 0.4rem;
+        height: 2rem
+    }
+    .productTop{
+        margin-top: 0.4rem;
+    }
+    .channelTop{
+        margin-top: 0.1rem;
+    }
+    /*登录字段样式*/
+    .label{
+        font-size: 0.32rem;
+        margin-top: 0.083rem;
+        margin-bottom: 0.053rem;
+        text-align: left;
+        font-weight: 600;
+        color: #685331;
+        flex-shrink: 0;
+        line-height: 1;
+    }
+    .body{
+        flex: 1;
+        margin-top: 0.2rem;
+    }
+    .login-status__not-login{
+        display: flex;
+        align-items: center;
+    }
+    .login-input-wrapper{
+        flex-grow: 1;
+        position: relative;
+        width: 100%;
+        background-color: hsla(0, 0%, 100%, .1);
+        border: 0.03rem solid #ceb073;
+    }
+    .input-wrapper-red{
+        border: 0.03rem solid #ff4034;
+        caret-color: #ff4034;
+    }
+    .login-input-wrapper input{
+        font-size: 0.35rem;
+        line-height: 0.6rem;
+        height: 0.6rem;
+        width: calc(100% - 0.5505rem);
+        text-indent: 0.1995rem;
+        background-color: transparent;
+        -moz-appearance: none;
+        appearance: none;
+        -webkit-appearance: none;
+        border: none;
+        font-weight: 400;
+        color: #8c8c8c;
+    }
+    .login-input-wrapper input[type="number"]{
+        padding-block: 0.015rem;
+        padding-inline: 0.03rem;
+    }
+    .login-input-wrapper input[type="number"]::placeholder{
+        color: #929074;
+        font-size: 0.3rem;
+        letter-spacing: -0.01rem;
+    }
+    .login-input-wrapper input[type="number"]:focus{
+        outline: none;
+    }
+    .login-box-icon{
+        display: inline-block;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        z-index: 0;
+        transition: all .3s;
+        right: 0.16rem;
+        height: 0.3105rem;
+        width: 0.3105rem;
+        background-image: url("images/login-tips.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .login-box-icon-red{
+        display: inline-block;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        z-index: 0;
+        transition: all .3s;
+        right: 0.16rem;
+        height: 0.3105rem;
+        width: 0.3105rem;
+        background-image: url("images/red-login-tips.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .tooltip-backgroud{
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6); /* 半透明黑色背景 */
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+    }
+    .login-box-tooltip{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .login-box-tooltip .login-box-tooltip-image{
+        width: 6.52rem;
+        height: 3.05rem;
+        background-image: url('images/tooltip-image.png'); /* 设置背景图片 */
+        background-size: 100% 100%;
+        background-position: center; /* 图片居中显示 */
+        background-repeat: no-repeat; /* 防止图片重复 */
+    }
+    /* html[lang="ru"] .login-box-tooltip .login-box-tooltip-image{
+        background-image: url('images/tooltip-image-ru.png');
+    } */
+    .btn-login{
+        opacity: .6;
+        cursor: not-allowed;
+        width: 1.58rem;
+        height: 0.57rem;
+        background-image: url("images/btn-login.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        font-weight: 600;
+        color: #6c3214;
+        white-space: nowrap;
+        transition: all .3s;
+        text-align: center;
+        display: inline-block;
+        flex-shrink: 0;
+        margin-left: 0.35rem;
+        font-size: 0.27rem;
+        line-height: 0.57rem;
+        padding: 0 0.133rem;
+        transform-origin: center center;
+    }
+    .login-status__not-login .active{
+        opacity: 1;
+        cursor:pointer;
+    }
+
+    .tip-uid-get{
+        font-size: 0.24rem;
+        font-weight: 600;
+        line-height: 0.24rem;
+        margin-top: 0.15rem;
+        color: #929074;
+
+    }
+    .tip-uid-get-red{
+        font-size: 0.24rem;
+        font-weight: 400;
+        line-height: 0.24rem;
+        margin-top: 0.15rem;
+        color: #ff4034;
+    }
+    .login-status__login{
+        display: flex;
+        align-items: center;
+    }
+    .avatar{
+        background-image: url("images/wap-player-portrait-icon.png");
+        width: 1.21rem;
+        height: 1.23rem;
+        margin-right: 0.2rem;
+        background-color: #f7f7f7;
+        flex-shrink: 0;
+        background-size: cover;
+        background-position: 50%;
+    }
+    .user-info{
+        flex-grow: 1;
+    }
+    .user-info .row-1{
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin-top: 0.15rem;
+    }
+    .user-info .row-1 .name{
+        max-width: 2.5rem;
+        font-size: 0.3rem;
+        font-weight: 600;
+        color: #685331;
+        text-decoration: none !important;
+        line-height: 1;
+        flex-shrink: 1;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+    .user-info .row-1 .toggle{
+        background-image: url("images/wap-switch-btn-bg.png");
+        cursor: pointer;
+        font-size: 0.27rem;
+        font-weight: 400;
+        color: #6c3214;
+        line-height: 0.64rem;
+        padding-left: 0.55rem;
+        padding-right: 0.12rem;
+        background-size: cover;
+        background-position: 50%;
+        position: relative;
+        margin-left: 0.2rem;
+        white-space: nowrap;
+        width: 2.91rem;
+        height: 0.64rem;
+        text-align: center;
+        letter-spacing: -0.01rem;
+    }
+    .user-info .row-1 .toggle i{
+        background-image: url("images/wap-switch-icon.png");
+        height: 0.21rem;
+        width: 0.32rem;
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: inline-block;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        left: 0.2rem
+    }
+    .user-info .row-2{
+        font-size: 0.3rem;
+        margin-top: 0.15rem;
+        font-weight: 600;
+        color: #685331;
+        line-height: 1.5;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .display-inline{
+        display: inline-block;
+    }
+    .user-info .row-2 .level{
+        flex: 0 1 auto;
+    }
+    .user-info .row-2 .server{
+        margin-left: 0.15rem;
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 3.5rem;
+    }
+    .coupons_login_tips{
+        height: 0.67rem;
+        width: 6.53rem;
+        background-image: url("images/not-login-coupons.png");
+        font-size: 0.19rem;
+        color: #9c9275;
+        line-height: 0.67rem;
+        padding-left: 0.7rem;
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .coupon{
+        height: 0.45rem;
+        width: 4.78rem;
+        background-image: url("images/wap-selected-coupons.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .coupon-choose{
+        float: left;
+        font-size: 0.16rem;
+        font-weight: 600;
+        color: #f98100;
+        width: 3.24rem;
+        height: 0.45rem;
+        line-height: 0.45rem;
+        padding-left: 0.2rem;
+    }
+    .coupon-off{
+        float: right;
+        font-size: 0.16rem;
+        font-weight: 600;
+        color: #fffbdb;
+        width: 1.5rem;
+        height: 0.45rem;
+        line-height: 0.45rem;
+        padding-left: 0.05rem;
+        text-shadow: 1px 1px 0 #d36b17,
+        -1px -1px 0 #d36b17,
+        1px -1px 0 #d36b17,
+        -1px 1px 0 #d36b17;
+    }
+    /*套餐列表字段样式*/
+    .label-custom{
+        text-decoration: underline;
+        cursor: pointer;
+    }
+    .label-custom .label-custom-mc{
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+    }
+    .charge-construction{
+        position: relative;
+        float: right;
+        display: inline-block;
+        margin-right: 0.5rem;
+        align-items: center;
+        justify-content: center;
+        color: #685331;
+        line-height: 1;
+        cursor: pointer;
+        text-decoration: underline;
+        font-size: 0.32rem;
+    }
+    .charge-construction i{
+        cursor: pointer;
+        height: 0.34rem;
+        width: 0.34rem;
+        background-image: url("images/wap-charge-tips.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        flex-shrink: 0;
+        position: absolute;
+        top: 0;
+        right: 0.76rem;
+    }
+    .diamond{
+        height: 0.22rem;
+        width: 0.19rem;
+        background-image: url("images/diamond.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: inline-block;
+        margin-left: 0.053rem;
+        top: 0.02rem;
+    }
+    .diamond-list-wrapper{
+        flex-wrap: wrap;
+        display: flex;
+        width: 7rem;
+        margin-top: 0.3rem;
+        margin-right: auto;
+        margin-left: auto;
+        justify-content: flex-start;
+    }
+
+    .diamond-item{
+        margin: 0.18rem 0.2rem;
+        cursor: pointer;
+        box-sizing: border-box;
+        position: relative;
+        transition: all .3s;
+        color: white;
+    }
+    .diamond-bg{
+        height: 2.04rem;
+        width: 1.86rem;
+        background-image: url("images/wap-diamond-bg.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .diamond-props{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.23rem;
+        padding-top: 1.1rem;
+        color: #401f1b;
+    }
+    .diamond-virtual_goods{
+        margin-left: 0.02rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .diamond-virtual_goods i{
+        height: 0.22rem;
+        width: 0.19rem;
+        background-image: url("images/diamond.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: inline-block;
+        margin-left: 0.02rem;
+        margin-right: 0.02rem;
+    }
+    .diamond-image{
+        background-size: auto 100%;
+        background-repeat: no-repeat;
+        background-position: 50%;
+        top: 0.35rem;
+        height: 0.65rem;
+        width: 0.8rem;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        transition: background-image .5s;
+    }
+    .diamond-bottom{
+        height: 0.25rem;
+        width: 2.01rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        bottom: 0.155rem;
+    }
+    .diamond-now{
+        font-size: 0.245rem;
+        font-weight: 900;
+        color: #fff5d3;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .diamond-original-price{
+        font-size: 0.16rem;
+        text-decoration: line-through;
+    }
+    .diamond-bonus{
+        position: absolute;
+        top: -0.25rem;
+        left: -0.3rem;
+        height: 0.7rem;
+        width: 0.7rem;
+        background-image: url("images/off-logo.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        z-index: 2;
+    }
+    .diamond-coupon{
+        position: absolute;
+        top: -0.25rem;
+        left: -0.3rem;
+        height: 0.67rem;
+        width: 0.67rem;
+        background-image: url("images/coupons-off.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        z-index: 2;
+    }
+    .diamond-coupon-content{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.2rem;
+        font-weight: 600;
+        text-shadow: 0.01rem 0.01rem 0 #8e1100,
+        -0.01rem -0.01rem 0 #8e1100,
+        0.01rem -0.01rem 0 #8e1100,
+        -0.01rem 0.01rem 0 #8e1100;
+        transform: rotate(-25deg);
+    }
+    .diamond-item__active{
+        position: absolute;
+        top: -0.08rem;
+        left: -0.08rem;
+        height: 2.2rem;
+        width: 2.02rem;
+        background-position: top right;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/wap-diamond-active.png");
+        z-index: 1;
+    }
+    .diamond-item-off-hover{
+        position: absolute;
+        top: -0.08rem;
+        left: -0.08rem;
+        height: 2.2rem;
+        width: 2.02rem;
+        background-position: top right;
+        background-size: cover;
+        background-repeat: no-repeat;
+        /*background-image: url("images/wap-diamond-active.png");*/
+        z-index: 2;
+        /*animation: productShine 2s infinite;;*/
+    }
+    .diamond-item_coupon_active{
+        position: absolute;
+        top: -0.08rem;
+        left: -0.08rem;
+        height: 2.2rem;
+        width: 2.02rem;
+        background-position: top right;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-image: url("images/wap-diamond-active.png");
+        z-index: 1;
+    }
+    /*渠道列表字段样式*/
+    .channel-list{
+        direction: ltr;
+        display: flex;
+        flex-wrap: wrap;
+        width: 6.8rem;
+        margin-right: auto;
+        margin-left: auto;
+        justify-content: flex-start;
+    }
+    .channel-item{
+        margin: 0.08rem 0.08rem;
+        background: #fff;
+        position: relative;
+        cursor: pointer;
+        vertical-align: top;
+        width: 2.07rem;
+        height: 0.7rem;
+        box-sizing: border-box;
+        border-radius: 0.1rem;
+    }
+    .channel-image{
+        width: 2.07rem;
+        height: 0.7rem;
+        background-position: 50% 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        border-radius: 0.1rem;
+    }
+    .channel-chosen__active{
+        position: absolute;
+        top: -0.05rem;
+        left: -0.05rem;
+        width: 2.17rem;
+        height: 0.8rem;
+        background-image: url("images/channel-active.png");
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        z-index: 1;
+    }
+    /*隐藏PC版价格字段*/
+    .total{
+        width: 0px;
+        height: 0px;
+        display: none;
+    }
+    .total-price{
+        width: 0px;
+        height: 0px;
+        display: none;
+    }
+    /*隐藏pc版购买按钮*/
+    .shop-btn{
+        width: 0px;
+        height: 0px;
+        display: none;
+    }
+    /*隐藏footer*/
+    .pc-footer{
+        width: 0px;
+        height: 0px;
+        display: none;
+    }
+    /*手机版底部样式*/
+    .mobile-footer-wrapper{
+        background-image: url("images/wap-footer.png");
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        display: flex;
+        align-items: center;
+        height: 1.3rem;
+        flex-shrink: 0;
+        position: fixed;
+        bottom: 0;
+        width: 100vw;
+        z-index: 2;
+    }
+    .common-part{
+        display: flex;
+        align-items: center;
+        height: 1.3rem;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+    }
+    .mobile-total-price{
+        display: flex;
+        white-space: nowrap;
+        font-size: 0.44rem;
+        font-weight: 600;
+        color: #ffffff;
+        line-height: 1.3rem;
+        height: 1.3rem;
+        width: 4rem;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .mobile-now-price{
+        margin-top: 0.1rem;
+        font-weight: 700;
+        font-size: 0.38rem;
+        width: 2.2rem;
+        text-align: right;
+    }
+    .mobile-coupon-off-tip{
+        width: 2rem;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: flex-start;
+        margin-top: -0.35rem;
+    }
+    .mobile-original-price{
+        margin-top: 0.1rem;
+        margin-left: 0.1rem;
+        font-size: 0.3rem;
+        font-weight: normal;
+        line-height: 0.3rem;
+        height: 0.3rem;
+        text-decoration: line-through;
+        text-align: left;
+    }
+    .mobile-off-price-tip{
+        position: relative;
+        height: 0.36rem;
+        width: 100%;
+    }
+    .mobile-off-price-logo{
+        position: absolute;
+        left: -0.1rem;
+        top: 0.1rem;
+        font-size: 0.13rem;
+        font-weight: bold;
+        color: #401f1b;
+        width: auto;
+        padding: 0 0.1rem 0 0.1rem;
+        height: 0.25rem;
+        line-height: 0.25rem;
+        background-image: url("images/wap-pay-coupons-bg.png");
+        background-size: 100% 100%; /* 背景图根据容器自动拉伸 */
+        background-repeat: no-repeat; /* 防止重复 */
+        background-position: center;
+        text-align: center; /* 文本居中 */
+        white-space: nowrap;
+        /*transform: scale(0.7);*/
+    }
+    .mobile-click-btn{
+        width: 3.12rem;
+        height: 0.7rem;
+        background-image: url("images/wap-footer-btn.png");
+        background-size: 100% 100%;
+        margin-right: 0.22rem;
+        background-repeat: no-repeat;
+        font-size: 0.36rem;
+        font-weight: 600;
+        color: #fff6dd;
+        text-shadow: #9d5c2b 0.02rem 0 0.02rem, #9d5c2b -0.02rem 0 0.02rem, #9d5c2b 0 -0.02rem 0.02rem, #9d5c2b 0 0.02rem 0.02rem;
+        text-align: center;
+        line-height: 0.7rem;
+        margin-left: auto;
+        transition: all .1s;
+        transform-origin: center center;
+    }
+    .mobile-click-btn:hover{
+        transform: scale(0.9);
+    }
+    /*弹窗样式*/
+    .modal-overlay {
+        z-index: 999;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        background-color: transparent; /* 透明背景 */
+        pointer-events: none; /* 不阻止点击事件 */
+        align-items: center; /* 垂直居中 */
+        justify-content: center; /* 水平居中 */
+    }
+    .clickable{
+        pointer-events: auto;
+    }
+
+    .modal-content {
+        font-size: 0.39rem;
+        font-weight: bold;
+        color: white;
+        background-color: rgba(0, 0, 0, 0.8); /* 半透明黑色背景 */
+        padding: 0.2rem;
+        border-radius: 0.15rem;
+        box-shadow: 0 0.02rem 0.1rem rgba(0, 0, 0, 0.3);
+        transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .notify-content{
+        text-align: center;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .slide-fade-enter-active, .slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .slide-fade-enter /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(calc(100% - 8rem));
+        opacity: 0;
+    }
+    .cookie-consent-container {
+        position: relative;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: rgba(51,51,51,.95);
+        color: #fff;
+        z-index: 10; /* High z-index to ensure it floats above other elements */
+        display: flex;
+        justify-items: center;
+        justify-content: center;
+    }
+
+    .cookie-consent-modal {
+        padding: 0.2rem;
+        text-align: center;
+    }
+
+    .cookie-consent-desc {
+        font-weight: 500;
+        font-size: 0.3rem;
+    }
+
+    .cookie-consent-desc a{
+        color: #4ccbff;
+    }
+    .cookie-consent-desc a:hover{
+        color: #4ccbff;
+    }
+    .cookie-consent-desc a:visited{
+        color: #4ccbff;
+    }
+    .cookie-consent-desc a:link{
+        color: #4ccbff;
+    }
+
+    .cookie-consent-actions {
+        margin: 0.1rem auto;
+        font-size: 0.4rem;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        justify-items: center;
+    }
+
+    .accept-button {
+        font-weight: 600;
+        text-align: center;
+        width: 100%;
+        height: 0.7rem;
+        line-height: 0.7rem;
+        color: white;
+        cursor: pointer;
+        padding: 0 0.4rem;
+        border-radius: 0.28rem;
+        border: 1px solid #cccccc;
+        margin-top: 0.3rem;
+    }
+    .add-to-screen-safari{
+        height: 0;
+        width: 100%;
+        position: relative;
+    }
+    .add-to-screen-chrome{
+        height: 0;
+        width: 100%;
+        position: relative;
+    }
+    .mobile-add-button{
+        position: absolute;
+        right: 0.1rem;
+        padding: 0.1rem 0.2rem;
+        top: 1rem;
+        font-size: 0.28rem;
+        line-height: 0.18rem;
+        height: 0.4rem;
+        border-radius: .3rem;
+        color: #ffffff;
+        background-color: #ff5e0f;
+        cursor: pointer;
+        z-index: 9;
+
+    }
+    .add-to-screen-gift-icon {
+        position: absolute;
+        left: -0.58rem;
+        top: -0.28rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 0.81rem;
+        height: 0.86rem;
+        cursor: pointer;
+        animation: giftScale 1.6s ease-in-out infinite;
+        background-image: url("wap/add_to_screen/gift.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    #add2screen-tip {
+        cursor: default!important;
+        position: absolute;
+        padding-right: 0.15rem;
+        left: -2.64rem;
+        top: -0.4rem;
+        background-image: url("wap/add_to_screen/gift-hover.png");
+        background-repeat: no-repeat;
+        background-size: cover;
+        width: 2.07rem;
+        height: 0.96rem;
+    }
+    .add2screen-text{
+        width: 100%;
+        height: 0.3rem;
+        text-align: center;
+        margin-top: 0.7rem;
+        color: #fff7ca;
+        font-size: 0.11rem;
+    }
+    .ios-guide-pop-bg{
+        height: 300rem;
+        width: 300%;
+        position: fixed;
+        left: 0;
+        top: -100rem;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .ios-guide-wrap{
+        z-index: 100;
+        border-top-left-radius: .3rem;
+        border-top-right-radius: .3rem;
+        background-color: #dfe6ef;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: .5rem .1rem .1rem;
+        transition: all .3s linear;
+    }
+    .ios-guide-close{
+        width: .3rem;
+        height: .3rem;
+        position: absolute;
+        right: .2rem;
+        top: .2rem;
+        background-image: url("images/pop-close.png");
+        background-size: 100% 100%;
+        background-position: 50%;
+        background-repeat: no-repeat;
+    }
+    .ios-guide-title{
+        font-size: .27rem;
+        padding: 0 .1rem;
+        font-weight: 600;
+        color: #403f3f;
+        line-height: .5rem;
+    }
+    .ios-guide-subtitle{
+        font-size: .27rem;
+        padding: 0 .1rem;
+        font-weight: 500;
+        color: #6d6a6a;
+        line-height: .5rem;
+    }
+    .ios-guide-logo{
+        background-image: url("favor/favor-icon.png");
+        background-size: 100% 100%;
+        background-position: 50%;
+        background-repeat: no-repeat;
+        width: 1.3rem;
+        height: 1.3rem;
+        margin-top: .1rem;
+        border-radius: 0.2rem;
+    }
+    .ios-guide-game{
+        font-size: .3rem;
+        padding: 0 .1rem;
+        font-weight: 500;
+        color: #403f3f;
+        line-height: .5rem;
+    }
+    .ios-guide-phone{
+        background-image: url("images/phone-pic.png");
+        background-size: 100% 100%;
+        background-position: 50%;
+        background-repeat: no-repeat;
+        width: 3.56rem;
+        height: 2.25rem;
+    }
+    /* html[lang="ru"] .ios-guide-phone{
+        background-image: url("images/phone-pic-ru.png");
+    } */
+    .ios-guide-text{
+        position: relative;
+        font-size: .26rem;
+        margin: .1rem;
+        font-weight: 500;
+        color: #403f3f;
+        line-height: .4rem;
+    }
+    .ios-guide-options{
+        position: absolute;
+        top: 0;
+        right: -.6rem;
+        vertical-align: middle;
+        background-image: url("images/ios-options.png");
+        background-size: 100% 100%;
+        background-position: 50%;
+        background-repeat: no-repeat;
+        width: .4rem;
+        height: .4rem;
+    }
+    .ios-guide-add-screen-btn{
+        display: inline-block;
+        position: relative;
+        vertical-align: middle;
+        background-image: url("images/ios-add-screen-btn.png");
+        background-size: 100% 100%;
+        background-position: 50%;
+        background-repeat: no-repeat;
+        width: .4rem;
+        height: .4rem;
+    }
+    .ios-guide-menu{
+        position:relative;
+        background-image: url("images/ios-select-item.png");
+        background-size: 100% 100%;
+        background-position: 50%;
+        background-repeat: no-repeat;
+        width: 4.440216rem;
+        height: 2.917552rem;
+        margin-top: .1rem;
+    }
+    .ios-guide-arrow{
+        background-image: url("images/ios-arrow.png");
+        background-size: 100% 100%;
+        background-position: 50%;
+        background-repeat: no-repeat;
+        width: .4rem;
+        height: .4rem;
+        margin-top: .1rem;
+    }
+    .ios-guide-menu-text{
+        position: absolute;
+        height: 1rem;
+        line-height: 1rem;
+        top: 2.05rem;
+        left: .3rem;
+        font-size: .22rem;
+        color: #585555;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 600;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    /* 过渡激活状态 */
+    .ios-guide-slide-fade-enter-active, .ios-guide-slide-fade-leave-active {
+        transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+    }
+    /* 过渡开始状态 */
+    .ios-guide-slide-fade-enter, .ios-guide-slide-fade-leave-to {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    /* 过渡结束状态 */
+    .ios-guide-slide-fade-enter-to, .ios-guide-slide-fade-leave {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@media screen and (max-width: 940px) {
+
+    [dir="rtl"] .coupon-pop-footer-tip {
+        text-align: right;
+    }
+
+    /* RTL support for ar-AE */
+    [dir="rtl"] .shopping-wrapper {
+        text-align: right;
+    }
+    [dir="rtl"] .avatar {
+        margin-right: 0;
+        margin-left: 0.2rem;
+    }
+    [dir="rtl"] .web-payment-pop-close {
+        right: auto;
+        left: 5px;
+    }
+    [dir="rtl"] .diamond-bonus {
+        /* left: auto; */
+        /* right: -0.3rem; */
+        background-image: url("images/off-logo-ar.png");
+    }
+    [dir="rtl"] .mobile-now-price {
+        text-align: left;
+        margin-left: 0.1rem;
+    }
+    [dir="rtl"] .coupons_login_tips {
+        padding-left: 0;
+        padding-right: 4rem;
+        text-align: right;
+        transform: scaleX(-1);
+        margin-left: auto;
+        margin-right: 0;
+    }
+    [dir="rtl"] .coupons_login_tips * {
+        transform: scaleX(-1);
+    }
+    [dir="rtl"] .coupon {
+        transform: scaleX(-1);
+    }
+    /* 父级 .coupon 有 scaleX(-1)，以下 float 为「镜像前」坐标：
+       float:left  => 视觉在右   float:right => 视觉在左 */
+    [dir="rtl"] .coupon-choose {
+        /* 数量文字：视觉在右侧浅色区 */
+        float: left;
+        padding-right: 0.2rem;
+        text-align: right;
+        transform: scaleX(-1);
+    }
+    [dir="rtl"] .coupon-off {
+        /* 立即使用：视觉在左侧橙色区 */
+        float: right;
+        padding-left: 0;
+        padding-right: 0.05rem;
+        text-align: center;
+        transform: scaleX(-1);
+    }
+    
+    [dir="rtl"] .coupon-item-right {
+        float: right;
+        margin-left: 0;
+    }
+    /* [dir="rtl"] .login-input-wrapper input {
+        margin-right: 0.8rem;
+    } */
+    [dir="rtl"] .tip-uid-get,
+    [dir="rtl"] .tip-uid-get-red {
+        text-align: right;
+    }
+    [dir="rtl"] .label {
+        text-align: right;
+    }
+    [dir="rtl"] .charge-construction {
+        float: left;
+        margin-right: 0;
+        margin-left: 0.5rem;
+        display: flex !important;
+        align-items: center;
+    }
+    [dir="rtl"] .charge-construction i {
+        position: static;
+        right: auto;
+        left: auto;
+        margin-left: 0.1rem;
+    }
+    [dir="rtl"] .label-custom-mc {
+        justify-content: flex-start;
+    }
+    [dir="rtl"] .diamond {
+        margin-left: 0;
+        margin-right: 0.053rem;
+    }
+    [dir="rtl"] .user-info .row-1 .toggle {
+        margin-left: 0;
+        margin-right: 0.2rem;
+    }
+    [dir="rtl"] .btn-login {
+        margin-left: 0;
+        margin-right: 0.35rem;
+    }
+    [dir="rtl"] .wrapper {
+        margin-top: 0.6rem;
+    }
+    [dir="rtl"] .select-lang-btn-en,
+    [dir="rtl"] .select-lang-btn-de,
+    [dir="rtl"] .select-lang-btn-es,
+    [dir="rtl"] .select-lang-btn-fr,
+    [dir="rtl"] .select-lang-btn-pt,
+    [dir="rtl"] .select-lang-btn-ru,
+    [dir="rtl"] .select-lang-btn-ar,
+    [dir="rtl"] .select-lang-btn-zh {
+        margin-left: 0;
+        margin-right: 5.4rem;
+    }
+    [dir="rtl"] .mobile-add-button {
+        right: 0.3rem;
+    }
+    [dir="rtl"] .pop-construction {
+        text-align: right;
+    }
+    [dir="rtl"] .diamond-coupon {
+        background-image: url("images/coupons-off-ar.png");
+    }
+    [dir="rtl"] .diamond-coupon-content {
+        display: none;
+    }
+    [dir="rtl"] .cookie-consent-desc {
+        text-align: right;
+    }
+}
