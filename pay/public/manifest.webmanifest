@@ -1,0 +1,31 @@
+{
+  "id": "mpopen-recharge-center",
+  "name": "Pop Epoch Recharge Center",
+  "short_name": "Pop Epoch",
+  "description": "Pop Epoch official recharge center",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f1424",
+  "theme_color": "#f5b84c",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

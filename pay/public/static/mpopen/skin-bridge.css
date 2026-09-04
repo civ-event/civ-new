@@ -1,0 +1,287 @@
+/**
+ * 壳层桥接：旧站 main*.css + Vue3 结构共存
+ * 关键：压过 index.html 里 wap.css 的高优先级 .wap .channel-item 等规则
+ */
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body.mpopen-legacy-skin.wap {
+  background: transparent;
+  margin: 0;
+}
+
+body.mpopen-legacy-skin .pay-website-box {
+  min-height: 100%;
+  height: 100%;
+}
+
+body.mpopen-legacy-skin .shopping-wrapper {
+  min-height: 100%;
+}
+
+body.mpopen-legacy-skin .pay-page,
+body.mpopen-legacy-skin .pay-layout,
+body.mpopen-legacy-skin .shop-main {
+  background: transparent !important;
+  max-width: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+body.mpopen-legacy-skin .right-part {
+  min-width: 0;
+}
+
+/* —— 压过 wap.css 简化渠道样式 —— */
+body.mpopen-legacy-skin.wap .channel-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0 !important;
+  grid-template-columns: none !important;
+  width: 6.8rem !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+}
+
+body.mpopen-legacy-skin.wap .channel-item {
+  margin: 0.08rem !important;
+  padding: 0 !important;
+  width: 2.07rem !important;
+  height: 0.7rem !important;
+  background: #fff !important;
+  border: none !important;
+  border-radius: 0.1rem !important;
+  box-shadow: none !important;
+  color: #333 !important;
+  display: block !important;
+}
+
+body.mpopen-legacy-skin.wap .channel-item.active,
+body.mpopen-legacy-skin.wap .channel-item:hover {
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+body.mpopen-legacy-skin .channel-name-fallback {
+  color: #2a2118 !important;
+  font-size: 0.2rem !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+}
+
+body.mpopen-legacy-skin.wap .channel-name-only {
+  display: none !important;
+}
+
+body.mpopen-legacy-skin .channel-image {
+  position: relative;
+  background-size: contain !important;
+  background-color: #fff;
+}
+
+/* —— 压过简化支付条，完整恢复旧站 mobile-footer —— */
+body.mpopen-legacy-skin.wap .pay-bar,
+body.mpopen-legacy-skin.wap .mobile-footer-wrapper {
+  background-color: transparent !important;
+  background-image: url('/static/mpopen/images/wap-footer.png') !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  padding: 0 !important;
+}
+
+body.mpopen-legacy-skin .mobile-footer-wrapper {
+  z-index: 100 !important;
+}
+
+body.mpopen-legacy-skin .mobile-footer-wrapper .common-part {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  height: 1.3rem !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+body.mpopen-legacy-skin .mobile-total-price {
+  color: #ffffff !important;
+}
+
+body.mpopen-legacy-skin .mobile-now-price,
+body.mpopen-legacy-skin .mobile-now-price .pay-bar-amount,
+body.mpopen-legacy-skin .mobile-now-price .pay-bar-currency {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.38rem !important;
+  text-shadow: none !important;
+}
+
+body.mpopen-legacy-skin .mobile-click-btn {
+  border: none !important;
+  outline: none !important;
+  background-color: transparent !important;
+  background-image: url('/static/mpopen/images/wap-footer-btn.png') !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+  color: #fff6dd !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  min-width: 0 !important;
+  width: 3.12rem !important;
+  height: 0.7rem !important;
+  line-height: 0.7rem !important;
+  font-size: 0.36rem !important;
+  font-weight: 600 !important;
+  text-shadow: #9d5c2b 0.02rem 0 0.02rem, #9d5c2b -0.02rem 0 0.02rem,
+    #9d5c2b 0 -0.02rem 0.02rem, #9d5c2b 0 0.02rem 0.02rem !important;
+  margin-left: auto !important;
+  margin-right: 0.22rem !important;
+  cursor: pointer !important;
+}
+
+body.mpopen-legacy-skin .mobile-click-btn.is-pay-disabled {
+  opacity: 0.55 !important;
+  pointer-events: none !important;
+}
+
+body.mpopen-legacy-skin .err-banner {
+  margin: 8px auto;
+  width: calc(100% - 0.5rem);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(231, 76, 60, 0.2);
+  color: #fff;
+  font-size: 0.24rem;
+  box-sizing: border-box;
+}
+
+/* 语言区：恢复旧站 margin 定位，加桌走 absolute */
+body.mpopen-legacy-skin .select-lang-part-wrapper {
+  position: relative;
+  z-index: 20;
+}
+
+/* 加桌：对齐旧站 mobile-add-button（相对 content 右上） */
+body.mpopen-legacy-skin .mobile-add-button.a2hs-btn,
+body.mpopen-legacy-skin .a2hs-btn.mobile-add-button {
+  position: absolute !important;
+  right: 0.1rem !important;
+  top: 1rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  height: 0.4rem !important;
+  padding: 0.1rem 0.2rem !important;
+  margin: 0 !important;
+  font-size: 0.28rem !important;
+  line-height: 0.18rem !important;
+  border: none !important;
+  border-radius: 0.3rem !important;
+  background: #ff5e0f !important;
+  color: #fff !important;
+  box-shadow: none !important;
+  z-index: 9 !important;
+  white-space: nowrap !important;
+}
+
+/* 宽屏 ≥1201：确保左栏按旧站显示（mainMin1201 已有样式） */
+@media screen and (min-width: 1201px) {
+  body.mpopen-legacy-skin .left-part {
+    display: block !important;
+    width: 271px !important;
+    height: 739px !important;
+  }
+
+  body.mpopen-legacy-skin .wap-head {
+    display: block !important;
+    width: 100% !important;
+    height: 63px !important;
+  }
+}
+
+
+/* Cookie：取消简化 fixed 样式干扰 */
+body.mpopen-legacy-skin .cookie-consent {
+  display: none !important;
+}
+
+body.mpopen-legacy-skin .cookie-consent-container {
+  position: relative;
+  z-index: 30;
+}
+
+@media screen and (min-width: 941px) {
+  body.mpopen-legacy-skin .shop-btn.is-vue3-visible,
+  body.mpopen-legacy-skin .total-price.is-vue3-visible {
+    display: flex !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  body.mpopen-legacy-skin .shop-btn.is-vue3-visible {
+    margin: 0.3rem auto 0.5rem;
+    width: 3.2rem;
+    height: 0.8rem;
+    align-items: center;
+    justify-content: center;
+    background-image: url('/static/mpopen/images/buy-btn.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    opacity: 0.55;
+  }
+
+  body.mpopen-legacy-skin .shop-btn.is-vue3-visible.shop-btn-active {
+    opacity: 1;
+  }
+
+  body.mpopen-legacy-skin .shop-btn .click-btn {
+    color: #6c3214;
+    font-weight: 700;
+    font-size: 0.28rem;
+  }
+
+  body.mpopen-legacy-skin .pc-footer {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+  }
+}
+
+@media screen and (max-width: 940px) {
+  body.mpopen-legacy-skin .desktop-total,
+  body.mpopen-legacy-skin .shop-btn.is-vue3-visible {
+    display: none !important;
+  }
+}
+
+/* 选中角标压在文字之上 */
+body.mpopen-legacy-skin .channel-chosen__active {
+  pointer-events: none;
+  z-index: 2 !important;
+}
+
+/* Game ID 说明图：Teleport 到 body 后仍需盖过底栏 */
+body.mpopen-legacy-skin .tooltip-backgroud {
+  z-index: 200 !important;
+  cursor: pointer;
+}

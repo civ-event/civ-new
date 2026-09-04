@@ -1,0 +1,636 @@
+/* Pop Epoch mpopen recharge skin — placeholder until official assets are dropped in */
+
+:root {
+  --mp-bg: #0f1424;
+  --mp-bg-panel: #1a2140;
+  --mp-bg-card: #222b4d;
+  --mp-accent: #f5b84c;
+  --mp-accent-dark: #d8942a;
+  --mp-text: #f0f2ff;
+  --mp-text-muted: #9aa3c7;
+  --mp-border: rgba(245, 184, 76, 0.35);
+  --mp-glow: rgba(245, 184, 76, 0.25);
+  --mp-radius: 12px;
+  --mp-font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* 与老 WAP 一致：视口 >940px 时内容宽度锁定（37.5px 根字号 × 10rem） */
+  --mp-wap-cap: 375px;
+  --mp-wap-desktop-min: 941px;
+}
+
+* { box-sizing: border-box; }
+
+body.wap {
+  margin: 0;
+  font-family: var(--mp-font);
+  background: var(--mp-bg);
+  color: var(--mp-text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.wap .pay-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(76, 92, 180, 0.35), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(245, 184, 76, 0.12), transparent),
+    var(--mp-bg);
+}
+
+.wap .pay-layout {
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 16px 120px;
+}
+
+.wap .shop-main {
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.wap .brand-panel {
+  background: linear-gradient(165deg, #252f55 0%, #151a30 100%);
+  border: 1px solid var(--mp-border);
+  border-radius: 16px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.wap .brand-logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #3d4a8a, #1e2548);
+  border: 2px solid var(--mp-accent);
+  display: grid;
+  place-items: center;
+  font-size: 48px;
+  box-shadow: 0 0 24px var(--mp-glow);
+}
+
+.wap .brand-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--mp-accent);
+}
+
+.wap .brand-tagline {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: var(--mp-text-muted);
+  line-height: 1.5;
+}
+
+.wap .brand-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(245, 184, 76, 0.15);
+  border: 1px solid var(--mp-border);
+  font-size: 12px;
+  color: var(--mp-accent);
+  font-weight: 600;
+}
+
+.wap .page-header {
+  margin-bottom: 16px;
+}
+
+.wap .page-header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--mp-text);
+}
+
+.wap .page-header .mobile-hint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--mp-accent);
+  font-weight: 600;
+}
+
+.wap .mp-card {
+  background: var(--mp-bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--mp-radius);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.wap .step-title {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mp-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.wap .step-title--inline {
+  margin: 0;
+}
+
+/* Cookie consent */
+.wap .cookie-consent {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  padding: 14px 16px;
+  background: rgba(18, 22, 38, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.wap .cookie-text {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f0f2ff;
+}
+
+.wap .cookie-text a {
+  color: #7eb8ff;
+  text-decoration: underline;
+}
+
+.wap .cookie-accept {
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.wap .cookie-accept:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.wap.cookie-pending .pay-page {
+  padding-top: 120px;
+}
+
+/* Language switcher — flex-end = LTR 右侧 / RTL 左侧（与老 WAP 一致） */
+.wap .shop-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.wap .shop-toolbar-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wap .shop-toolbar-actions .lang-switcher {
+  width: 100%;
+}
+
+.wap .lang-switcher {
+  position: relative;
+  z-index: 20;
+  display: inline-block;
+  vertical-align: top;
+}
+
+.wap .lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(18, 22, 38, 0.92);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+.wap .lang-globe {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.wap .lang-caret {
+  font-size: 9px;
+  opacity: 0.8;
+}
+
+.wap .lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: rgba(18, 22, 38, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  direction: ltr;
+  box-sizing: border-box;
+}
+
+.wap .lang-option {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: #f0f2ff;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+.wap .lang-option:hover,
+.wap .lang-option.active {
+  background: rgba(245, 184, 76, 0.12);
+  color: var(--mp-accent);
+}
+
+/* Offers header + FAQ */
+.wap .offers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.wap .offers-header .step-title {
+  margin: 0;
+}
+
+.wap .faq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mp-accent);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.wap .faq-link:hover {
+  color: #ffd56a;
+}
+
+.wap .faq-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--mp-accent);
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.wap .offer-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  z-index: 1;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #1a1208;
+  background: linear-gradient(180deg, #ffe08a, #f5b84c);
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  line-height: 1.2;
+}
+
+.wap .err-banner {
+  color: #ff6b6b;
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 107, 107, 0.1);
+  border-radius: 8px;
+}
+
+/* User / login */
+.wap .user-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wap .user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b6fd6, #3a4a9e);
+  border: 2px solid var(--mp-accent);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 18px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.wap .user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wap .user-meta { flex: 1; min-width: 0; }
+
+.wap .user-name {
+  font-weight: 700;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wap .user-sub {
+  font-size: 12px;
+  color: var(--mp-text-muted);
+  margin-top: 2px;
+}
+
+.wap .switch-link {
+  border: 1px solid var(--mp-border);
+  background: transparent;
+  color: var(--mp-accent);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.wap .switch-link:hover { background: rgba(245, 184, 76, 0.1); }
+
+.wap .login-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--mp-text-muted);
+}
+
+.wap .login-row { display: flex; gap: 8px; }
+
+.wap .login-input {
+  flex: 1;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  background: var(--mp-bg-card);
+  color: var(--mp-text);
+  font-size: 14px;
+}
+
+.wap .login-input:focus {
+  outline: none;
+  border-color: var(--mp-accent);
+}
+
+.wap .login-input.err { border-color: #ff6b6b; }
+
+.wap .login-btn {
+  height: 42px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--mp-accent), var(--mp-accent-dark));
+  color: #1a1208;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wap .login-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.wap .login-hint, .wap .login-error {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+.wap .login-hint { color: var(--mp-text-muted); }
+.wap .login-error { color: #ff6b6b; }
+
+/* Payment methods */
+.wap .channel-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.wap .channel-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: var(--mp-bg-card);
+  color: var(--mp-text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.wap .channel-item:hover { border-color: var(--mp-border); }
+
+.wap .channel-item.active {
+  border-color: var(--mp-accent);
+  box-shadow: 0 0 12px var(--mp-glow);
+  background: rgba(245, 184, 76, 0.08);
+}
+
+.wap .channel-logo {
+  width: 28px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.wap .channel-name-only {
+  font-size: 13px;
+}
+
+/* Offers grid */
+.wap .offers-empty {
+  color: var(--mp-text-muted);
+  font-size: 13px;
+}
+
+.wap .offers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.wap .offer-card {
+  position: relative;
+  text-align: center;
+  padding: 12px 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--mp-bg-card) 0%, #181e38 100%);
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.1s;
+}
+
+.wap .offer-card:hover { border-color: var(--mp-border); }
+
+.wap .offer-card.active {
+  border-color: var(--mp-accent);
+  box-shadow: 0 0 16px var(--mp-glow);
+  transform: translateY(-2px);
+}
+
+.wap .offer-img-wrap {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 8px;
+  display: grid;
+  place-items: center;
+}
+
+.wap .offer-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.wap .offer-diamond-fallback {
+  width: 56px;
+  height: 56px;
+  opacity: 0.9;
+}
+
+.wap .offer-goods {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--mp-accent);
+  line-height: 1.2;
+}
+
+.wap .offer-reward {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--mp-text-muted);
+}
+
+.wap .offer-price {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--mp-text);
+}
+
+/* Sticky pay bar */
+.wap .pay-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, rgba(15, 20, 36, 0.95), #0f1424);
+  border-top: 1px solid var(--mp-border);
+  backdrop-filter: blur(8px);
+}
+
+.wap .pay-bar-inner {
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+  gap: 12px;
+}
+
+.wap .pay-bar-price { min-width: 0; flex: 1; }
+
+.wap .pay-bar-amount {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--mp-accent);
+}
+
+.wap .pay-bar-currency {
+  margin-left: 4px;
+  font-size: 14px;
+  color: var(--mp-text-muted);
+}
+
+.wap .pay_btn {
+  flex-shrink: 0;
+  min-width: 150px;
+  height: 48px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ffd56a 0%, #f5b84c 45%, #d8942a 100%);
+  color: #1a1208;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(245, 184, 76, 0.4);
+}
+
+.wap .pay_btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.wap .pay_btn:disabled {
+  background: #3a4058;
+  color: #7a8199;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* 与老 WAP 一致：宽屏下内容区固定 375px，不再随浏览器拉宽 */
+@media (min-width: 941px) {
+  .wap .pay-layout,
+  .wap .shop-main,
+  .wap .pay-bar-inner {
+    width: var(--mp-wap-cap);
+    max-width: var(--mp-wap-cap);
+  }
+}

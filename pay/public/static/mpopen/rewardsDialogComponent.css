@@ -1,0 +1,286 @@
+/* 样式适用于小于等于940px的屏幕宽度 */
+@media screen and (max-width: 940px) {
+    /*弹窗样式*/
+    .modal-overlay {
+        z-index: 999;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        background-color: transparent; /* 透明背景 */
+        pointer-events: none; /* 不阻止点击事件 */
+        align-items: center; /* 垂直居中 */
+        justify-content: center; /* 水平居中 */
+    }
+    .clickable{
+        pointer-events: auto;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .rewards-dialog-slide-fade-enter-active, .rewards-dialog-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .rewards-dialog-slide-fade-enter, .rewards-dialog-slide-fade-leave-to /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(-0.4rem);
+        opacity: 0;
+    }
+    .rewards-dialog-pop-bg{
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .rewards-dialog-pop-container{
+        background-image: url("wap/common/reward-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: inline-block;
+        width: 5.82rem;
+        height: 4.66rem;
+    }
+    .rewards-dialog-pop-title{
+        font-size: 0.3rem;
+        line-height: 0.5rem;
+        width: 100%;
+        height: 0.52rem;
+        margin: 0.4rem auto 0 auto;
+        font-weight: 600;
+        color: #826758;
+        letter-spacing: -0.01rem;
+        text-align: center;
+    }
+    .rewards-dialog-tips1{
+        font-size: 0.16rem;
+        width: 100%;
+        height: 0.5rem;
+        margin-top: 0.09rem;
+        color: #6e5c4a;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .rewards-dialog-pop-content{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+        width: 4.44rem;
+        height: 2.1rem;
+    }
+    .rewards-dialog-detail{
+        height: 1.80rem;
+        width: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .rewards-dialog-detail-img{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: auto;
+    }
+    .rewards-dialog-detail-txt{
+        margin-top: 0.1rem;
+        width: 100%;
+        height: 0.4rem;
+        display: flex;
+        font-size: 0.18rem;
+        line-height: 0.18rem;
+        color: #442a20;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+    .reward-img{
+        flex: 0 0 auto;
+        margin: 0 0.05rem;
+        min-width: 0.35rem;
+        min-height: 0.35rem;
+        max-width: 1.5rem;
+        max-height: 1.5rem;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+    .reward-img[src*="month"] {
+        width: 1rem;
+        height: 1rem;
+    }
+    .rewards-dialog-pop-footer{
+        margin: 0.1rem auto 0 auto;
+        font-size: 0.16rem;
+        color: #6e5c4a;
+        width: 4.6rem;
+        text-align: center;
+    }
+}
+/* 样式适用于屏幕宽度在940px至1200px之间 */
+@media screen and (min-width: 941px) and (max-width: 1200px) {
+
+}
+@media screen and (min-width: 941px) {
+    /*弹窗样式*/
+    .modal-overlay {
+        z-index: 999;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        background-color: transparent; /* 透明背景 */
+        pointer-events: none; /* 不阻止点击事件 */
+        align-items: center; /* 垂直居中 */
+        justify-content: center; /* 水平居中 */
+    }
+    .clickable{
+        pointer-events: auto;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .rewards-dialog-slide-fade-enter-active, .rewards-dialog-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .rewards-dialog-slide-fade-enter, .rewards-dialog-slide-fade-leave-to /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(-0.4rem);
+        opacity: 0;
+    }
+    .rewards-dialog-pop-bg{
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .rewards-dialog-pop-container{
+        background-image: url("pc/common/reward-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: inline-block;
+        width: 582px;
+        height: 466px;
+    }
+    .rewards-dialog-pop-title{
+        font-size: 30px;
+        line-height: 50px;
+        width: 100%;
+        height: 52px;
+        margin: 40px auto 0 auto;
+        font-weight: 600;
+        color: #826758;
+        letter-spacing: -1px;
+        text-align: center;
+    }
+    .rewards-dialog-tips1{
+        font-size: 16px;
+        width: 100%;
+        height: 50px;
+        margin-top: 9px;
+        color: #6e5c4a;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .rewards-dialog-pop-content{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto;
+        width: 444px;
+        height: 210px;
+    }
+    .rewards-dialog-detail{
+        height: 180px;
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+    }
+    .rewards-dialog-detail-img{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: auto;
+    }
+    .rewards-dialog-detail-txt{
+        margin-top: 10px;
+        width: 100%;
+        height: 40px;
+        display: flex;
+        font-size: 18px;
+        line-height: 18px;
+        color: #442a20;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+    .reward-img{
+        flex: 0 0 auto;
+        margin: 0 5px;
+        min-width: 35px;
+        min-height: 35px;
+        max-width: 150px;
+        max-height: 150px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+    .reward-img[src*="month"] {
+        width: 100px;
+        height: 100px;
+    }
+    .rewards-dialog-pop-footer{
+        margin: 10px auto 0 auto;
+        font-size: 16px;
+        color: #6e5c4a;
+        width: 460px;
+        text-align: center;
+    }
+}
+@media screen and (min-width: 1201px) {
+
+}

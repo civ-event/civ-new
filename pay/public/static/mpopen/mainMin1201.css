@@ -1,0 +1,105 @@
+/* 样式适用于大于等于1200px的屏幕宽度 */
+@media screen and (min-width: 1201px) {
+    .content-center{
+        min-height: 500PX;
+        width: 1200PX;
+        margin: 0 auto;
+    }
+    .content-center__main{
+        padding-top: 21px;
+        display: flex;
+        justify-content: center;
+    }
+    .left-part{
+        height: 739px;
+        width: 271px;
+        overflow: hidden;
+        position: relative;
+        flex-shrink: 0;
+        background-image: url("images/left-part-bg.png");
+        display: block;
+    }
+    .left-part-logo{
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 47px;
+        height: 140px;
+        width: 140px;
+        background-image: url("images/left-logo.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    /* html[lang="ru"] .left-part-logo{
+        background-image: url("images/left-logo-ru.png");
+    } */
+    .left-part-name{
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: 21px;
+        height: 89px;
+        width: 163px;
+        background-image: url("images/left-name.png");
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .left-desc{
+        font-size: .42667rem;
+        font-weight: 400;
+        color: #f4e5ce;
+        line-height: .58667rem;
+        width: 5.49333rem;
+        margin: 21px auto 0
+    }
+    .left-desc span{
+        display: block;
+        margin-top: .1rem;
+    }
+    .left-charge-construction{
+        font-size: 18PX;
+        font-weight: 400;
+        color: #f4e5ce;
+        line-height: 25PX;
+        letter-spacing: 1PX;
+        position: absolute;
+        bottom: 51px;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0 auto;
+        cursor: pointer;
+        text-decoration: underline;
+        width: 90%;
+        text-align: center;
+    }
+    .left-charge-construction i{
+        background-image: url("images/charge-tips.png");
+        display: inline-block;
+        margin: 0 0.10667rem;
+        cursor: pointer;
+        height: 0.48rem;
+        width: 0.48rem;
+        background-position: 50%;
+        background-size: cover;
+        background-repeat: no-repeat;
+        flex-shrink: 0;
+        position: relative;
+        top: 3PX;
+    }
+    .right-part{
+        margin-left: 53px;
+    }
+
+
+}
+
+/* RTL support for ar-AE */
+@media screen and (min-width: 1201px) {
+    [dir="rtl"] .right-part {
+        margin-left: 0;
+        margin-right: 53px;
+    }
+    [dir="rtl"] .left-desc {
+        text-align: right;
+    }
+}

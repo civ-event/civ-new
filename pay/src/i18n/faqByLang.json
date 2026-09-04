@@ -1,0 +1,362 @@
+{
+  "ar": {
+    "title": "الأسئلة الشائعة حول الشحن",
+    "list": [
+      {
+        "id": 1,
+        "ask": "السؤال الأول: ما هي القسيمة؟ وما هو الغرض منها؟",
+        "answer": "ج: القسيمة هي عملة يتم إصدارها في لعبة حقبة البوب الذهبية، ويمكن استخدامها بدلاً من النقد لشراء جميع الخدمات المتاحة داخل اللعبة."
+      },
+      {
+        "id": 2,
+        "ask": "السؤال الثاني: كيف يمكنني الحصول على القسائم؟",
+        "answer": "ج: يمكنك حالياً شراء القسائم من خلال مركز شحن حقبة البوب الذهبية."
+      },
+      {
+        "id": 3,
+        "ask": "السؤال الثالث: هل عائد الشحن في مركز الشحن دائم؟",
+        "answer": "ج: يمنحك العرض الحالي في مركز شحن حقبة البوب الذهبية قسيمة إضافية بقيمة 5% من مبلغ الشحن. وفي حال إجراء أي تعديلات مستقبلًا، سنوافيكم بها مسبقًا عبر قنواتنا الرسمية. يرجى متابعة آخر المستجدات."
+      },
+      {
+        "id": 4,
+        "ask": "السؤال الرابع: هل يُحسب شراء القسائم عبر الموقع الإلكتروني ضمن حدث الشحن الأول أو حدث عائد الشحن؟",
+        "answer": "ج: لا يُحتسب شراء القسائم عبر الموقع الرسمي ضمن حدث الشحن الأول أو حدث عائد الشحن. يتعين عليك استخدام القسائم داخل اللعبة لتفعيل حدث الشحن الأول أو حدث عائد الشحن."
+      },
+      {
+        "id": 5,
+        "ask": "السؤال الخامس: هل سأحصل على نقاط VIP بعد شراء القسيمة؟",
+        "answer": "ج: لن تحصل على نقاط VIP فوراً عند شراء القسيمة. ولكن عند استخدام القسائم لشراء عناصر داخل اللعبة بقيمة مساوية، ستحصل على كمية مساوية لها من نقاط VIP."
+      },
+      {
+        "id": 6,
+        "ask": "السؤال السادس: هل القسائم صالحة لفترة طويلة؟",
+        "answer": "ج: نعم، القسائم التي تشتريها صالحة لفترة طويلة. يمكنك استخدامها في أي وقت."
+      },
+      {
+        "id": 7,
+        "ask": "السؤال السابع: لماذا لا يمكنني استخدام القسائم لشراء عناصر في اللعبة؟",
+        "answer": "ج: قد يكون السبب هو عدم كفاية رصيد القسائم لديك. يرجى التأكد من امتلاكك عددًا كافيًا من القسائم قبل متابعة شراء العناصر المطلوبة."
+      }
+    ],
+    "last": "إذا استمرت المشكلة أو كان لديك أي أسئلة أخرى، يمكنك الاتصال بنا عبر الدعم الفني داخل اللعبة. نتمنى لك لعبة ممتعة!",
+    "ok": "حسناً",
+    "helpTitle": "كيفية استخدام القسائم",
+    "helpDesc": "تُستخدم القسائم لشراء كافة الخدمات الإضافية المتاحة للشراء أو الشحن داخل اللعبة، ما عدا شراء القسائم ذاتها.",
+    "helpOk": "حسناً"
+  },
+  "de": {
+    "title": "FAQ – Aufladen",
+    "list": [
+      {
+        "id": 1,
+        "ask": "Q1: Was ist ein Gutschein? Wozu ist er gut?",
+        "answer": "A: Ein Gutschein ist eine Währung, die in Pop Epoch ausgegeben wird und anstelle von Bargeld zum Kauf aller verfügbaren Spiel-Dienste verwendet werden kann."
+      },
+      {
+        "id": 2,
+        "ask": "Q2: Wie erhalte ich Gutscheine?",
+        "answer": "A: Derzeit können Sie Gutscheine über das Pop Epoch Aufladezentrum erwerben."
+      },
+      {
+        "id": 3,
+        "ask": "Q3: Ist der Auflade-Rabatt im Aufladezentrum dauerhaft?",
+        "answer": "A: Die aktuelle Aktion im Pop Epoch Aufladezentrum bietet einen zusätzlichen Gutschein in Höhe von 5% des Aufladebetrags. Sollte es zukünftig Änderungen geben, werden wir Sie rechtzeitig über offizielle Ankündigungen informieren. Bitte bleiben Sie auf dem Laufenden."
+      },
+      {
+        "id": 4,
+        "ask": "Q4: Zählen Käufe von Gutscheinen auf der Website für das erste Aufladen/Auflade-Rabatt-Event?",
+        "answer": "A: Der Kauf von Gutscheinen über die offizielle Website zählt nicht für das erste Aufladen/Auflade-Rabatt-Event. Sie müssen die Gutscheine im Spiel verwenden, um das erste Aufladen/Auflade-Rabatt-Event auszulösen."
+      },
+      {
+        "id": 5,
+        "ask": "Q5: Erhalte ich VIP-Punkte, wenn ich Gutscheine kaufe?",
+        "answer": "A: Sie erhalten keine VIP-Punkte sofort nach dem Kauf von Gutscheinen. Sie erhalten VIP-Punkte in Höhe des Gutscheinwerts, wenn Sie im Spiel Gegenstände im Wert des Gutscheins kaufen."
+      },
+      {
+        "id": 6,
+        "ask": "Q6: Sind die Gutscheine lange gültig?",
+        "answer": "A: Ja, die von Ihnen gekauften Gutscheine sind lange gültig. Sie können diese jederzeit einlösen."
+      },
+      {
+        "id": 7,
+        "ask": "Q7: Warum kann ich mit Gutscheinen im Spiel keine Gegenstände kaufen?",
+        "answer": "A: Das kann daran liegen, dass du nicht genügend Gutscheine hast. Bitte vergewissere dich, dass du genügend Gutscheine hast, bevor du die gewünschten Gegenstände kaufst."
+      }
+    ],
+    "last": "Wenn das Problem weiterhin besteht oder Sie andere Fragen haben, können Sie uns über den In-Game-Kundensupport kontaktieren. Viel Spaß beim Spielen!",
+    "ok": "OK",
+    "helpTitle": "Wie man Gutscheine verwendet",
+    "helpDesc": "Gutscheine können zum Kauf aller aufladbaren oder käuflich erwerbbaren Mehrwertdienstinhalte im Spiel verwendet werden. Die Gutscheine selbst sind davon ausgenommen.",
+    "helpOk": "OK"
+  },
+  "en": {
+    "title": "FAQ About Recharging",
+    "list": [
+      {
+        "id": 1,
+        "ask": "Q1: What is a Voucher? What is its purpose?",
+        "answer": "A: A Voucher is a currency issued in Pop Epoch, which can be used in place of cash to purchase all available in-game services."
+      },
+      {
+        "id": 2,
+        "ask": "Q2: How can I obtain Vouchers?",
+        "answer": "A: You can currently purchase Vouchers through the Pop Epoch Recharge Center."
+      },
+      {
+        "id": 3,
+        "ask": "Q3: Is the recharge rebate at the recharge center permanent?",
+        "answer": "A:The current promotion at the Pop Epoch Recharge Center offers an extra 5% voucher of the recharge amount. Should there be any changes in the future, we will notify you in advance through official announcements. Please stay tuned for updates."
+      },
+      {
+        "id": 4,
+        "ask": "Q4: Does purchasing Vouchers on the website count towards the first recharge/recharge rebate event?",
+        "answer": "A: Purchasing Vouchers through the official website does not count towards the first recharge/recharge rebate event. You need to use the Vouchers in the game to trigger the first recharge/recharge rebate event."
+      },
+      {
+        "id": 5,
+        "ask": "Q5: Will I get VIP points after purchasing a voucher?",
+        "answer": "A: After purchasing a voucher, you will not receive VIP points immediately. When you use the vouchers to purchase items of equal value in-game, you will receive an equal amount of VIP points."
+      },
+      {
+        "id": 6,
+        "ask": "Q6: Are Vouchers valid for a long time?",
+        "answer": "A:Yes, the Vouchers you purchase are valid for a long time. You can use them at any time."
+      },
+      {
+        "id": 7,
+        "ask": "Q7: Why can't I use Vouchers to purchase items in the game?",
+        "answer": "A: It may be because your Voucher balance is insufficient. Please ensure you have enough Vouchers before continuing to purchase the required items."
+      }
+    ],
+    "last": "If the problem persists or you have other questions, you can contact us via in-game customer support. Enjoy your game!",
+    "ok": "OK",
+    "helpTitle": "How to Use Vouchers",
+    "helpDesc": "Vouchers can be used to purchase all rechargeable or purchasable value-added service content in the game, except for the Vouchers themselves.",
+    "helpOk": "OK"
+  },
+  "es": {
+    "title": "Preguntas frecuentes sobre recargas",
+    "list": [
+      {
+        "id": 1,
+        "ask": "P1: ¿Qué es un vale? ¿Cuál es su propósito?",
+        "answer": "R: Un vale es una moneda emitida en Pop Epoch, que puede usarse en lugar de efectivo para comprar todos los servicios disponibles en el juego."
+      },
+      {
+        "id": 2,
+        "ask": "P2: ¿Cómo puedo obtener vales?",
+        "answer": "R: Actualmente, usted puede comprar Vales a través del Centro de Recarga Pop Epoch."
+      },
+      {
+        "id": 3,
+        "ask": "P3: ¿Es permanente el reembolso en el Centro de Recarga?",
+        "answer": "R: La promoción actual en el Centro de Recarga Pop Epoch ofrece un cupón adicional del 5% sobre el importe de la recarga. Si hubiera algún ajuste en el futuro, le informaremos con antelación a través de anuncios oficiales. Por favor, manténgase atento a las actualizaciones."
+      },
+      {
+        "id": 4,
+        "ask": "P4: ¿La compra de cupones en la interfaz web se considera para la primera recarga/actividad de reembolso?",
+        "answer": "R: Comprar cupones solo en el sitio web oficial no se considerará para la primera recarga/actividad de reembolso. Debe utilizar los cupones en el juego para activar las recompensas de la primera recarga/actividad de reembolso."
+      },
+      {
+        "id": 5,
+        "ask": "P5: ¿Recibiré puntos VIP después de comprar cupones?",
+        "answer": "R: No recibirás puntos VIP inmediatamente después de comprar cupones. Solo al usar los cupones dentro del juego para comprar artículos de valor equivalente, recibirás la misma cantidad de puntos VIP."
+      },
+      {
+        "id": 6,
+        "ask": "P6: ¿Los vales son válidos durante mucho tiempo?",
+        "answer": "R: Sí, los Vales que usted compra son válidos durante mucho tiempo. Puede utilizarlos en cualquier momento."
+      },
+      {
+        "id": 7,
+        "ask": "P7: ¿Por qué no puedo usar vales para comprar objetos en el juego?",
+        "answer": "R: Puede que tu saldo de vales sea insuficiente. Por favor, asegúrate de tener suficientes vales antes de comprar los objetos requeridos."
+      }
+    ],
+    "last": "Si el problema persiste o si tiene alguna otra pregunta, puede contactarnos a través del soporte al cliente dentro del juego. ¡Que disfrute del juego!",
+    "ok": "OK",
+    "helpTitle": "Cómo usar los vales",
+    "helpDesc": "Los vales se pueden usar para comprar todo el contenido de servicios de valor añadido recargable o comprable en el juego, excepto los propios vales.",
+    "helpOk": "OK"
+  },
+  "fr": {
+    "title": "FAQ sur la Recharge",
+    "list": [
+      {
+        "id": 1,
+        "ask": "Q1 : Qu'est-ce qu'un Coupon ? À quoi sert-il ?",
+        "answer": "R : Un Coupon est une monnaie émise dans Pop Epoch, qui peut être utilisée à la place de l'argent pour acheter tous les services disponibles dans le jeu."
+      },
+      {
+        "id": 2,
+        "ask": "Q2 : Comment puis-je obtenir des Coupons ?",
+        "answer": "R : Actuellement, vous pouvez acheter des Chèques-cadeaux via le Centre de Recharge Pop Epoch."
+      },
+      {
+        "id": 3,
+        "ask": "Q3 : Le remboursement du centre de recharge est-il permanent ?",
+        "answer": "R : La promotion actuelle du Centre de Recharge Pop Epoch offre un bon d'achat supplémentaire de 5% du montant rechargé. En cas de modification future, nous vous informerons à l'avance par le biais d'annonces officielles. Veuillez suivre les mises à jour."
+      },
+      {
+        "id": 4,
+        "ask": "Q4 : L'achat de bons d'achat via l'interface web est-il compté dans les activités de premier achat/remboursement ?",
+        "answer": "R : L'achat de bons d'achat uniquement sur le site officiel n'est pas compté dans les activités de premier achat/remboursement. Vous devez utiliser les bons d'achat dans le jeu pour déclencher les récompenses des activités de premier achat/remboursement."
+      },
+      {
+        "id": 5,
+        "ask": "Q5 : Est-ce que je reçois des points VIP après l'achat de bons d'achat ?",
+        "answer": "R : Vous n'obtiendrez pas immédiatement des points VIP après l'achat de bons d'achat. Vous obtiendrez des points VIP équivalents seulement lorsque vous utiliserez les bons d'achat pour acheter des articles de valeur équivalente dans le jeu."
+      },
+      {
+        "id": 6,
+        "ask": "Q6 : Les Coupons sont-ils valables longtemps ?",
+        "answer": "R : Oui, les Chèques-cadeaux que vous achetez sont valables à long terme. Vous pouvez les utiliser à tout moment."
+      },
+      {
+        "id": 7,
+        "ask": "Q7 : Pourquoi ne puis-je pas utiliser des Coupons pour acheter des objets dans le jeu ?",
+        "answer": "R : Cela peut être dû à un solde de Coupons insuffisant. Assurez-vous d'avoir suffisamment de Coupons avant de continuer à acheter les objets requis."
+      }
+    ],
+    "last": "Si le problème persiste ou si vous avez d'autres questions, vous pouvez nous contacter via le support client dans le jeu. Nous vous souhaitons un agréable moment de jeu !",
+    "ok": "OK",
+    "helpTitle": "Comment Utiliser les Coupons",
+    "helpDesc": "Les Coupons peuvent être utilisés pour acheter tout le contenu de service à valeur ajoutée rechargeable ou achetable dans le jeu, à l'exception des Coupons eux-mêmes.",
+    "helpOk": "OK"
+  },
+  "pt": {
+    "title": "FAQ sobre recargas",
+    "list": [
+      {
+        "id": 1,
+        "ask": "P1: O que é um cupom? Para que serve?",
+        "answer": "R: Os cupons são uma moeda emitida em Pop Epoch, que pode ser usada no lugar de dinheiro para comprar todos os serviços disponíveis no jogo."
+      },
+      {
+        "id": 2,
+        "ask": "P2: Como posso obter cupons?",
+        "answer": "R: Atualmente, você pode adquirir Vouchers através do Centro de Recarga Pop Epoch."
+      },
+      {
+        "id": 3,
+        "ask": "P3: O Cashback do centro de recarga é permanente?",
+        "answer": "R: A promoção atual do Centro de Recarga Pop Epoch oferece um cupom adicional de 5% sobre o valor da recarga. Caso haja alguma mudança no futuro, informaremos você com antecedência através de comunicados oficiais. Fique atento às atualizações."
+      },
+      {
+        "id": 4,
+        "ask": "P4: Comprar cupons no site conta para a primeira recarga/evento de recarga?",
+        "answer": "R: Comprar cupons apenas através do site oficial não conta para a primeira recarga/evento de recarga. Você precisa usar os Cupons dentro do jogo para ativar o prêmio de primeira recarga."
+      },
+      {
+        "id": 5,
+        "ask": "P5: Receberei pontos VIP ao comprar cupons?",
+        "answer": "R: Você não receberá pontos VIP imediatamente após comprar cupons. Basta usar os cupons dentro do jogo para comprar itens de valor equivalente e você receberá a mesma quantidade de pontos VIP."
+      },
+      {
+        "id": 6,
+        "ask": "P6: Os Cupons são válidos por um longo tempo?",
+        "answer": "R: Sim, os Vouchers que você compra são válidos por um longo tempo. Você pode usá-los a qualquer momento."
+      },
+      {
+        "id": 7,
+        "ask": "P7: Por que não consigo usar cupons para comprar itens no jogo?",
+        "answer": "R: Pode ser que seu saldo de cupons seja insuficiente. Certifique-se de que você tem cupons suficientes antes de continuar a compra."
+      }
+    ],
+    "last": "Se o problema persistir ou você tiver dúvidas adicionais, entre em contato conosco através do suporte ao cliente do jogo. Feliz jogo!",
+    "ok": "OK",
+    "helpTitle": "Como usar cupons",
+    "helpDesc": "Cupons podem ser usados para comprar todos os conteúdos de serviços adicionais recarregáveis ou compráveis no jogo, exceto os próprios cupons.",
+    "helpOk": "OK"
+  },
+  "ru": {
+    "title": "Вопросы о пополнении",
+    "list": [
+      {
+        "id": 1,
+        "ask": "В1: Что такое ваучер? Каково его назначение?",
+        "answer": "О: Ваучер — это внутриигровая валюта Pop Epoch, которую можно использовать вместо наличных для покупки всех доступных внутриигровых услуг."
+      },
+      {
+        "id": 2,
+        "ask": "В2: Как я могу получить ваучеры?",
+        "answer": "О: В настоящее время вы можете приобрести ваучеры через Центр пополнения Pop Epoch."
+      },
+      {
+        "id": 3,
+        "ask": "В3: Является ли скидка за пополнение счета в центре пополнения постоянной?",
+        "answer": "О: Текущая акция в центре пополнения Pop Epoch предлагает дополнительный ваучер в размере 5% от суммы пополнения. В случае каких-либо изменений в будущем мы уведомим вас заранее через официальные объявления. Следите за обновлениями."
+      },
+      {
+        "id": 4,
+        "ask": "В4: Засчитывается ли покупка ваучеров на сайте в рамках акции «Первое пополнение»/«Скидка за пополнение»?",
+        "answer": "О: Покупка ваучеров через официальный сайт не учитывается в рамках акции «Первое пополнение»/«Скидка за пополнение». Чтобы активировать данную акцию, вам необходимо использовать ваучеры в игре."
+      },
+      {
+        "id": 5,
+        "ask": "В5: Получу ли я VIP-баллы после покупки ваучера?",
+        "answer": "О: После покупки ваучера вы не получите VIP-баллы сразу. Когда вы используете ваучеры для покупки предметов равной стоимости в игре, вы получите эквивалентное количество VIP-баллов."
+      },
+      {
+        "id": 6,
+        "ask": "В6: Ваучеры действительны в течение длительного срока?",
+        "answer": "О: Да, приобретаемые вами ваучеры действительны в течение длительного времени. Вы можете использовать их в любое время."
+      },
+      {
+        "id": 7,
+        "ask": "В7: Почему я не могу использовать ваучеры для покупки предметов в игре?",
+        "answer": "О: Возможно, это связано с недостаточным балансом вашего ваучера. Убедитесь, что у вас достаточно ваучеров, прежде чем продолжить покупку."
+      }
+    ],
+    "last": "Если проблема не устранена или у вас возникли другие вопросы, вы можете связаться с нами через внутриигровую службу поддержки. Приятной игры!",
+    "ok": "ОК",
+    "helpTitle": "Как использовать ваучеры",
+    "helpDesc": "Ваучеры можно использовать для покупки всего пополняемого или приобретаемого ценного внутриигрового контента (кроме самих ваучеров).",
+    "helpOk": "ОК"
+  },
+  "zh": {
+    "title": "常见充值问题",
+    "list": [
+      {
+        "id": 1,
+        "ask": "Q1：什么是代金券? 它的用途是什么",
+        "answer": "答：代金券是Pop Epoch游戏内发行的货币,可以代替现金用于购买游戏中除代金券外所有可购买的增值服务内容。"
+      },
+      {
+        "id": 2,
+        "ask": "Q2：如何获取代金券？",
+        "answer": "您目前可以通过网页充值中心购买代金券。"
+      },
+      {
+        "id": 3,
+        "ask": "Q3: 充值中心的返利是永久的吗？",
+        "answer": "答: 目前充值中心的活动是充值额外赠送5%的代金券。如果将来有任何调整，我们将提前通过官方公告通知您，请持续关注公告信息。"
+      },
+      {
+        "id": 4,
+        "ask": "Q4: 在网页界面购买代金券是否计入首充/返利活动？",
+        "answer": "答：只在官网购买代金券是不会计入首充/返利活动的。您需要在游戏内使用代金券才能触发首充/返利活动奖励。"
+      },
+      {
+        "id": 5,
+        "ask": "Q5: 我购买代金券后会获得VIP点吗？",
+        "answer": "答：您购买代金券后不会立刻获得vip点。您只要在游戏内使用代金券购买等值的物品，就能获得等额的VIP点。"
+      },
+      {
+        "id": 6,
+        "ask": "Q6: 代金券是否长期有效？",
+        "answer": "答：是的，您购入的代金券长期有效，您可以随时使用。"
+      },
+      {
+        "id": 7,
+        "ask": "Q7: 为什么我不能使用代金券购买游戏中的物品？",
+        "answer": "可能是因为您的代金券余额不足以支付物品的费用。请确保您有足够的代金券余额然后再继续购买所需物品。"
+      }
+    ],
+    "last": "如果问题仍然存在或您有其他疑问，您可以通过游戏内客户支持联系我们。祝您游戏愉快！",
+    "ok": "好的",
+    "helpTitle": "如何使用代金券",
+    "helpDesc": "代金券可用于购买本游戏中除代金券本身外所有可充值或购买的增值服务内容。",
+    "helpOk": "好的"
+  }
+}

@@ -1,0 +1,836 @@
+ @keyframes dayClaimableShine {
+    0% {
+        background-image: url("pc/daily_event/check-in-hover1.png");
+        background-size: cover;
+    }
+    10% {
+        background-image: url("pc/daily_event/check-in-hover2.png");
+        background-size: cover;
+    }
+    20% {
+        background-image: url("pc/daily_event/check-in-hover3.png");
+        background-size: cover;
+    }
+    30% {
+        background-image: url("pc/daily_event/check-in-hover4.png");
+        background-size: cover;
+    }
+    40% {
+        background-image: url("pc/daily_event/check-in-hover5.png");
+        background-size: cover;
+    }
+    50% {
+        background-image: url("pc/daily_event/check-in-hover6.png");
+        background-size: cover;
+    }
+    60% {
+        background-image: url("pc/daily_event/check-in-hover7.png");
+        background-size: cover;
+    }
+    70% {
+        background-image: url("pc/daily_event/check-in-hover8.png");
+        background-size: cover;
+    }
+    80% {
+        background-image: url("pc/daily_event/check-in-hover9.png");
+        background-size: cover;
+    }
+    90% {
+        background-image: url("pc/daily_event/check-in-hover10.png");
+        background-size: cover;
+    }
+    100% {
+        background-image: url("pc/daily_event/check-in-hover1.png");
+        background-size: cover;
+    }
+}
+@keyframes wapDayClaimableShine {
+    0% {
+        background-image: url("wap/daily_event/check-in-hover1.png");
+        background-size: cover;
+    }
+    10% {
+        background-image: url("wap/daily_event/check-in-hover2.png");
+        background-size: cover;
+    }
+    20% {
+        background-image: url("wap/daily_event/check-in-hover3.png");
+        background-size: cover;
+    }
+    30% {
+        background-image: url("wap/daily_event/check-in-hover4.png");
+        background-size: cover;
+    }
+    40% {
+        background-image: url("wap/daily_event/check-in-hover5.png");
+        background-size: cover;
+    }
+    50% {
+        background-image: url("wap/daily_event/check-in-hover6.png");
+        background-size: cover;
+    }
+    60% {
+        background-image: url("wap/daily_event/check-in-hover7.png");
+        background-size: cover;
+    }
+    70% {
+        background-image: url("wap/daily_event/check-in-hover8.png");
+        background-size: cover;
+    }
+    80% {
+        background-image: url("wap/daily_event/check-in-hover9.png");
+        background-size: cover;
+    }
+    90% {
+        background-image: url("wap/daily_event/check-in-hover10.png");
+        background-size: cover;
+    }
+    100% {
+        background-image: url("wap/daily_event/check-in-hover1.png");
+        background-size: cover;
+    }
+}
+/* 样式适用于小于等于940px的屏幕宽度 */
+@media screen and (max-width: 940px) {
+    .daily-box{
+        margin-left: -0.2rem;
+        position: relative;
+        cursor: pointer;
+    }
+    .daily-reward-bg{
+        color: #743d1f;
+        font-size: 0.16rem;
+        line-height: 0.47rem;
+        text-align: center;
+        margin-left: 0.8rem;
+        font-weight: bold;
+        width: 2.36rem;
+        height: 0.47rem;
+        background-image: url("wap/daily_event/daily-reward-bg.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-event-btn{
+        position: absolute;
+        top: -0.2rem;
+        left: 0.1rem;
+        width: 0.93rem;
+        height: 0.77rem;
+        background-image: url("wap/daily_event/day-reward.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-event-btn-default{
+        /*position: absolute;*/
+        /*top: -0.35rem;*/
+        /*width: 0.93rem;*/
+        /*height: 0.77rem;*/
+        /*background-image: url("wap/daily_event/day-reward.png");*/
+        /*background-position: 100% 100%;*/
+        /*background-size: cover;*/
+        /*background-repeat: no-repeat;*/
+    }
+    /*弹窗样式*/
+    .modal-overlay {
+        z-index: 999;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        background-color: transparent; /* 透明背景 */
+        pointer-events: none; /* 不阻止点击事件 */
+        align-items: center; /* 垂直居中 */
+        justify-content: center; /* 水平居中 */
+    }
+    .clickable{
+        pointer-events: auto;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .daily-dialog-slide-fade-enter-active, .daily-dialog-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .daily-dialog-slide-fade-enter, .daily-dialog-slide-fade-leave-to /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(-0.4rem);
+        opacity: 0;
+    }
+    .daily-dialog-pop-bg{
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .daily-dialog-pop-container{
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: inline-block;
+        width: 7.01rem;
+        height: 8.28rem;
+    }
+    .daily-dialog-pop-container-en{
+        background-image: url("wap/daily_event/bg-en.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-de{
+        background-image: url("wap/daily_event/bg-de.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-fr{
+        background-image: url("wap/daily_event/bg-fr.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-es{
+        background-image: url("wap/daily_event/bg-es.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-pt{
+        background-image: url("wap/daily_event/bg-pt.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-ru{
+        background-image: url("wap/daily_event/bg-ru.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-ar{
+        background-image: url("wap/daily_event/bg-ar.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-zh{
+        background-image: url("wap/daily_event/bg-zh.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-close{
+        position: absolute;
+        top: 2.15rem;
+        right: 0.1rem;
+        width: 0.5rem;
+        height: 0.51rem;
+        background-image: url("wap/daily_event/close.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-total{
+        position: absolute;
+        top: 1.89rem;
+        width: 0.37rem;
+        height: 0.22rem;
+        display: flex;
+        flex-direction: row;
+        font-size: 0.2rem;
+        color: #fcc926;
+        font-weight: bold;
+        justify-content: space-evenly;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+    .daily-dialog-pop-total-en{
+        left: 4.88rem;
+    }
+    .daily-dialog-pop-total-de{
+        left: 4.88rem;
+    }
+    .daily-dialog-pop-total-es{
+        left: 4.88rem;
+    }
+    .daily-dialog-pop-total-fr{
+        left: 4.88rem;
+    }
+    .daily-dialog-pop-total-pt{
+        left: 4.88rem;
+    }
+    .daily-dialog-pop-total-ru{
+        left: 5.23rem;
+    }
+    .daily-dialog-pop-total-ar{
+        right: 3.4rem;
+        direction: ltr;
+    }
+    .daily-dialog-pop-total-zh{
+        left: 4.52rem;
+    }
+    .daily-dialog-pop-total-text{
+        width: 0.2rem;
+        height: 0.22rem;
+        text-align: center;
+    }
+    .daily-dialog-pop-chances{
+        position: absolute;
+        top: 3.27rem;
+        left: 0.23rem;
+        width: 0.4rem;
+        height: 0.35rem;
+        text-align: center;
+        font-size: 0.24rem;
+        font-weight: bold;
+        color: #ffffff;
+    }
+    .daily-dialog-pop-remaining-chances{
+        position: absolute;
+        top: 7.93rem;
+        width: 0.66rem;
+        height: 0.21rem;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+        font-weight: bold;
+        font-size: 0.16rem;
+        color: #feff9c;
+    }
+    .daily-dialog-pop-remaining-chances-en{
+        left: 4rem;
+    }
+    .daily-dialog-pop-remaining-chances-de{
+        left: 4rem;
+    }
+    .daily-dialog-pop-remaining-chances-fr{
+        left: 4rem;
+    }
+    .daily-dialog-pop-remaining-chances-es{
+        left: 4rem;
+    }
+    .daily-dialog-pop-remaining-chances-pt{
+        left: 4rem;
+    }
+    .daily-dialog-pop-remaining-chances-ru{
+        left: 4rem;
+    }
+    .daily-dialog-pop-remaining-chances-ar{
+        right: 3.7rem;
+        direction: ltr;
+    }
+    .daily-dialog-pop-remaining-chances-zh{
+        left: 4rem;
+        top: 7.95rem;
+    }
+    .daily-dialog-pop-content{
+        margin: 2.72rem auto 0 auto;
+        width: 5.8rem;
+        height: 4.9rem;
+        overflow-y: auto;
+        padding-left: 0.2rem;
+    }
+    .daily-dialog-pop-calendar{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        align-content: center;
+        width: 100%;
+        height: auto;
+    }
+    .daily-dialog-pop-day{
+        position: relative;
+        width: 1.25rem;
+        height: 1.59rem;
+        margin: 0.06rem
+    }
+    .daily-dialog-pop-day-unclaimable{
+        width: 100%;
+        height: 100%;
+        background-image: url("wap/daily_event/check-in-unclaimable-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-day-claimed{
+        width: 100%;
+        height: 100%;
+        background-image: url("wap/daily_event/check-in-claimed-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-day-claimable{
+        width: 100%;
+        height: 100%;
+        background-image: url("wap/daily_event/check-in-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-day-title{
+        position: absolute;
+        z-index: 1;
+        top: 1.21rem;
+        width: 100%;
+        height: 0.27rem;
+        font-size: 0.24rem;
+        color: #774011;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-transform: uppercase;
+    }
+    .daily-dialog-pop-day-title-claimed{
+        position: absolute;
+        z-index: 1;
+        top: 1.21rem;
+        width: 100%;
+        height: 0.27rem;
+        font-size: 0.24rem;
+        color: #774011;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-transform: uppercase;
+    }
+    .daily-dialog-pop-day-icon{
+        position: absolute;
+        top: 37%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 0.92rem;
+        height: 0.92rem;
+    }
+    .daily-dialog-pop-day-icon-claimed{
+        position: absolute;
+        top: 37%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 0.92rem;
+        height: 0.92rem;
+        filter: brightness(50%);
+    }
+    .daily-dialog-pop-day-not-login{
+        position: absolute;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+    }
+    .daily-dialog-pop-day-hover{
+        cursor: pointer;
+        position: absolute;
+        z-index: 2;
+        top: 0.14rem;
+        left: 0.18rem;
+        width: 0.88rem;
+        height: 0.88rem;
+        animation: wapDayClaimableShine 2s infinite;
+    }
+    .daily-dialog-pop-day-claimed-icon{
+        position: absolute;
+        z-index: 2;
+        top:37%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 0.66rem;
+        height: 0.66rem;
+        background-image: url("wap/daily_event/checked-in.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+}
+/* 样式适用于屏幕宽度在940px至1200px之间 */
+@media screen and (min-width: 941px) and (max-width: 1200px) {
+}
+@media screen and (min-width: 941px) {
+    .daily-box{
+        margin-left: 25px;
+        margin-bottom: 15px;
+        position: relative;
+        cursor: pointer;
+    }
+    .daily-reward-bg{
+        color: #6e3804;
+        font-size: 16px;
+        line-height: 48px;
+        text-align: center;
+        margin-left: 80px;
+        font-weight: bold;
+        width: 236px;
+        height: 48px;
+        background-image: url("pc/daily_event/daily-reward-bg.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-event-btn{
+        position: absolute;
+        top: -20px;
+        left: 13px;
+        width: 93px;
+        height: 77px;
+        background-image: url("pc/daily_event/day-reward.png");
+        background-position: 100% 100%;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    /*弹窗样式*/
+    .modal-overlay {
+        z-index: 999;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        background-color: transparent; /* 透明背景 */
+        pointer-events: none; /* 不阻止点击事件 */
+        align-items: center; /* 垂直居中 */
+        justify-content: center; /* 水平居中 */
+    }
+    .clickable{
+        pointer-events: auto;
+    }
+    /* 定义进入和离开的动画，这里的样式的类明是根据html文档里的transition元素的name生成的，值为  name +-enter-active*/
+    .daily-dialog-slide-fade-enter-active, .daily-dialog-slide-fade-leave-active {
+        transition: all 0.5s ease-in-out; /* 增加到0.5秒 */
+    }
+    .daily-dialog-slide-fade-enter, .daily-dialog-slide-fade-leave-to /* 修正类名以匹配Vue的默认行为 */ {
+        transform: translateY(-0.4rem);
+        opacity: 0;
+    }
+    .daily-dialog-pop-bg{
+        height: 130%;
+        width: 130%;
+        position: fixed;
+        left: 0;
+        top: 0;
+        background-color: rgba(0, 0, 0, .6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+    }
+    .daily-dialog-pop-container{
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: inline-block;
+        width: 834px;
+        height: 766px;
+    }
+    .daily-dialog-pop-container-en{
+        background-image: url("pc/daily_event/bg-en.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-de{
+        background-image: url("pc/daily_event/bg-de.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-fr{
+        background-image: url("pc/daily_event/bg-fr.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-es{
+        background-image: url("pc/daily_event/bg-es.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-pt{
+        background-image: url("pc/daily_event/bg-pt.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-ru{
+        background-image: url("pc/daily_event/bg-ru.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-ar{
+        background-image: url("pc/daily_event/bg-ar.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-container-zh{
+        background-image: url("pc/daily_event/bg-zh.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-close{
+        position: absolute;
+        top: 237px;
+        right: 14px;
+        width: 52px;
+        height: 53px;
+        background-image: url("pc/daily_event/close.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-total{
+        position: absolute;
+        top: 214px;
+        width: 47px;
+        height: 25px;
+        display: flex;
+        flex-direction: row;
+        font-size: 21px;
+        color: #fcc926;
+        font-weight: bold;
+        justify-content: space-evenly;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+    .daily-dialog-pop-total-en{
+        left: 584px;
+    }
+    .daily-dialog-pop-total-de{
+        left: 584px;
+    }
+    .daily-dialog-pop-total-es{
+        left: 584px;
+    }
+    .daily-dialog-pop-total-fr{
+        left: 584px;
+    }
+    .daily-dialog-pop-total-pt{
+        left: 584px;
+    }
+    .daily-dialog-pop-total-ru{
+        left: 584px;
+    }
+    .daily-dialog-pop-total-ar{
+        right: 375px;
+        direction: ltr;
+    }
+    .daily-dialog-pop-total-zh{
+        left: 534px;
+    }
+    .daily-dialog-pop-total-text{
+        width: 18px;
+        height: 25px;
+        text-align: center;
+    }
+    .daily-dialog-pop-chances{
+        position: absolute;
+        top: 357px;
+        left: 25px;
+        width: 40px;
+        height: 35px;
+        text-align: center;
+        font-weight: bold;
+        font-size: 25px;
+        color: #ffffff;
+    }
+    .daily-dialog-pop-remaining-chances{
+        position: absolute;
+        top: 725px;
+        width: 66px;
+        height: 21px;
+        line-height: 21px;
+        text-align: left;
+        font-weight: bold;
+        font-size: 16px;
+        color: #feff9c;
+    }
+    .daily-dialog-pop-remaining-chances-en{
+        left: 466px;
+    }
+    .daily-dialog-pop-remaining-chances-de{
+        left: 473px;
+    }
+    .daily-dialog-pop-remaining-chances-es{
+        left: 465px;
+    }
+    .daily-dialog-pop-remaining-chances-fr{
+        left: 464px;
+    }
+    .daily-dialog-pop-remaining-chances-pt{
+        left: 467px;
+    }
+    .daily-dialog-pop-remaining-chances-ru{
+        left: 484px;
+    }
+    .daily-dialog-pop-remaining-chances-ar{
+        right: 430px;
+        direction: ltr;
+    }
+    .daily-dialog-pop-remaining-chances-zh{
+        left: 466px;
+        top: 726px;
+
+    }
+    .daily-dialog-pop-content{
+        margin: 310px auto 0 auto;
+        width: 660px;
+        height: 388px;
+        overflow-y: auto;
+    }
+    .daily-dialog-pop-calendar{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        align-content: center;
+        width: 100%;
+        height: auto;
+        margin-left: 15px;
+    }
+    .daily-dialog-pop-day{
+        position: relative;
+        width: 84px;
+        height: 106px;
+        margin: 4px;
+    }
+    .daily-dialog-pop-day-unclaimable{
+        width: 100%;
+        height: 100%;
+        background-image: url("pc/daily_event/check-in-unclaimable-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-day-claimed{
+        width: 100%;
+        height: 100%;
+        background-image: url("pc/daily_event/check-in-claimed-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-day-claimable{
+        width: 100%;
+        height: 100%;
+        background-image: url("pc/daily_event/check-in-bg.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    .daily-dialog-pop-day-title{
+        position: absolute;
+        z-index: 1;
+        top: 76px;
+        width: 100%;
+        height: 25px;
+        font-size: 16px;
+        color: #774011;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+    .daily-dialog-pop-day-title-claimed{
+        position: absolute;
+        z-index: 1;
+        top: 76px;
+        width: 100%;
+        height: 25px;
+        font-size: 16px;
+        color: #774011;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-transform: uppercase;
+        font-weight: bold;
+    }
+    .daily-dialog-pop-day-icon{
+        position: absolute;
+        top:37%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 62px;
+        height: 62px;
+    }
+    .daily-dialog-pop-day-icon-claimed{
+        position: absolute;
+        top:37%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 62px;
+        height: 62px;
+        filter: brightness(50%);
+    }
+    .daily-dialog-pop-day-not-login{
+        position: absolute;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+    }
+    .daily-dialog-pop-day-hover{
+        cursor: pointer;
+        position: absolute;
+        z-index: 2;
+        top: 8px;
+        left: 11px;
+        width: 62px;
+        height: 62px;
+        animation: dayClaimableShine 1.5s infinite;
+    }
+    .daily-dialog-pop-day-claimed-icon{
+        position: absolute;
+        z-index: 2;
+        top:36%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 44px;
+        height: 44px;
+        background-image: url("pc/daily_event/checked-in.png");
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+
+}
+@media screen and (min-width: 1201px) {
+
+}
+
+
+
+
+
+
+/* RTL support */
+@media screen and (max-width: 940px) {
+    [dir="rtl"] .daily-event-btn {
+        left: auto;
+        right: 0.1rem;
+    }
+    [dir="rtl"] .daily-reward-bg {
+        transform: scaleX(-1);
+        margin-left: 0;
+        margin-right: 0.7rem;
+    }
+    [dir="rtl"] .daily-reward-bg span {
+        display: inline-block;
+        transform: scaleX(-1);
+    }
+}
+@media screen and (min-width: 941px) {
+    [dir="rtl"] .daily-event-btn {
+        left: auto;
+        right: 13px;
+    }
+    [dir="rtl"] .daily-reward-bg {
+        transform: scaleX(-1);
+        margin-left: 0;
+        margin-right: 70px;
+    }
+    [dir="rtl"] .daily-reward-bg span {
+        display: inline-block;
+        transform: scaleX(-1);
+    }
+}

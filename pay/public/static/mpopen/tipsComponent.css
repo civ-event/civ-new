@@ -1,0 +1,176 @@
+/* 样式适用于小于等于940px的屏幕宽度 */
+@media screen and (max-width: 940px) {
+    .top-tips-common {
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #401f1b;
+        border: 0.02rem solid #ffe686;
+        box-sizing: border-box;
+        z-index: 1;
+    }
+    .right-tips-common {
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: #401f1b;
+        border: 0.02rem solid #ffe686;
+        box-sizing: border-box;
+        z-index: 1;
+    }
+    .tips-contain {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+    .tips-content-row {
+        height: 0.8rem;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .tips-line{
+        margin: 0 0.1rem;
+        border: 0.01rem solid #ffe686;
+    }
+    .tips-gift-text {
+        flex: 1;
+        color: #ffffff;
+        margin:0 0.05rem;
+        display: flex;
+        font-size: 0.14rem;
+        font-weight: 500;
+        width: auto;
+        min-width: 1rem;
+        max-width: 3rem;
+        height: 100%;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+    .tips-monthly-img {
+        margin-left: 0.1rem;
+        width: 0.35rem;
+        height: 0.35rem;
+    }
+    .tips-limited {
+        color: #fff7ca;
+        font-size: 0.14rem;
+        line-height: 0.18rem;
+        font-weight: 500;
+        width: 2rem;
+        margin: 0.1rem;
+    }
+    .tips-monthly {
+        color: #fff7ca;
+        font-size: 0.14rem;
+        font-weight: 500;
+        width: 2rem;
+        margin: 0.15rem;
+    }
+    [dir="rtl"] .right-tips-common {
+        left: auto;
+        right: 100%;
+    }
+    [dir="rtl"] .tips-monthly-img {
+        margin-left: 0;
+        margin-right: 0.1rem;
+    }
+}
+/* 样式适用于屏幕宽度在940px至1200px之间 */
+@media screen and (min-width: 941px) and (max-width: 1200px) {
+
+}
+@media screen and (min-width: 941px) {
+    .top-tips-common {
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        background-color: #401f1b;
+        border: 2px solid #ffe686;
+        box-sizing: border-box;
+        z-index: 1;
+    }
+    .right-tips-common {
+        position: absolute;
+        left: 100%;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: #401f1b;
+        border: 2px solid #ffe686;
+        box-sizing: border-box;
+        z-index: 1;
+    }
+    .tips-contain {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+    .tips-content-row {
+        height: 80px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        align-items: center;
+    }
+    .tips-line{
+        margin: 0 10px;
+        border: 1px solid #ffe686;
+    }
+    .tips-gift-text {
+        flex: 1;
+        color: #ffffff;
+        margin:0 5px;
+        display: flex;
+        font-size: 14px;
+        font-weight: 500;
+        width: auto;
+        min-width: 100px;
+        max-width: 300px;
+        height: 100%;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+    .tips-monthly-img {
+        margin-left: 10px;
+        width: 35px;
+        height: 35px;
+    }
+    .tips-limited {
+        color: #fff7ca;
+        font-size: 14px;
+        line-height: 18px;
+        font-weight: 500;
+        width: 200px;
+        margin: 10px;
+    }
+    .tips-monthly {
+        color: #fff7ca;
+        font-size: 14px;
+        font-weight: 500;
+        width: 200px;
+        margin: 15px;
+    }
+    [dir="rtl"] .right-tips-common {
+        left: auto;
+        right: 100%;
+    }
+    [dir="rtl"] .tips-monthly-img {
+        margin-left: 0;
+        margin-right: 10px;
+    }
+}
+@media screen and (min-width: 1201px) {
+
+}
