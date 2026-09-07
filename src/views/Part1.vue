@@ -39,6 +39,14 @@
           @click.stop="shareFB"
         />
         <img
+          v-if="isRu"
+          class="share-icon share-vk"
+          :src="vkIcon"
+          alt="VK"
+          @click.stop="shareVk"
+        />
+        <img
+          v-else
           class="share-icon"
           :src="require('@/assets/wap/common/1/share-discord.png')"
           alt="Discord"
@@ -73,9 +81,23 @@ export default {
     shareDiscord(e) {
       this.$emit('shareDiscord', e);
     },
+    shareVk(e) {
+      this.$emit('shareVk', e);
+    },
   },
   computed: {
     ...mapGetters(["language"]),
+    isRu() {
+      return this.$store.state.lang === "ru";
+    },
+    // 美术未到前回退 discord 图；到位后放 share-vk.png
+    vkIcon() {
+      try {
+        return require("@/assets/wap/common/1/share-vk.png");
+      } catch (e) {
+        return require("@/assets/wap/common/1/share-discord.png");
+      }
+    },
     titleUrl() {
       let imagePath;
       try {

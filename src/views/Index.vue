@@ -39,7 +39,7 @@
         @click="openMenu"
       />
     </div>
-    <Part1 id="part1" @shareFB="shareFB" @shareDiscord="shareDiscord" @openAppleStore="openAppleStore" @openGoogleStore="openGoogleStore"></Part1>
+    <Part1 id="part1" @shareFB="shareFB" @shareDiscord="shareDiscord" @shareVk="shareVk" @openAppleStore="openAppleStore" @openGoogleStore="openGoogleStore"></Part1>
     <Part2 id="part2"></Part2>
     <RechargePart :payUrl="payUrl" id="recharge" :rechargeConfig="rechargeConfig"></RechargePart>
 <!--    <Part3 id="part3"></Part3>-->
@@ -92,8 +92,8 @@ export default {
       return os === "android" || os === "ios";
     },
     imageLangs() {
-      const supported = ["en", "pt", "de", "fr", "es"];
-      return this.langs.filter(l => supported.includes(l.code));
+      // 主包/繁中包语言列表由 pack 配置决定，不再写死五语
+      return this.langs;
     },
     displayUserName() {
       if (this.$store.state.roleName){
@@ -175,6 +175,9 @@ export default {
     },
     shareDiscord(e) {
       this.$emit('shareToDiscord', e);
+    },
+    shareVk(e) {
+      this.$emit('shareToVk', e);
     },
     openAppleStore(e){
       this.$emit('openAppleStore', e);

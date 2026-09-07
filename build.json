@@ -1,10 +1,17 @@
 {
     "targets": {
-        "mpopen-event": {
+        "mpopen-event-realm": {
             "type": "static",
-            "hosts": "popepoch-fest.nex-wave-tech.com",
+            "hosts": "popepoch-realm.nex-wave-tech.com",
             "root": "dist",
             "404_response_page": "/index.html"
+        },
+        "mpopen-event-tw": {
+            "type": "static",
+            "hosts": "PENDING-TW-DOMAIN",
+            "root": "dist",
+            "404_response_page": "/index.html",
+            "_comment": "繁中域名待产品确认后替换 PENDING-TW-DOMAIN"
         }
     },
     "node_major_version": 12,

@@ -45,15 +45,6 @@
           @click="getPuzzleMilestoneReward(3)"
           id="puzzle-3"
         ></div>
-        <div
-          class="puzzle"
-          :class="[
-            isReceivedPuzzleMilestone4Reward ? 'puzzle-4-achieved' : 'puzzle-4',
-            levelsCompletedCount >= 4 && !isReceivedPuzzleMilestone4Reward  ? 'gift-shake' : 'gift-disabled'
-          ]"
-          @click="getPuzzleMilestoneReward(4)"
-          id="puzzle-4"
-        ></div>
         <div class="puzzle-popup popup-1" v-show="puzzleTip1" ref="puzzlePopup1">
           <div class="popup-content">
             <div class="content-row">
@@ -78,18 +69,10 @@
             </div>
           </div>
         </div>
-        <div class="puzzle-popup popup-4" v-show="puzzleTip4" ref="puzzlePopup4">
-          <div class="popup-content">
-            <div class="content-row">
-              <div class="gift-img4"></div>
-              <div class="gift-text">{{ language.puzzleEventMilestoneReward4 }}</div>
-            </div>
-          </div>
-        </div>
         <div class="puzzle-pro-gray">
           <div
             class="puzzle-pro-red"
-            :style="{ backgroundSize: ((levelsCompletedCount / 4) * 100).toFixed(2) + '% 100%' }"
+            :style="{ backgroundSize: ((levelsCompletedCount / puzzleLevelCount) * 100).toFixed(2) + '% 100%' }"
           ></div>
         </div>
         <div class="puzzle-progress-texts">
@@ -97,7 +80,6 @@
           <div class="puzzle-text puzzle-text-1">{{ language.puzzleEventMilestone1 }}</div>
           <div class="puzzle-text puzzle-text-2">{{ language.puzzleEventMilestone2 }}</div>
           <div class="puzzle-text puzzle-text-3">{{ language.puzzleEventMilestone3 }}</div>
-          <div class="puzzle-text puzzle-text-4">{{ language.puzzleEventMilestone4 }}</div>
         </div>
       </div>
     </div>
@@ -110,6 +92,7 @@
 <script>
 import { mapGetters, mapState } from "vuex";
 import Puzzle from "@/components/Puzzle.vue";
+import { PUZZLE_LEVEL_COUNT } from "@/config/pack";
 export default {
   name: "PcPuzzlePart",
   components: { Puzzle },
@@ -118,12 +101,12 @@ export default {
       puzzleTip1: false,
       puzzleTip2: false,
       puzzleTip3: false,
-      puzzleTip4: false,
+      puzzleLevelCount: PUZZLE_LEVEL_COUNT,
     }
   },
   computed: {
     ...mapGetters(["language"]),
-    ...mapState(["placed", "isReceivedPuzzleMilestone1Reward", "isReceivedPuzzleMilestone2Reward", "isReceivedPuzzleMilestone3Reward", "isReceivedPuzzleMilestone4Reward"]),
+    ...mapState(["placed", "isReceivedPuzzleMilestone1Reward", "isReceivedPuzzleMilestone2Reward", "isReceivedPuzzleMilestone3Reward"]),
     puzzleActivityTime() {
       return this.$store.state.puzzleTime;
     },
@@ -157,9 +140,6 @@ export default {
         if(stage ===3 && this.$store.state.isReceivedPuzzleMilestone3Reward){
           return;
         }
-        if(stage ===4 && this.$store.state.isReceivedPuzzleMilestone4Reward){
-          return;
-        }
         this.$store.dispatch('claimPuzzleMilestone', stage);
       }
     },
@@ -167,20 +147,17 @@ export default {
       if (stage === 1) this.puzzleTip1 = true;
       if (stage === 2) this.puzzleTip2 = true;
       if (stage === 3) this.puzzleTip3 = true;
-      if (stage === 4) this.puzzleTip4 = true;
     },
     hidePuzzleTip(stage) {
       if (!stage) {
         this.puzzleTip1 = false;
         this.puzzleTip2 = false;
         this.puzzleTip3 = false;
-        this.puzzleTip4 = false;
         return;
       }
       if (stage === 1) this.puzzleTip1 = false;
       if (stage === 2) this.puzzleTip2 = false;
       if (stage === 3) this.puzzleTip3 = false;
-      if (stage === 4) this.puzzleTip4 = false;
     },
     handleClickOutside(event) {
       if (this.$refs.puzzlePopup1 && !this.$refs.puzzlePopup1.contains(event.target) && event.target.id !== 'puzzle-1') {
@@ -191,9 +168,6 @@ export default {
       }
       if (this.$refs.puzzlePopup3 && !this.$refs.puzzlePopup3.contains(event.target) && event.target.id !== 'puzzle-3') {
         this.hidePuzzleTip(3);
-      }
-      if (this.$refs.puzzlePopup4 && !this.$refs.puzzlePopup4.contains(event.target) && event.target.id !== 'puzzle-4') {
-        this.hidePuzzleTip(4);
       }
     },
   },

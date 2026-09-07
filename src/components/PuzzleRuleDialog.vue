@@ -5,7 +5,7 @@
       <div class="cont-line"></div>
       <div class="cont-rule">
         <hd-scroll>
-          <div class="content">
+          <div class="content" :class="{ 'is-ar-rtl': $store.state.lang === 'ar' }">
             <div class="rule-title">
               {{ language.module1SigninEventDurationTitle }}
             </div>
@@ -205,6 +205,15 @@ export default {
     width: 0.53rem;
     height: 0.55rem;
   }
+}
+
+.is-ar-rtl {
+  direction: rtl;
+}
+.is-ar-rtl .defalut-text,
+.is-ar-rtl .rule-introduction,
+.is-ar-rtl .rule-introduction .defalut-text {
+  text-align: right !important;
 }
 </style>
 

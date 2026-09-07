@@ -26,7 +26,12 @@
           </div>
           <div class="share">
             <div class="share-fb" @click.stop="shareToFacebook"></div>
-            <div class="share-discord" @click.stop="shareToDiscord"></div>
+            <div
+              v-if="$store.state.lang === 'ru'"
+              class="share-discord share-vk"
+              @click.stop="shareToVk"
+            ></div>
+            <div v-else class="share-discord" @click.stop="shareToDiscord"></div>
           </div>
           <div class="change-lang">
             <LanguageSelectorImage
@@ -138,8 +143,8 @@ export default {
       return os === "android" || os === "ios";
     },
     imageLangs() {
-      const supported = ["en", "pt", "de", "fr", "es"];
-      return this.langs.filter(l => supported.includes(l.code));
+      // 主包/繁中包语言列表由 pack 配置决定，不再写死五语
+      return this.langs;
     },
     displayUserName() {
       if (this.$store.state.roleName){
@@ -197,6 +202,9 @@ export default {
     shareToDiscord(){
       this.$store.dispatch("reportDiscordButtonClick");
       this.$emit("shareToDiscord");
+    },
+    shareToVk(){
+      this.$emit("shareToVk");
     },
     copyLink(){
       this.$emit("copyLink");

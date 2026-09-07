@@ -22,8 +22,15 @@ import {
 } from "@/api";
 import { reportMdata, getCookie } from "@/utils/jsonp";
 import { initFacebookSDK } from "@/utils/facebook";
+import {
+  SUPPORTED_LANG_CODES,
+  DEFAULT_LANG,
+  PUZZLE_LEVEL_COUNT,
+  emptyPlaced,
+  normalizePlaced,
+} from "@/config/pack";
 let curentLang = window.location.href.split("/").slice(-1)[0].substring(0, 2);
-const languages = ["en", "pt", "de", "fr", "es"];
+const languages = SUPPORTED_LANG_CODES;
 if (curentLang.indexOf("#") > -1) {
   curentLang = curentLang.split("#")[0];
 }
@@ -34,15 +41,18 @@ if (languages.includes(curentLang)) {
 } else {
   // URL中没有明确指定语言，使用浏览器语言检测
   curentLang = navigatorLanguage(curentLang);
-  if (curentLang == "en") {
+  if (curentLang == DEFAULT_LANG) {
     curentLang = navigatorLanguage(navigator.language || navigator.browserLanguage);
+  }
+  if (!languages.includes(curentLang)) {
+    curentLang = DEFAULT_LANG;
   }
 }
 
 //根据浏览器语言切换语言
 function navigatorLanguage(langString) {
-  const navigatorLanguage = (langString).toLowerCase();
-  let currentLang = "en"; // 默认语言
+  const navigatorLanguage = (langString || "").toLowerCase();
+  let currentLang = DEFAULT_LANG; // 默认语言
   // 检查用户的语言是否在数组中
   languages.some(lang => {
     if (navigatorLanguage.indexOf(lang) > -1) {
@@ -155,7 +165,7 @@ export default new Vuex.Store({
     currentTime: '',  // 显示根据时区格式化后的当前服务器时间
     prohibitedOperation: false, // 当值为true时，禁止操作（用来防止页面连续点击）
     // 拼图相关状态
-    placed: [[], [], [], []], // 每一关已放置的格子索引，如 [[0,3,7,2],[1,2,3],[2, 3, 4, 1, 0],[]]  碎片位置从0开始
+    placed: emptyPlaced(), // 每一关已放置的格子索引，碎片位置从0开始
     bag: [], // 拼图碎片列表 [{id, level, index}]    [{唯一标识,关卡从0开始,第几个碎片从0开始}]
     puzzleTasksStatus: { // 拼图任务完成状态
       checkIn: false,  // true为可领取状态
@@ -227,17 +237,10 @@ export default new Vuex.Store({
       state.bag = bag;
     },
     PUZZLE_SET_ALL_PLACED(state, placed) {
-      // 确保 placed 始终是长度为 4 的数组，每个元素为数组
-      const safePlaced = [[], [], [], []];
-      if (Array.isArray(placed)) {
-        for (let i = 0; i < 4; i++) {
-          safePlaced[i] = Array.isArray(placed[i]) ? placed[i] : [];
-        }
-      }
-      state.placed = safePlaced;
+      state.placed = normalizePlaced(placed);
     },
     PUZZLE_RESET(state) {
-      state.placed = [[], [], [], []];
+      state.placed = emptyPlaced();
       state.bag = [];
     },
     CHANGE_IS_RECEIVED_THANK_YOU_REWARD(state, status) {
@@ -1034,7 +1037,7 @@ export default new Vuex.Store({
         if (role.hasOwnProperty('puzzle')) {
           commit("CHANGE_PUZZLE_REWARD_RECORDS", role.puzzle.cp_rewards || []);
           commit("PUZZLE_SET_BAG", role.puzzle.bag || []);
-          commit("PUZZLE_SET_ALL_PLACED", role.puzzle.placed || [[], [], [], []]);
+          commit("PUZZLE_SET_ALL_PLACED", role.puzzle.placed || emptyPlaced());
           if (role.puzzle.milestones) {
             role.puzzle.milestones.forEach(milestone => {
               if (milestone.milestone === 1) {

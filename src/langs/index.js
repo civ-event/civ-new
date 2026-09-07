@@ -4,6 +4,7 @@ import de from "./de";
 import fr from "./fr";
 import pt from "./pt";
 import zh from "./zh";
+import tw from "./tw";
 import ru from "./ru";
 import ar from "./ar";
-export default { en, es, de, fr, pt, zh, ru, ar,};
+export default { en, es, de, fr, pt, zh, tw, ru, ar,};

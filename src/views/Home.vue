@@ -8,9 +8,10 @@
     <div :class="$store.state.ismobile ? 'mobile-home' : 'pc-home'">
       <Index :rechargeConfig="rechargeConfig" v-if="$store.state.ismobile" :payUrl="payUrl" :langs="langs"
              @change="change" @shareToFacebook="shareToFacebook" @shareToDiscord="shareToDiscord"
+             @shareToVk="shareToVk"
              @openAppleStore="openAppleStore" @openGoogleStore="openGoogleStore"/>
       <div v-else class="pc-content">
-        <Pc :payUrl="payUrl" :rechargeConfig="rechargeConfig" :langs="langs" @copyLink="copyLink" @shareToFacebook="shareToFacebook" @shareToTwitter="shareToTwitter" @shareToDiscord="shareToDiscord" @change="change"/>
+        <Pc :payUrl="payUrl" :rechargeConfig="rechargeConfig" :langs="langs" @copyLink="copyLink" @shareToFacebook="shareToFacebook" @shareToTwitter="shareToTwitter" @shareToDiscord="shareToDiscord" @shareToVk="shareToVk" @change="change"/>
       </div>
       <div
         class="dialog"
@@ -27,6 +28,7 @@
         <!-- 手机版导航 -->
         <MenuDialog v-if="$store.state.ismobile"
                     @close="closeDialog" @shareFB="shareToFacebook" @shareTwitter="shareToTwitter" @shareDiscord="shareToDiscord"
+                    @shareVk="shareToVk"
                     @copyLink="copyLink" :langs="langs" @change="change"/>
         <!-- 绑定服务器角色 -->
         <BindRoleDialog @close="closeDialog"/>
@@ -94,6 +96,7 @@ import PuzzleRuleDialog from "@/components/PuzzleRuleDialog.vue";
 import { reinitFacebookSDK } from "@/utils/facebook";
 import { BridgeMethod, callBridgeReady } from "@/utils/jsBridge";
 import { setCookie } from "@/utils/jsonp";
+import { SUPPORTED_LANGS } from "@/config/pack";
 export default {
   name: "Home",
   // metaInfo () {
@@ -112,19 +115,7 @@ export default {
       android: process.env.VUE_APP_GOOGLE_LINK,
       showNotification: false,
       notificationMessage: "",
-      langs: [
-        { name: "English", code: "en", iso_code: "us" },
-        { name: "Deutsch", code: "de", iso_code: "de" },
-        { name: "Français", code: "fr", iso_code: "fr" },
-        { name: "Русский", code: "ru", iso_code: "ru" },
-        { name: "Português", code: "pt", iso_code: "pt" },
-        { name: "Español", code: "es", iso_code: "es" },
-        { name: "日本語", code: "ja", iso_code: "jp" },
-        { name: "한국어", code: "ko", iso_code: "kr" },
-        { name: "简体中文", code: "zh", iso_code: "cn" },
-        { name: "繁體中文", code: "tw", iso_code: "tw" },
-        { name: "ภาษาไทย", code: "th", iso_code: "th" },
-      ],
+      langs: SUPPORTED_LANGS,
       scrollY: 0,
       rechargeConfig: [
         {
@@ -277,6 +268,15 @@ export default {
         callBridgeReady(BridgeMethod.OPEN_EXTERNAL_URL, process.env.VUE_APP_DISCORD_LINK);
       } else {
         window.open(process.env.VUE_APP_DISCORD_LINK, '_blank');
+      }
+    },
+    shareToVk(e) {
+      const vk = process.env.VUE_APP_VK_LINK || process.env.VUE_APP_DISCORD_LINK;
+      if (this.isNativeApp) {
+        e.preventDefault();
+        callBridgeReady(BridgeMethod.OPEN_EXTERNAL_URL, vk);
+      } else {
+        window.open(vk, '_blank');
       }
     },
     shareToTwitter() {

@@ -125,37 +125,14 @@ export default {
      * @returns {string[]}
      */
     images() {
-      if (this.isMobile) {
-        return [
-          require('@/assets/wap/common/puzzle/pp1.png'),
-          require('@/assets/wap/common/puzzle/pp2.png'),
-          require('@/assets/wap/common/puzzle/pp3.png'),
-          require('@/assets/wap/common/puzzle/pp4.png'),
-        ]
-      }
-      return [
-        require('@/assets/pc/common/puzzle/pp1.png'),
-        require('@/assets/pc/common/puzzle/pp2.png'),
-        require('@/assets/pc/common/puzzle/pp3.png'),
-        require('@/assets/pc/common/puzzle/pp4.png'),
-      ]
+      const dir = this.isMobile ? 'wap' : 'pc'
+      // 本期仅 3 关；pp4 资源保留在仓库但不再挂载
+      return [1, 2, 3].map((n) => require(`@/assets/${dir}/common/puzzle/pp${n}.png`))
     },
     //完成关卡后的图片
     completedImages() {
-      if (this.isMobile) {
-        return [
-          require('@/assets/wap/common/puzzle/pp1_all.png'),
-          require('@/assets/wap/common/puzzle/pp2_all.png'),
-          require('@/assets/wap/common/puzzle/pp3_all.png'),
-          require('@/assets/wap/common/puzzle/pp4_all.png'),
-        ]
-      }
-      return [
-        require('@/assets/pc/common/puzzle/pp1_all.png'),
-        require('@/assets/pc/common/puzzle/pp2_all.png'),
-        require('@/assets/pc/common/puzzle/pp3_all.png'),
-        require('@/assets/pc/common/puzzle/pp4_all.png'),
-      ]
+      const dir = this.isMobile ? 'wap' : 'pc'
+      return [1, 2, 3].map((n) => require(`@/assets/${dir}/common/puzzle/pp${n}_all.png`))
     },
     /**
      * 每格像素尺寸（用于切图与定位） PC和WAP尺寸都换算成px

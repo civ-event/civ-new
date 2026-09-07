@@ -7,10 +7,12 @@
         <!-- 当前语言按钮 (使用 select-lang-btn 图片) -->
         <div class="lang-current-btn" @click.stop="toggleDropdown">
             <img
+                v-if="getCurrentButtonImage()"
                 :src="getCurrentButtonImage()"
                 class="lang-btn-img"
                 :alt="currentLang.name"
             />
+            <span v-else class="lang-btn-text">{{ currentLang.name }}</span>
         </div>
 
         <!-- 下拉菜单 - 显示所有语言 -->
@@ -26,10 +28,12 @@
                     @mouseleave="hoveredLang = null"
                 >
                     <img
+                        v-if="getLangOptionImage(lang.code)"
                         :src="getLangOptionImage(lang.code)"
                         class="lang-option-img"
                         :alt="lang.name"
                     />
+                    <span v-else class="lang-option-text">{{ lang.name }}</span>
                 </div>
             </div>
         </transition>
@@ -202,6 +206,19 @@ export default {
     object-fit: contain;
     transition: all 0.3s ease;
     border-radius: 0; /* 确保无圆角 */
+}
+
+.lang-btn-text,
+.lang-option-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    padding: 8px 12px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    font-size: 14px;
+    white-space: nowrap;
 }
 
 /* 下拉菜单容器 - 无背景，仅作为布局容器，紧贴按钮 */

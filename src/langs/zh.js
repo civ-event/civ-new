@@ -181,7 +181,7 @@ const languages = {
   rechargeEventRepeatClaimTip:"您已领取该奖励，不可重复领取！",
   rechargeEventRewardText499:"聊天气泡*1",
   rechargeEventRewardText999:"优质黏土*5",
-  rechargeEventRewardText1999:"表情包箱*1",
+  rechargeEventRewardText1999:"表情包宝箱*1",
   rechargeEventRewardText2999:"头像框*1",
   rechargeEventRewardText4999:"优质黏土*20",
   rechargeEventRewardText9999:"皮肤自选箱*1",
