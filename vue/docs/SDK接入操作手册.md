@@ -238,9 +238,9 @@ http://活动域名/?player_token=eyJ0eXAiOiJKV1Q...
 
 ### 方式 2：环境变量 token（仅开发调试用）
 
-在 `.env.development` 中填入 token：
+在 `.env.development` 中填入 token（仅本地，勿提交仓库）：
 ```env
-VITE_DEV_ACCESS_TOKEN=eyJ0eXAiOiJKV1Q...
+VITE_DEV_ACCESS_TOKEN=<paste-your-dev-jwt-here>
 ```
 
 然后直接 `npm run dev`，打开 `http://localhost:5176/` 即可自动登录。

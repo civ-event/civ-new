@@ -3,6 +3,9 @@ dist
 .DS_Store
 *.log
 .vite
-.env.development
-.env.local
-.env.*.local
+
+# local env — copy from .env*.example only
+.env
+.env.*
+!.env*.example
+*.local
